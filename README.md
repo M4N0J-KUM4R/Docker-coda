@@ -37,7 +37,17 @@ Docker-coda/
 ├── REPO_AUDIT.md                    (Phase 1.5 — legacy audit)
 ├── legacy/                          (archived original scenarios, reference only)
 ├── level-0-absolute-beginner/       (Phase 2 — 6 scenarios, COMPLETE)
-│   └── structure.json              (lists modules in Level 0)
+│   ├── structure.json              (lists all 6 scenarios directly — two-tier)
+│   ├── M0.1-works-on-my-machine/    (module dir on disk, no structure.json inside)
+│   │   └── S0.1.1-it-works-on-my-laptop/
+│   ├── M0.2-first-container/
+│   │   ├── S0.2.1-run-hello-world/
+│   │   └── S0.2.2-run-in-background/
+│   ├── M0.3-observe-running/
+│   │   ├── S0.3.1-whats-running/
+│   │   └── S0.3.2-what-did-it-do-logs/
+│   └── M0.4-cleanup/
+│       └── S0.4.1-machine-full-of-junk/
 ├── level-1-foundations/             (Phase 3 — pending)
 │   └── structure.json              (empty items until scenarios built)
 ├── level-2-comfortable/             (Phase 4 — pending)
@@ -48,13 +58,16 @@ Docker-coda/
 └── level-7-master/                  (Phase 9 — pending)
 ```
 
-### Three-tier structure.json hierarchy (how KillerKoda discovers scenarios)
+### Two-tier structure.json hierarchy (how KillerKoda discovers scenarios)
 
-1. **Root `structure.json`** — lists the 8 levels
-2. **Per-Level `structure.json`** — lists the modules in that level
-3. **Per-Module `structure.json`** — lists the scenarios in that module
+1. **Root `structure.json`** — lists the 8 levels (treated as "sections" by KillerKoda)
+2. **Per-Level `structure.json`** — lists scenarios directly (NOT modules — KillerKoda rejects a third tier)
 
-Without these files, KillerKoda does not see the scenarios even if all `intro.md`, `stepN/text.md`, `verify.sh` files are correctly in place.
+KillerKoda does NOT support three tiers of nesting. We learned this the hard way: initially tried root → level → module → scenario, and KillerKoda rejected it with "referenced directory is not a scenario" because module directories contained `structure.json` files but no `intro.md`/`setup.sh` directly.
+
+The fix: scenarios are listed directly in each level's `structure.json`, with `path` fields that use nested paths like `M0.1-works-on-my-machine/S0.1.1-it-works-on-my-laptop` to preserve the on-disk module grouping without creating a third tier.
+
+Module directories exist on disk for organization but DO NOT have their own `structure.json`.
 
 Each scenario folder follows the KillerKoda scenario contract:
 

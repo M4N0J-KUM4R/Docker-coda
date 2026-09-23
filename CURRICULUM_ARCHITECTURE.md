@@ -804,10 +804,9 @@ Docker-coda/
 ├── legacy/                              <- archived original scenarios (reference only)
 │   └── README.md                        <- why archived, what's reusable
 ├── level-0-absolute-beginner/
-│   ├── structure.json                   <- LEVEL: lists modules in this level
+│   ├── structure.json                   <- LEVEL: lists all scenarios directly (two-tier, not three)
 │   ├── README.md                       <- level overview
-│   ├── M0.1-works-on-my-machine/
-│   │   ├── structure.json               <- MODULE: lists scenarios in this module
+│   ├── M0.1-works-on-my-machine/        <- module grouping on disk only (no structure.json here)
 │   │   └── S0.1.1-it-works-on-my-laptop/
 │   │       ├── index.json
 │   │       ├── intro.md
@@ -857,15 +856,20 @@ Every scenario folder contains exactly these files. This layout matches the stan
 | `setup.sh`                                | Provisions the environment before the learner starts. Creates files, pulls images, deliberately breaks things in troubleshooting scenarios. |
 | `assets/`                                 | Optional. Static files the scenario needs (sample apps, configs).                             |
 
-### `structure.json` — the curriculum index (three-tier hierarchy)
+### `structure.json` — the curriculum index (two-tier hierarchy)
 
-KillerKoda uses `structure.json` files to discover scenarios and render the curriculum tree. The new curriculum uses a three-tier hierarchy:
+KillerKoda uses `structure.json` files to discover scenarios and render the curriculum tree. The curriculum uses a **two-tier** hierarchy:
 
-1. **Root `structure.json`** (at repo root) — lists the 8 levels. Tells KillerKoda "this repo is a curriculum, here are its top-level sections."
-2. **Per-Level `structure.json`** (e.g., `level-0-absolute-beginner/structure.json`) — lists the modules in that level. Tells KillerKoda "Level 0 contains modules M0.1, M0.2, M0.3, M0.4."
-3. **Per-Module `structure.json`** (e.g., `M0.1-works-on-my-machine/structure.json`) — lists the scenarios in that module. Tells KillerKoda "Module M0.1 contains scenario S0.1.1."
+1. **Root `structure.json`** (at repo root) — lists the 8 levels. Each level is treated as a "section" by KillerKoda.
+2. **Per-Level `structure.json`** (e.g., `level-0-absolute-beginner/structure.json`) — lists scenarios directly. Each item's `path` points to a scenario directory (a directory containing `intro.md`, `setup.sh`, etc.).
 
-Without these files, KillerKoda does not see the scenarios — even if all the `intro.md`, `step1/text.md`, `verify.sh` files are correctly in place.
+KillerKoda does NOT support a third tier of nesting. A `structure.json`'s `items` must point to scenario directories, not to other sections. (We learned this the hard way — initially tried a three-tier hierarchy: root → level → module → scenario. KillerKoda rejected it with "referenced directory is not a scenario" because the module directories contained `structure.json` files but no `intro.md`/`setup.sh`.)
+
+#### Module grouping on disk
+
+Even though the structure.json is two-tier, we still group scenarios into module directories on disk for organizational clarity. The `path` field in the level's structure.json uses a nested path like `M0.1-works-on-my-machine/S0.1.1-it-works-on-my-laptop` to point to the scenario directory inside the module directory.
+
+Module directories do NOT have their own `structure.json` — that would create a third tier, which KillerKoda rejects. The module grouping exists only on disk and in the scenario titles (e.g., "S0.1.1 — It Works on My Laptop" implies "module 0.1, scenario 1").
 
 #### Root `structure.json` format
 
@@ -888,33 +892,24 @@ Without these files, KillerKoda does not see the scenarios — even if all the `
   "title": "Level 0 — Absolute Beginner",
   "description": "...",
   "items": [
-    { "path": "M0.1-works-on-my-machine", "title": "M0.1 — The Works-on-My-Machine Problem" },
-    { "path": "M0.2-first-container",    "title": "M0.2 — Your First Container" },
-    ...
-  ]
-}
-```
-
-#### Per-Module `structure.json` format
-
-```json
-{
-  "title": "M0.1 — The Works-on-My-Machine Problem",
-  "description": "...",
-  "items": [
-    { "path": "S0.1.1-it-works-on-my-laptop", "title": "S0.1.1 — It Works on My Laptop, Not on the Server" }
+    { "path": "M0.1-works-on-my-machine/S0.1.1-it-works-on-my-laptop", "title": "S0.1.1 — It Works on My Laptop, Not on the Server" },
+    { "path": "M0.2-first-container/S0.2.1-run-hello-world",           "title": "S0.2.1 — Run Hello World" },
+    { "path": "M0.2-first-container/S0.2.2-run-in-background",         "title": "S0.2.2 — Run a Container in the Background" },
+    { "path": "M0.3-observe-running/S0.3.1-whats-running",             "title": "S0.3.1 — What's Running on This Machine?" },
+    { "path": "M0.3-observe-running/S0.3.2-what-did-it-do-logs",       "title": "S0.3.2 — What Did That Container Just Do? (logs)" },
+    { "path": "M0.4-cleanup/S0.4.1-machine-full-of-junk",              "title": "S0.4.1 — The Machine is Full of Junk, Clean It Up (Capstone)" }
   ]
 }
 ```
 
 #### Rules for `structure.json`
 
-- Every level directory MUST have a `structure.json` listing its modules.
-- Every module directory MUST have a `structure.json` listing its scenarios.
-- The `path` field is relative to the parent directory (not absolute).
+- Every level directory MUST have a `structure.json` listing its scenarios directly (NOT via module subdirectories).
+- The `path` field is relative to the structure.json's directory. Nested paths (e.g., `M0.1-.../S0.1.1-...`) are supported.
+- Module directories MUST NOT have their own `structure.json` — that would create a third tier, which KillerKoda rejects.
 - The `title` field is what KillerKoda displays in the curriculum tree.
 - The `description` field is what KillerKoda shows when the learner hovers or opens the section.
-- Levels 1-7 currently have empty `items` arrays because their scenarios haven't been built yet. As each phase completes, the corresponding level's `structure.json` is updated to list its modules, and each module gets its own `structure.json` listing its scenarios.
+- Levels 1-7 currently have empty `items` arrays because their scenarios haven't been built yet. As each phase completes, the corresponding level's `structure.json` is updated to list its scenarios directly.
 
 ### Why per-step verify (not a single root-level verify.sh)
 
