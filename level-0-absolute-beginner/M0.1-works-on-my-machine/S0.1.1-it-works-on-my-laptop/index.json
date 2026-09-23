@@ -1,10 +1,33 @@
 {
-  "title": "It Works on My Laptop, Not on the Server",
+  "title": "S0.1.1 — It Works on My Laptop, Not on the Server",
   "description": "You just joined a team. Your teammate swears the app works on their laptop. On the server, it crashes. You will feel the exact pain that Docker was invented to solve, and then see how Docker makes the pain go away.",
-  "difficulty": "beginner",
-  "time": "15 minutes",
-  "tags": ["docker", "intro", "works-on-my-machine", "level-0"],
-  "level": 0,
-  "module": "M0.1",
-  "scenario_id": "S0.1.1"
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Try to Run Ravi's App on This Machine",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Run the Same App Inside Docker",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "What Just Happened?",
+        "text": "step3/text.md",
+        "verify": "step3/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
 }

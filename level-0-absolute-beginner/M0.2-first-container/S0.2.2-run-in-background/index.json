@@ -1,10 +1,33 @@
 {
-  "title": "Run a Container in the Background",
-  "description": "The hello-world container exited immediately. But what happens when you run something that doesn't exit — like a web server? Your terminal gets stuck. You'll learn the `-d` flag to send containers to the background, and how to check on them later.",
-  "difficulty": "beginner",
-  "time": "10 minutes",
-  "tags": ["docker", "run", "detached", "background", "level-0"],
-  "level": 0,
-  "module": "M0.2",
-  "scenario_id": "S0.2.2"
+  "title": "S0.2.2 — Run a Container in the Background",
+  "description": "The hello-world container exited immediately. But what happens when you run something that doesn't exit — like a web server? Your terminal gets stuck. You'll learn the -d flag to send containers to the background, and how to check on them later.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Run nginx the Obvious Way (and Get Stuck)",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Run nginx in the Background with -d",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "Check Whether nginx Is Still Running",
+        "text": "step3/text.md",
+        "verify": "step3/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
 }

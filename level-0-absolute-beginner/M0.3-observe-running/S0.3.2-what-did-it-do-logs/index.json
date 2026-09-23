@@ -1,10 +1,33 @@
 {
-  "title": "What Did That Container Just Do? (logs)",
+  "title": "S0.3.2 — What Did That Container Just Do? (logs)",
   "description": "Your container is running in the background. You can't see what it's doing. The `docker logs` command is how you peek inside without disturbing the container. You'll also learn to follow logs in real time.",
-  "difficulty": "beginner",
-  "time": "10 minutes",
-  "tags": ["docker", "logs", "level-0"],
-  "level": 0,
-  "module": "M0.3",
-  "scenario_id": "S0.3.2"
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Read a Container's Logs",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Follow Logs in Real Time",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "Limit and Tail the Logs",
+        "text": "step3/text.md",
+        "verify": "step3/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
 }

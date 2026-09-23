@@ -848,13 +848,75 @@ Every scenario folder contains exactly these files. This layout matches the stan
 
 | File / Dir                                | Purpose                                                                                       |
 |-------------------------------------------|-----------------------------------------------------------------------------------------------|
-| `index.json`                              | KillerKoda scenario metadata: title, description, difficulty, time, tags.                     |
+| `index.json`                              | **Required.** KillerKoda scenario metadata: title, description, intro/steps/finish paths, and `backend.imageid` (the base image the scenario runs in). |
 | `intro.md`                                | Shown when learner opens the scenario. Sets context. Short (under 200 words).                  |
 | `step1/text.md`, `step2/text.md`, ...     | One task per step directory. Each step is one focused task. Maximum 5 steps per scenario.     |
 | `step1/verify.sh`, `step2/verify.sh`, ... | Per-step validation. Called automatically by KillerKoda when learner advances. Exits 0 on success, non-zero with a hint message on failure. |
 | `finish.md`                               | Shown after final step's verify.sh passes. Explanation, reflection, extension.                |
 | `setup.sh`                                | Provisions the environment before the learner starts. Creates files, pulls images, deliberately breaks things in troubleshooting scenarios. |
 | `assets/`                                 | Optional. Static files the scenario needs (sample apps, configs).                             |
+
+### `index.json` schema (REQUIRED — KillerKoda will reject scenarios without it)
+
+A minimal working `index.json`:
+
+```json
+{
+  "title": "S0.1.1 — It Works on My Laptop, Not on the Server",
+  "description": "Short description shown in the curriculum tree.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Step 1 title (shown in the step navigation)",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Step 2 title",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}
+```
+
+#### Required fields
+
+| Field                       | Purpose                                                                                              |
+|-----------------------------|------------------------------------------------------------------------------------------------------|
+| `title`                     | Shown in the curriculum tree and at the top of the scenario                                          |
+| `description`              | Short summary shown in the curriculum tree                                                           |
+| `details.intro.text`        | Path to `intro.md` (relative to scenario dir)                                                       |
+| `details.intro.background` | Path to `setup.sh` (relative to scenario dir). KillerKoda runs this before the learner starts.       |
+| `details.steps[]`           | Array of step objects. Each step MUST have `title`, `text`, `verify`.                              |
+| `details.steps[].title`     | Step title shown in the step navigation bar                                                          |
+| `details.steps[].text`      | Path to `stepN/text.md` (relative to scenario dir)                                                  |
+| `details.steps[].verify`    | Path to `stepN/verify.sh` (relative to scenario dir). KillerKoda runs this when learner clicks "Check". |
+| `details.finish.text`       | Path to `finish.md` (relative to scenario dir)                                                      |
+| `backend.imageid`           | The base image KillerKoda provisions the learner's environment in. Use `"ubuntu"` for scenarios that need Docker available to the learner. |
+
+#### Common mistakes (we made these — don't repeat)
+
+1. **Forgetting `backend.imageid`** → KillerKoda error: `imageId unknown`. Every scenario must specify which image to run the learner's terminal in. For Docker scenarios, `"ubuntu"` is correct (the Ubuntu image comes with the toolchain needed to install Docker inside the learner environment).
+
+2. **Putting only `title`/`description`/`difficulty`/`time`/`tags` at top level** → KillerKoda ignores all of these. They're not part of the schema. The schema requires `title`, `description`, `details`, and `backend`. Difficulty/time/tags can be added as extra fields if you want, but they're not used by KillerKoda.
+
+3. **Forgetting `details.intro.background`** → KillerKoda runs `setup.sh` from this field. Without it, the environment is never provisioned and the first step's verify will fail.
+
+4. **Forgetting `details.steps[].verify`** → the step will have no "Check" button; learner can't progress.
+
+5. **Forgetting `details.finish.text`** → learner finishes the last step but never sees the post-completion explanation.
 
 ### `structure.json` — the curriculum index (two-tier hierarchy)
 

@@ -1,11 +1,38 @@
 {
-  "title": "The Machine is Full of Junk, Clean It Up (Level 0 Capstone)",
+  "title": "S0.4.1 — The Machine is Full of Junk, Clean It Up (Level 0 Capstone)",
   "description": "You inherited a Docker host from someone who left the company. There are running containers, stopped containers, dangling images, and orphaned data all over the place. You need to figure out what's there, what's safe to remove, and clean it all up. This is the Level 0 capstone — everything you've learned so far comes together here.",
-  "difficulty": "beginner",
-  "time": "15 minutes",
-  "tags": ["docker", "cleanup", "prune", "capstone", "level-0"],
-  "level": 0,
-  "module": "M0.4",
-  "scenario_id": "S0.4.1",
-  "is_capstone": true
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Survey the Mess",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Stop and Remove All Containers",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "Remove Unwanted Images",
+        "text": "step3/text.md",
+        "verify": "step3/verify.sh"
+      },
+      {
+        "title": "Deep Clean with docker system prune",
+        "text": "step4/text.md",
+        "verify": "step4/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
 }
