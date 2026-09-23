@@ -1,0 +1,11 @@
+{
+  "title": "The Machine is Full of Junk, Clean It Up (Level 0 Capstone)",
+  "description": "You inherited a Docker host from someone who left the company. There are running containers, stopped containers, dangling images, and orphaned data all over the place. You need to figure out what's there, what's safe to remove, and clean it all up. This is the Level 0 capstone — everything you've learned so far comes together here.",
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "tags": ["docker", "cleanup", "prune", "capstone", "level-0"],
+  "level": 0,
+  "module": "M0.4",
+  "scenario_id": "S0.4.1",
+  "is_capstone": true
+}

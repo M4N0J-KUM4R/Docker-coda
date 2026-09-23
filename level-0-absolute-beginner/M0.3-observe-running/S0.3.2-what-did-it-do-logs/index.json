@@ -1,0 +1,10 @@
+{
+  "title": "What Did That Container Just Do? (logs)",
+  "description": "Your container is running in the background. You can't see what it's doing. The `docker logs` command is how you peek inside without disturbing the container. You'll also learn to follow logs in real time.",
+  "difficulty": "beginner",
+  "time": "10 minutes",
+  "tags": ["docker", "logs", "level-0"],
+  "level": 0,
+  "module": "M0.3",
+  "scenario_id": "S0.3.2"
+}

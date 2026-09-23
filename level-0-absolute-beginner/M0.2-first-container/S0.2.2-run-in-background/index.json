@@ -1,0 +1,10 @@
+{
+  "title": "Run a Container in the Background",
+  "description": "The hello-world container exited immediately. But what happens when you run something that doesn't exit — like a web server? Your terminal gets stuck. You'll learn the `-d` flag to send containers to the background, and how to check on them later.",
+  "difficulty": "beginner",
+  "time": "10 minutes",
+  "tags": ["docker", "run", "detached", "background", "level-0"],
+  "level": 0,
+  "module": "M0.2",
+  "scenario_id": "S0.2.2"
+}

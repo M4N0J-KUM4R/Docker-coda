@@ -1,0 +1,10 @@
+{
+  "title": "It Works on My Laptop, Not on the Server",
+  "description": "You just joined a team. Your teammate swears the app works on their laptop. On the server, it crashes. You will feel the exact pain that Docker was invented to solve, and then see how Docker makes the pain go away.",
+  "difficulty": "beginner",
+  "time": "15 minutes",
+  "tags": ["docker", "intro", "works-on-my-machine", "level-0"],
+  "level": 0,
+  "module": "M0.1",
+  "scenario_id": "S0.1.1"
+}

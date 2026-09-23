@@ -1,0 +1,10 @@
+{
+  "title": "What's Running on This Machine?",
+  "description": "You've run a few containers. Some are running, some stopped, some you forgot about. The first thing every engineer does when they sit down at a Docker host is `docker ps`. You'll learn to use it well, plus the `-a` flag that shows stopped containers too.",
+  "difficulty": "beginner",
+  "time": "10 minutes",
+  "tags": ["docker", "ps", "inspect", "level-0"],
+  "level": 0,
+  "module": "M0.3",
+  "scenario_id": "S0.3.1"
+}

@@ -797,19 +797,25 @@ Docker-coda/
 ├── README.md
 ├── CURRICULUM_ARCHITECTURE.md          <- this file
 ├── SCENARIO_ROADMAP.md                 <- flat list of all 74 scenarios
+├── REPO_AUDIT.md                       <- audit of legacy scenarios (Phase 1.5)
 ├── MENTOR_GUIDE.md                     <- (Phase 10) how a mentor uses this curriculum
 ├── CONTRIBUTING.md                     <- (Phase 10) how to add new scenarios
+├── legacy/                             <- archived original scenarios (reference only)
+│   └── README.md                       <- why archived, what's reusable
 ├── level-0-absolute-beginner/
-│   ├── README.md
+│   ├── README.md                       <- level overview
 │   ├── M0.1-works-on-my-machine/
 │   │   └── S0.1.1-it-works-on-my-laptop/
 │   │       ├── index.json
 │   │       ├── intro.md
-│   │       ├── step1.md
-│   │       ├── step2.md
+│   │       ├── step1/
+│   │       │   ├── text.md
+│   │       │   └── verify.sh
+│   │       ├── step2/
+│   │       │   ├── text.md
+│   │       │   └── verify.sh
 │   │       ├── finish.md
 │   │       ├── setup.sh
-│   │       ├── verify.sh
 │   │       └── assets/
 │   ├── M0.2-first-container/
 │   ├── M0.3-observe-running/
@@ -836,18 +842,25 @@ Each scenario folder follows the KillerKoda scenario contract (next section).
 
 ## 12. Per-Scenario File Contract
 
-Every scenario folder contains exactly these files:
+Every scenario folder contains exactly these files. This layout matches the standard KillerKoda scenario format so scenarios can be loaded directly into KillerKoda without modification.
 
-| File                            | Purpose                                                                                       |
-|---------------------------------|-----------------------------------------------------------------------------------------------|
-| `index.json`                    | KillerKoda scenario metadata: title, description, difficulty, time, tags.                     |
-| `intro.md`                      | Shown when learner opens the scenario. Sets context. Short.                                   |
-| `step1.md`, `step2.md`, ...     | One step per file. Each step is one task. Maximum 5 steps.                                    |
-| `finish.md`                     | Shown after final validation passes. Explanation + reflection + extension.                   |
-| `setup.sh`                      | Provisions the environment before the learner starts. Creates files, pulls images, deliberately breaks things in troubleshooting scenarios. |
-| `verify.sh`                     | Called by the learner or by KillerKoda's check system. Exits 0 with success message, or non-zero with hint message. |
-| `cleanup.sh`                    | Optional. Called if learner wants to reset the scenario to initial state.                     |
-| `assets/`                       | Optional. Static files the scenario needs (sample apps, configs).                             |
+| File / Dir                                | Purpose                                                                                       |
+|-------------------------------------------|-----------------------------------------------------------------------------------------------|
+| `index.json`                              | KillerKoda scenario metadata: title, description, difficulty, time, tags.                     |
+| `intro.md`                                | Shown when learner opens the scenario. Sets context. Short (under 200 words).                  |
+| `step1/text.md`, `step2/text.md`, ...     | One task per step directory. Each step is one focused task. Maximum 5 steps per scenario.     |
+| `step1/verify.sh`, `step2/verify.sh`, ... | Per-step validation. Called automatically by KillerKoda when learner advances. Exits 0 on success, non-zero with a hint message on failure. |
+| `finish.md`                               | Shown after final step's verify.sh passes. Explanation, reflection, extension.                |
+| `setup.sh`                                | Provisions the environment before the learner starts. Creates files, pulls images, deliberately breaks things in troubleshooting scenarios. |
+| `assets/`                                 | Optional. Static files the scenario needs (sample apps, configs).                             |
+
+### Why per-step verify (not a single root-level verify.sh)
+
+The original architecture draft specified a single root-level `verify.sh`. We've revised this to match the standard KillerKoda layout (per-step verify) for three reasons:
+
+1. **Progressive feedback** — the learner learns whether they got step 1 right before attempting step 2, rather than discovering at the end that they were wrong from the start
+2. **KillerKoda native** — the platform expects this layout; a root-level `verify.sh` would require custom integration
+3. **Granular hints** — when step 2's verify fails, the hint can be specific to step 2's concept, not a generic "something is wrong"
 
 ### `setup.sh` rules
 
@@ -855,26 +868,38 @@ Every scenario folder contains exactly these files:
 - Must check for required tools (`docker`, `docker compose`) and fail with a clear message if missing.
 - Must NOT print anything on success (KillerKoda captures stdout).
 - Must complete in under 60 seconds for Levels 0-3, under 120 seconds for Levels 4-7.
+- Must clean up any prior state from a previous run (containers, volumes, networks created by this scenario).
 
-### `verify.sh` rules
+### `verify.sh` rules (per step)
 
-- Must check final state, not command history.
+- Must check final state, not command history. Never check whether a particular command was run.
 - Must print a clear `PASS: <message>` on success.
 - Must print a clear `FAIL: <hint>` on failure (not just an exit code).
 - Must exit 0 on success, 1 on failure.
 - Must complete in under 10 seconds.
+- Must be safe to re-run (idempotent).
 
 ### `intro.md` rules
 
 - Maximum 200 words.
 - Must contain: Situation, Mission, What You Already Know, What You Need to Figure Out.
 - Must NOT contain the answer.
+- Must NOT pre-teach concepts — concepts come just-in-time in the steps.
 
-### Step file rules
+### Step `text.md` rules
 
 - Each step is one task. Not three tasks in one file.
-- Each step ends with a clear "Now run `verify.sh` to check your work" call to action (or moves to the next step).
-- No step gives the full answer. Hints go in a "Hints" section at the bottom of the step file.
+- Step text introduces the concept *because the learner needs it* to solve the current task — not before.
+- Step text ends with a clear "Run `verify.sh`" call to action (or moves to the next step).
+- Step text must NOT give the full answer. Hints go in a "Hints" section at the bottom of the file.
+- Every step must have a Hints section with Hint 1 through Hint 4 (direction → clue → concept → specific command).
+
+### `finish.md` rules
+
+- Must contain all four sections: "What Actually Happened", "Why This Matters", "Break It / Think About This", "Challenge".
+- "Break It" — a way for the learner to intentionally reintroduce the failure and confirm they understand the cause.
+- "Think About This" — one reflection question that requires the learner to reason about an edge case or alternative scenario.
+- "Challenge" — a harder extension of the same problem that requires the learner to apply the concept independently.
 
 ---
 

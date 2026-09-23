@@ -136,8 +136,10 @@ For the full curriculum architecture, dependency graph, testing strategy, and pe
 
 | Phase | Status     |
 |-------|------------|
-| 1     | Architecture (this file + `CURRICULUM_ARCHITECTURE.md`) — done |
-| 2     | Level 0 scenarios — pending |
+| 1     | Architecture — done (commit `fa303b0`) |
+| 1.5   | Audit of legacy scenarios — done (commit `2c4abf9`) |
+| 1.75  | Archive legacy to `legacy/`, update architecture to per-step verify layout — done |
+| 2     | Level 0 scenarios — done (6 scenarios written, syntax-checked) |
 | 3     | Level 1 scenarios — pending |
 | 4     | Level 2 scenarios — pending |
 | 5     | Level 3 scenarios — pending |
