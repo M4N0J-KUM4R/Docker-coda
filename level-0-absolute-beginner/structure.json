@@ -1,0 +1,22 @@
+{
+  "title": "Level 0 — Absolute Beginner",
+  "description": "First contact with Docker. Build a mental model of why Docker exists, run your first containers, observe what's running, read logs, and clean up a messy host. No prior knowledge assumed.",
+  "items": [
+    {
+      "path": "M0.1-works-on-my-machine",
+      "title": "M0.1 — The Works-on-My-Machine Problem"
+    },
+    {
+      "path": "M0.2-first-container",
+      "title": "M0.2 — Your First Container"
+    },
+    {
+      "path": "M0.3-observe-running",
+      "title": "M0.3 — Looking at What's Running"
+    },
+    {
+      "path": "M0.4-cleanup",
+      "title": "M0.4 — Cleaning Up (Capstone)"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "M0.1 — The Works-on-My-Machine Problem",
+  "description": "Feel the pain Docker was invented to solve. A teammate's script works on their laptop but fails on this machine. You'll run it directly, watch it fail, then run it inside Docker and watch it work.",
+  "items": [
+    {
+      "path": "S0.1.1-it-works-on-my-laptop",
+      "title": "S0.1.1 — It Works on My Laptop, Not on the Server"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "M0.2 — Your First Container",
+  "description": "Run your first pre-built container from Docker Hub. Then learn what happens when an image's command never exits — and how to get your shell back.",
+  "items": [
+    {
+      "path": "S0.2.1-run-hello-world",
+      "title": "S0.2.1 — Run Hello World"
+    },
+    {
+      "path": "S0.2.2-run-in-background",
+      "title": "S0.2.2 — Run a Container in the Background"
+    }
+  ]
+}

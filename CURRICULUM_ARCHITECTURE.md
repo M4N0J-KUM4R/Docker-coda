@@ -795,16 +795,19 @@ Passing score: 75/100. Learner self-evaluates; mentor (in a real mentoring conte
 ```
 Docker-coda/
 ├── README.md
-├── CURRICULUM_ARCHITECTURE.md          <- this file
-├── SCENARIO_ROADMAP.md                 <- flat list of all 74 scenarios
-├── REPO_AUDIT.md                       <- audit of legacy scenarios (Phase 1.5)
-├── MENTOR_GUIDE.md                     <- (Phase 10) how a mentor uses this curriculum
-├── CONTRIBUTING.md                     <- (Phase 10) how to add new scenarios
-├── legacy/                             <- archived original scenarios (reference only)
-│   └── README.md                       <- why archived, what's reusable
+├── structure.json                        <- ROOT: lists all 8 levels (KillerKoda entry point)
+├── CURRICULUM_ARCHITECTURE.md            <- this file
+├── SCENARIO_ROADMAP.md                  <- flat list of all 74 scenarios
+├── REPO_AUDIT.md                        <- audit of legacy scenarios (Phase 1.5)
+├── MENTOR_GUIDE.md                      <- (Phase 10) how a mentor uses this curriculum
+├── CONTRIBUTING.md                      <- (Phase 10) how to add new scenarios
+├── legacy/                              <- archived original scenarios (reference only)
+│   └── README.md                        <- why archived, what's reusable
 ├── level-0-absolute-beginner/
+│   ├── structure.json                   <- LEVEL: lists modules in this level
 │   ├── README.md                       <- level overview
 │   ├── M0.1-works-on-my-machine/
+│   │   ├── structure.json               <- MODULE: lists scenarios in this module
 │   │   └── S0.1.1-it-works-on-my-laptop/
 │   │       ├── index.json
 │   │       ├── intro.md
@@ -821,19 +824,19 @@ Docker-coda/
 │   ├── M0.3-observe-running/
 │   └── M0.4-cleanup/
 ├── level-1-foundations/
+│   └── structure.json                   <- LEVEL: empty items until Phase 3 builds scenarios
 ├── level-2-comfortable/
+│   └── structure.json
 ├── level-3-intermediate/
+│   └── structure.json
 ├── level-4-advanced/
+│   └── structure.json
 ├── level-5-professional/
+│   └── structure.json
 ├── level-6-expert/
+│   └── structure.json
 └── level-7-master/
-    └── M7.1-capstone/
-        └── S7.1.1-build-it/
-            ├── brief.md
-            ├── rubric.md
-            ├── starter-app/
-            ├── verify.sh
-            └── submit.md
+    └── structure.json
 ```
 
 Each scenario folder follows the KillerKoda scenario contract (next section).
@@ -853,6 +856,65 @@ Every scenario folder contains exactly these files. This layout matches the stan
 | `finish.md`                               | Shown after final step's verify.sh passes. Explanation, reflection, extension.                |
 | `setup.sh`                                | Provisions the environment before the learner starts. Creates files, pulls images, deliberately breaks things in troubleshooting scenarios. |
 | `assets/`                                 | Optional. Static files the scenario needs (sample apps, configs).                             |
+
+### `structure.json` — the curriculum index (three-tier hierarchy)
+
+KillerKoda uses `structure.json` files to discover scenarios and render the curriculum tree. The new curriculum uses a three-tier hierarchy:
+
+1. **Root `structure.json`** (at repo root) — lists the 8 levels. Tells KillerKoda "this repo is a curriculum, here are its top-level sections."
+2. **Per-Level `structure.json`** (e.g., `level-0-absolute-beginner/structure.json`) — lists the modules in that level. Tells KillerKoda "Level 0 contains modules M0.1, M0.2, M0.3, M0.4."
+3. **Per-Module `structure.json`** (e.g., `M0.1-works-on-my-machine/structure.json`) — lists the scenarios in that module. Tells KillerKoda "Module M0.1 contains scenario S0.1.1."
+
+Without these files, KillerKoda does not see the scenarios — even if all the `intro.md`, `step1/text.md`, `verify.sh` files are correctly in place.
+
+#### Root `structure.json` format
+
+```json
+{
+  "title": "Docker — From Absolute Beginner to Master",
+  "description": "...",
+  "items": [
+    { "path": "level-0-absolute-beginner", "title": "Level 0 — Absolute Beginner" },
+    { "path": "level-1-foundations",        "title": "Level 1 — Foundations" },
+    ...
+  ]
+}
+```
+
+#### Per-Level `structure.json` format
+
+```json
+{
+  "title": "Level 0 — Absolute Beginner",
+  "description": "...",
+  "items": [
+    { "path": "M0.1-works-on-my-machine", "title": "M0.1 — The Works-on-My-Machine Problem" },
+    { "path": "M0.2-first-container",    "title": "M0.2 — Your First Container" },
+    ...
+  ]
+}
+```
+
+#### Per-Module `structure.json` format
+
+```json
+{
+  "title": "M0.1 — The Works-on-My-Machine Problem",
+  "description": "...",
+  "items": [
+    { "path": "S0.1.1-it-works-on-my-laptop", "title": "S0.1.1 — It Works on My Laptop, Not on the Server" }
+  ]
+}
+```
+
+#### Rules for `structure.json`
+
+- Every level directory MUST have a `structure.json` listing its modules.
+- Every module directory MUST have a `structure.json` listing its scenarios.
+- The `path` field is relative to the parent directory (not absolute).
+- The `title` field is what KillerKoda displays in the curriculum tree.
+- The `description` field is what KillerKoda shows when the learner hovers or opens the section.
+- Levels 1-7 currently have empty `items` arrays because their scenarios haven't been built yet. As each phase completes, the corresponding level's `structure.json` is updated to list its modules, and each module gets its own `structure.json` listing its scenarios.
 
 ### Why per-step verify (not a single root-level verify.sh)
 

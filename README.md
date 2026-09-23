@@ -31,17 +31,30 @@ Read the curriculum architecture first:
 ```
 Docker-coda/
 ├── README.md                       (this file)
+├── structure.json                  (ROOT: lists all 8 levels — KillerKoda entry point)
 ├── CURRICULUM_ARCHITECTURE.md       (Phase 1 — architecture)
 ├── SCENARIO_ROADMAP.md              (Phase 1 — scenario list)
-├── level-0-absolute-beginner/       (Phase 2 — 6 scenarios)
-├── level-1-foundations/             (Phase 3 — 10 scenarios)
-├── level-2-comfortable/             (Phase 4 — 9 scenarios)
-├── level-3-intermediate/            (Phase 5 — 14 scenarios)
-├── level-4-advanced/                (Phase 6 — 12 scenarios)
-├── level-5-professional/            (Phase 7 — 14 scenarios)
-├── level-6-expert/                  (Phase 8 — 8 scenarios)
-└── level-7-master/                  (Phase 9 — 1 capstone)
+├── REPO_AUDIT.md                    (Phase 1.5 — legacy audit)
+├── legacy/                          (archived original scenarios, reference only)
+├── level-0-absolute-beginner/       (Phase 2 — 6 scenarios, COMPLETE)
+│   └── structure.json              (lists modules in Level 0)
+├── level-1-foundations/             (Phase 3 — pending)
+│   └── structure.json              (empty items until scenarios built)
+├── level-2-comfortable/             (Phase 4 — pending)
+├── level-3-intermediate/            (Phase 5 — pending)
+├── level-4-advanced/                (Phase 6 — pending)
+├── level-5-professional/            (Phase 7 — pending)
+├── level-6-expert/                  (Phase 8 — pending)
+└── level-7-master/                  (Phase 9 — pending)
 ```
+
+### Three-tier structure.json hierarchy (how KillerKoda discovers scenarios)
+
+1. **Root `structure.json`** — lists the 8 levels
+2. **Per-Level `structure.json`** — lists the modules in that level
+3. **Per-Module `structure.json`** — lists the scenarios in that module
+
+Without these files, KillerKoda does not see the scenarios even if all `intro.md`, `stepN/text.md`, `verify.sh` files are correctly in place.
 
 Each scenario folder follows the KillerKoda scenario contract:
 
@@ -49,11 +62,14 @@ Each scenario folder follows the KillerKoda scenario contract:
 S{N.M.S}-{scenario-slug}/
 ├── index.json     (scenario metadata)
 ├── intro.md       (context + mission, under 200 words)
-├── step1.md       (one task per step file)
-├── step2.md
+├── step1/
+│   ├── text.md    (one task per step file)
+│   └── verify.sh  (per-step validation, checks end state not commands run)
+├── step2/
+│   ├── text.md
+│   └── verify.sh
 ├── finish.md      (post-validation explanation, reflection, extension)
 ├── setup.sh       (provisions environment, idempotent)
-├── verify.sh      (checks final state, not commands run)
 └── assets/        (optional static files)
 ```
 

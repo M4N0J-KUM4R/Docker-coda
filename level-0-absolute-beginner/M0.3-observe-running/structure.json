@@ -1,0 +1,14 @@
+{
+  "title": "M0.3 — Looking at What's Running",
+  "description": "The first command every engineer types when they sit down at a Docker host: docker ps. Learn to use it well — with filters, formats, and the -a flag for stopped containers. Then learn to read container logs.",
+  "items": [
+    {
+      "path": "S0.3.1-whats-running",
+      "title": "S0.3.1 — What's Running on This Machine?"
+    },
+    {
+      "path": "S0.3.2-what-did-it-do-logs",
+      "title": "S0.3.2 — What Did That Container Just Do? (logs)"
+    }
+  ]
+}

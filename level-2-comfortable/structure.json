@@ -1,0 +1,5 @@
+{
+  "title": "Level 2 — Comfortable User",
+  "description": "Write your first Dockerfile. Understand layered filesystem and build cache. Configure images with env vars. Run multi-container apps with docker-compose. Use custom networks for container-to-container communication.",
+  "items": []
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Level 1 — Foundations",
+  "description": "Pull images, run containers with options, exec into running containers, read logs, persist data with volumes, and map ports so containers are reachable from outside. Core Docker skills that everything else builds on.",
+  "items": []
+}

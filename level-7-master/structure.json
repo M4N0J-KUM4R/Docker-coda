@@ -1,0 +1,5 @@
+{
+  "title": "Level 7 — Master",
+  "description": "Open-ended capstone. Take a vague business requirement ('we need to deploy this small web app — it should be reliable, secure, observable, and easy for developers to update'), design the architecture, implement it, test it, break it, recover it, and explain every decision.",
+  "items": []
+}
