@@ -2,7 +2,7 @@
 
 You just joined the platform team at a small company. Your teammate Ravi hands you a Python script and says, "This works on my laptop, but it crashes on the server. Fix it."
 
-The script is in `app.py` (already in your working directory). It just prints a welcome message. It uses Python 3.10 syntax — the `match` statement, which doesn't exist in older Python versions.
+Ravi will send you the script in step 1 (you'll create it from a code block). It just prints a welcome message. It uses Python 3.10 syntax — the `match` statement, which doesn't exist in older Python versions.
 
 ## Your Mission
 

@@ -6,7 +6,7 @@ Real containers produce huge logs — megabytes of output. You usually don't wan
 
 ```bash
 docker logs --tail 5 logs-noisy
-```
+```{{exec}}
 
 Shows only the last 5 lines. `--tail 0` shows nothing (sometimes useful). `--tail 100` shows the last 100.
 
@@ -14,7 +14,7 @@ Shows only the last 5 lines. `--tail 0` shows nothing (sometimes useful). `--tai
 
 ```bash
 docker logs --timestamps logs-noisy
-```
+```{{exec}}
 
 (Or `--timestamps` + `-t` for short.) Prefixes each line with the timestamp Docker received it:
 
@@ -27,7 +27,7 @@ docker logs --timestamps logs-noisy
 
 ```bash
 docker logs --since 1m logs-noisy
-```
+```{{exec}}
 
 Shows only logs from the last 1 minute. You can also use `--since 2h`, `--since 30s`, or `--since 2025-01-01T12:00:00`.
 
@@ -37,7 +37,7 @@ You can combine `--tail`, `--timestamps`, `--follow`:
 
 ```bash
 docker logs --tail 10 --follow --timestamps logs-noisy
-```
+```{{exec}}
 
 This shows the last 10 lines with timestamps, then keeps following for new lines.
 
@@ -47,7 +47,7 @@ You deploy a web app. Users start complaining it's broken. You SSH into the serv
 
 ```bash
 docker logs --tail 50 --follow my-web-app
-```
+```{{exec}}
 
 This shows you the last 50 log lines from the app, then keeps streaming new ones as they come in. You're watching the app's behavior in real time.
 

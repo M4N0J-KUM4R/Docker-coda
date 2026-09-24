@@ -38,21 +38,24 @@ This step is mostly conceptual — no command needed. But if you want to inspect
 
 ### Hint 1
 You can see what Python version is inside the image:
-```
+
+```bash
 docker run --rm ravis-app python --version
-```
+```{{exec}}
 
 ### Hint 2
 You can see what files are inside the image:
-```
+
+```bash
 docker run --rm ravis-app ls -la /app
-```
+```{{exec}}
 
 ### Hint 3
 You can see the layers and instructions that built the image:
-```
+
+```bash
 docker image history ravis-app
-```
+```{{exec}}
 
 ### Hint 4
 The point of this step is conceptual — just click Next when you understand why the script worked inside Docker but not outside.

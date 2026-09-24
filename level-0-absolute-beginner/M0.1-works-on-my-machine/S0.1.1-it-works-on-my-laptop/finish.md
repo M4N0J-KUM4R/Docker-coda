@@ -28,7 +28,7 @@ Remove the image and try running the script directly again:
 ```bash
 docker rmi ravis-app
 python3 app.py
-```
+```{{exec}}
 
 You should see the same failure you saw in Step 1. The script hasn't changed. The host hasn't changed. Only the Docker image is gone. That proves it was Docker that made the difference.
 
@@ -36,7 +36,7 @@ Rebuild when you're done:
 
 ```bash
 docker build -t ravis-app .
-```
+```{{exec}}
 
 ## Think About This
 
@@ -48,12 +48,33 @@ Suppose Ravi's script depended not just on Python 3.11, but also on a specific v
 
 Modify the Dockerfile in your working directory so that the image installs the `requests` package before running the script. Then add a single line to `app.py` that imports `requests` and prints its version:
 
-```python
+```bash
+# Add to app.py (using your favorite editor, or use cat >>):
+cat >> app.py <<'EOF'
 import requests
 print(f"requests version: {requests.__version__}")
-```
+EOF
+```{{exec}}
 
-Rebuild the image. Run it. Confirm it prints the requests version. Then run `python3 -c "import requests; print(requests.__version__)"` directly on the host — and notice whether the version matches.
+```bash
+# Update Dockerfile to install requests:
+cat > Dockerfile <<'EOF'
+FROM python:3.11-slim
+WORKDIR /app
+RUN pip install --no-cache-dir requests==2.31.0
+COPY app.py .
+CMD ["python", "app.py"]
+EOF
+```{{exec}}
+
+Rebuild and run:
+
+```bash
+docker build -t ravis-app .
+docker run --rm --name ravis-app ravis-app
+```{{exec}}
+
+Confirm it prints the requests version. Then run `python3 -c "import requests; print(requests.__version__)"` directly on the host — and notice whether the version matches.
 
 This is your first taste of "the image carries its own dependencies." Hold onto this idea. Every scenario from here on builds on it.
 

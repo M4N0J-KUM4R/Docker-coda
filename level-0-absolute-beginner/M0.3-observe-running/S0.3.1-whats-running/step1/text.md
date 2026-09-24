@@ -6,7 +6,7 @@ I've started a few containers in the background for you. Let's find them.
 
 ```bash
 docker ps
-```
+```{{exec}}
 
 ## What you should see
 

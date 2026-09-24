@@ -34,13 +34,13 @@ You can check this. List the images on your machine:
 
 ```bash
 docker images
-```
+```{{exec}}
 
 You'll see `hello-world` listed. Now list containers (including stopped ones):
 
 ```bash
 docker ps -a
-```
+```{{exec}}
 
 You'll see one or more containers that were created from `hello-world`. Each `docker run` created a new container, even though they all came from the same image.
 

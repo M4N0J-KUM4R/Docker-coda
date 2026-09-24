@@ -2,15 +2,43 @@
 
 Ravi said the script works on his laptop. You don't know what Python version is on this machine. Neither does Ravi. Let's find out the hard way.
 
-## Try this
+## Create Ravi's script
 
-Run Ravi's script directly:
+Ravi sent you his Python script. Click the block below to create the file `app.py` in your working directory. (The `{{exec}}` button runs all the commands in the block in your terminal.)
+
+```bash
+cat > app.py <<'PYEOF'
+def handle_request(route):
+    match route.split("/"):
+        case [""]:
+            return "Welcome to the home page."
+        case ["users"]:
+            return "Listing all users."
+        case ["users", user_id]:
+            return f"Showing user {user_id}."
+        case _:
+            return "404 Not Found."
+
+if __name__ == "__main__":
+    print("=== Ravi's App ===")
+    print(handle_request(""))
+    print(handle_request("users"))
+    print(handle_request("users/42"))
+    print(handle_request("unknown/path"))
+PYEOF
+```{{exec}}
+
+Verify the file was created:
+
+```bash
+ls app.py && cat app.py
+```{{exec}}
+
+## Try to run it
 
 ```bash
 python3 app.py
-```
-
-(If `python3` is not found, try `python`. If neither is found, that's actually a perfect example of the problem we're about to solve.)
+```{{exec}}
 
 ## Observe what happens
 
@@ -24,24 +52,33 @@ Whichever one happened, the point is the same: **the script's behavior depends o
 
 That is the core problem. Ravi's laptop has Python 3.11. The server has Python 3.6 (or no Python at all). Same script, different results.
 
-## When you've tried it
+## Mark that you've observed the result
 
-Click "Next" to see what just happened — and then we'll fix it with Docker.
+Once you've seen what happened (success or failure), create this marker file so the verification step knows you've tried:
+
+```bash
+touch /root/.step1-observed
+```{{exec}}
+
+## When you've done all the above
+
+Click "Check" to verify, then click "Next" to see how Docker fixes this.
 
 ---
 
 ## Hints
 
-You probably don't need hints for this step — just try the command and observe. But if you're stuck:
-
 ### Hint 1
-The file `app.py` is already in your working directory. You don't need to navigate anywhere.
+Just click each `{{exec}}` button in order. The first creates the file, the second runs it, the third creates the marker.
 
 ### Hint 2
-If you got `command not found`, that's the point. Don't fix it by installing Python. Read on.
+If you got `command not found` for python3, that's the point. Don't fix it by installing Python. Read on.
 
 ### Hint 3
 If you got a syntax error, the error message itself tells you the Python version is too old to understand `match`.
 
 ### Hint 4
-The exact command is `python3 app.py`. If it fails, that's the lesson.
+The three commands to run (by clicking each `{{exec}}` block):
+1. The heredoc that creates `app.py`
+2. `python3 app.py`
+3. `touch /root/.step1-observed`

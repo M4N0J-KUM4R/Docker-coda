@@ -6,7 +6,7 @@ Now we clean up images. Your team lead said to keep `nginx:alpine` and `python:3
 
 ```bash
 docker rmi hello-world
-```
+```{{exec}}
 
 You should see Docker delete the image and reclaim disk space:
 
@@ -22,7 +22,7 @@ Remove each unwanted image by name:
 
 ```bash
 docker rmi alpine:3.19 redis:alpine busybox:latest junk:old-experiment
-```
+```{{exec}}
 
 You might see an error like:
 
@@ -38,7 +38,7 @@ The fix: delete `junk:old-experiment` first, then `alpine:3.19`. Try the command
 
 ```bash
 docker images
-```
+```{{exec}}
 
 You should see exactly two images:
 

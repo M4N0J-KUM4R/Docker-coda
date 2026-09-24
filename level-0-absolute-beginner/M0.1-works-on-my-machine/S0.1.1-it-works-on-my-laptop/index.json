@@ -6,12 +6,6 @@
       "text": "intro.md",
       "background": "setup.sh"
     },
-    "assets": {
-      "host01": [
-        {"file": "app.py", "target": "~/"},
-        {"file": "Dockerfile", "target": "~/"}
-      ]
-    },
     "steps": [
       {
         "title": "Try to Run Ravi's App on This Machine",

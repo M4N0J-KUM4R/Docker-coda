@@ -6,7 +6,7 @@
 
 ```bash
 docker ps -a
-```
+```{{exec}}
 
 The `-a` flag stands for "all" — show all containers, running and stopped.
 
@@ -40,13 +40,13 @@ Restart the stopped hello-world:
 
 ```bash
 docker start observer-hello
-```
+```{{exec}}
 
 What happened? `docker start` starts the container, but in detached mode by default. You don't see the output. The container ran, printed its message again, and exited again. You can check:
 
 ```bash
 docker ps -a --filter "name=observer-hello"
-```
+```{{exec}}
 
 Look at the CREATED vs STATUS columns. CREATED is when the container was first created. STATUS will show "Exited (0) ... ago" with a recent timestamp — proving it just restarted.
 

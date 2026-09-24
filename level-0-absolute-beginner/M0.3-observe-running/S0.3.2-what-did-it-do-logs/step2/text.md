@@ -6,7 +6,7 @@ Reading past logs is useful, but you often want to watch what's happening RIGHT 
 
 ```bash
 docker logs --follow logs-noisy
-```
+```{{exec}}
 
 (The `--follow` flag is sometimes shortened to `-f`. Both work.)
 
@@ -36,7 +36,7 @@ Verify the container is still running:
 
 ```bash
 docker ps --filter "name=logs-noisy"
-```
+```{{exec}}
 
 Status: `Up X minutes`. Good.
 

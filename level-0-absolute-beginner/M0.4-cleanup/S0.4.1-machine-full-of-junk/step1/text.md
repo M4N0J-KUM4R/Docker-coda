@@ -8,13 +8,13 @@ List all containers (running and stopped):
 
 ```bash
 docker ps -a
-```
+```{{exec}}
 
 List all images:
 
 ```bash
 docker images
-```
+```{{exec}}
 
 Look at the output. Notice:
 

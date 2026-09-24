@@ -8,25 +8,42 @@ Instead of asking this machine's Python to run the script, we'll ask Docker to b
 
 Think of a container as a sealed shipping container. Inside the shipping container is everything the app needs: the Python interpreter, the script, the libraries. The shipping container doesn't care what's outside it. It just runs what's inside it.
 
-The instruction for "build me a shipping container with Python 3.11 and Ravi's app inside it" is written in a file called a `Dockerfile`. There's already one in your working directory. Don't read it yet — just use it.
+The instruction for "build me a shipping container with Python 3.11 and Ravi's app inside it" is written in a file called a `Dockerfile`.
 
-## Try this
+## Create the Dockerfile
 
-Build the image:
+Click the block below to create `Dockerfile` in your working directory:
+
+```bash
+cat > Dockerfile <<'DOCKEREOF'
+FROM python:3.11-slim
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]
+DOCKEREOF
+```{{exec}}
+
+Verify it was created:
+
+```bash
+cat Dockerfile
+```{{exec}}
+
+## Build the image
 
 ```bash
 docker build -t ravis-app .
-```
+```{{exec}}
 
 What this does, in plain English: "Docker, look at the Dockerfile in the current directory (`.`), follow its instructions, and produce a packaged-up image. Name it `ravis-app`."
 
 You'll see Docker download Python 3.11, copy `app.py` into the image, and tag the result. This takes a few seconds the first time.
 
-Then run it:
+## Run the image
 
 ```bash
 docker run --rm --name ravis-app ravis-app
-```
+```{{exec}}
 
 That says: "Docker, start a container based on the `ravis-app` image. When it exits, remove it (`--rm`). Give the running container the name `ravis-app`."
 
@@ -46,24 +63,23 @@ The exact same `app.py` that failed a moment ago now works perfectly.
 
 ## When you've seen the output
 
-Click "Next" to talk about what just happened.
+Click "Check" to verify, then click "Next" to talk about what just happened.
 
 ---
 
 ## Hints
 
 ### Hint 1
-The two commands are listed above. Run them in order: `docker build` first, then `docker run`.
+Click each `{{exec}}` button in order: create Dockerfile, then build, then run.
 
 ### Hint 2
-If `docker build` says "Cannot connect to the Docker daemon", Docker isn't running. Start Docker Desktop (or `sudo systemctl start docker` on Linux).
+If `docker build` says "Cannot connect to the Docker daemon", Docker isn't running. Start it: `sudo systemctl start docker` or `service docker start`.
 
 ### Hint 3
-If `docker run` says "permission denied", your user isn't in the `docker` group. On Linux: `sudo usermod -aG docker $USER` then log out and back in. Or just prefix the docker commands with `sudo`.
+If `docker run` says "permission denied", your user isn't in the `docker` group. Prefix commands with `sudo`, or run: `sudo usermod -aG docker $USER` and re-login.
 
 ### Hint 4
-Exact commands:
-```
-docker build -t ravis-app .
-docker run --rm --name ravis-app ravis-app
-```
+The three commands (in order):
+1. Heredoc to create Dockerfile
+2. `docker build -t ravis-app .`
+3. `docker run --rm --name ravis-app ravis-app`

@@ -6,7 +6,7 @@ When you run a container with `-d`, Docker captures the container's stdout and s
 
 ```bash
 docker logs logs-nginx
-```
+```{{exec}}
 
 ## What you should see
 
@@ -37,7 +37,7 @@ The hello-world container in this scenario is stopped (it exits after printing).
 
 ```bash
 docker logs logs-hello
-```
+```{{exec}}
 
 Yes — you should see the "Hello from Docker!" message even though the container is no longer running. Docker stores the logs even after the container stops.
 

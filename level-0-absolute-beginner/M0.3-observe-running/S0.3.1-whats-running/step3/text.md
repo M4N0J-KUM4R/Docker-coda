@@ -6,7 +6,7 @@ In real environments, you'll have dozens of containers. `docker ps -a` becomes a
 
 ```bash
 docker ps -a --filter "name=observer-alpine"
-```
+```{{exec}}
 
 This shows only containers whose name contains "observer-alpine" — i.e., both `observer-alpine-1` and `observer-alpine-2`.
 
@@ -14,7 +14,7 @@ This shows only containers whose name contains "observer-alpine" — i.e., both 
 
 ```bash
 docker ps -a --filter "status=exited"
-```
+```{{exec}}
 
 This shows only stopped containers. Useful when you want to clean up.
 
@@ -22,7 +22,7 @@ This shows only stopped containers. Useful when you want to clean up.
 
 ```bash
 docker ps -a --filter "ancestor=alpine:3.19"
-```
+```{{exec}}
 
 This shows only containers created from the `alpine:3.19` image.
 
@@ -32,7 +32,7 @@ Sometimes you don't want the whole table. You just want names, or just IDs. The 
 
 ```bash
 docker ps -a --format '{{.Names}}'
-```
+```{{exec}}
 
 Outputs just the container names, one per line:
 
@@ -48,7 +48,7 @@ Or with more info:
 
 ```bash
 docker ps -a --format 'table {{.Names}}\t{{.Status}}\t{{.Image}}'
-```
+```{{exec}}
 
 Outputs a clean custom table:
 
@@ -67,7 +67,7 @@ List the names of all stopped containers, ready to be removed:
 
 ```bash
 docker ps -a --filter "status=exited" --format '{{.Names}}'
-```
+```{{exec}}
 
 This is what you'll type before `docker rm $(docker ps -aq --filter "status=exited")` — which removes all stopped containers in one go. (Don't run that yet — we'll do it in the next scenario.)
 

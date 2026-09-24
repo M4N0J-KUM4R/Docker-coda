@@ -8,7 +8,7 @@ The container is running in the background. How do you actually know?
 
 ```bash
 docker ps
-```
+```{{exec}}
 
 You should see a table with columns:
 
@@ -28,7 +28,7 @@ Run:
 
 ```bash
 docker ps -a
-```
+```{{exec}}
 
 The `-a` flag means "all" — including stopped containers. You'll see `my-nginx-background` (running) AND the old `my-nginx-foreground` (exited, if it still exists).
 
@@ -38,7 +38,7 @@ You're done with it for now. Stop it cleanly:
 
 ```bash
 docker stop my-nginx-background
-```
+```{{exec}}
 
 Docker sends a SIGTERM to nginx. nginx gracefully shuts down. The container stops but isn't removed — `docker ps -a` will still show it.
 
@@ -46,13 +46,13 @@ Then remove it:
 
 ```bash
 docker rm my-nginx-background
-```
+```{{exec}}
 
 Verify it's gone:
 
 ```bash
 docker ps -a
-```
+```{{exec}}
 
 The container is gone. The image (`nginx:alpine`) is still on your machine — you can run it again any time without pulling.
 

@@ -8,7 +8,7 @@ Even after removing containers and images, Docker leaves behind "dangling" stuff
 
 ```bash
 docker system prune -f
-```
+```{{exec}}
 
 (The `-f` flag skips the "are you sure?" prompt. Without it, Docker asks "Are you sure you want to continue? [y/N]".)
 
@@ -58,7 +58,7 @@ That's why it's relatively safe — it only touches stuff that's clearly not in 
 docker ps -a
 docker images
 docker system df
-```
+```{{exec}}
 
 `docker system df` shows disk usage. You should see something like:
 

@@ -6,7 +6,7 @@ The image is called `hello-world`. It's published on Docker Hub. Your machine pr
 
 ```bash
 docker run hello-world
-```
+```{{exec}}
 
 That's it. One command.
 

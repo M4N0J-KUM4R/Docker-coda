@@ -6,7 +6,7 @@ Let's run nginx — a popular web server. There's an official `nginx` image on D
 
 ```bash
 docker run --name my-nginx-foreground nginx:alpine
-```
+```{{exec}}
 
 (Note the `--name` flag. It gives the container a name you can refer to later, instead of Docker generating a random one like `dreamy_einstein`.)
 

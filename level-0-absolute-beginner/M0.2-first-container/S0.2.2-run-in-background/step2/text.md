@@ -10,7 +10,7 @@ If your previous nginx container is still running, stop it first:
 
 ```bash
 docker rm -f my-nginx-foreground
-```
+```{{exec}}
 
 The `-f` flag means "force" — stop it if it's running, then remove it.
 
@@ -18,7 +18,7 @@ The `-f` flag means "force" — stop it if it's running, then remove it.
 
 ```bash
 docker run -d --name my-nginx-background nginx:alpine
-```
+```{{exec}}
 
 ## Observe what happens
 
