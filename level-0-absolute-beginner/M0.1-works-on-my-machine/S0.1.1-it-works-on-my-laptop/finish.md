@@ -27,7 +27,7 @@ Remove the image and try running the script directly again:
 
 ```bash
 docker rmi ravis-app
-python3 assets/app.py
+python3 app.py
 ```
 
 You should see the same failure you saw in Step 1. The script hasn't changed. The host hasn't changed. Only the Docker image is gone. That proves it was Docker that made the difference.
@@ -35,7 +35,7 @@ You should see the same failure you saw in Step 1. The script hasn't changed. Th
 Rebuild when you're done:
 
 ```bash
-docker build -t ravis-app assets/
+docker build -t ravis-app .
 ```
 
 ## Think About This
@@ -46,7 +46,7 @@ Suppose Ravi's script depended not just on Python 3.11, but also on a specific v
 
 ## Challenge
 
-Modify the Dockerfile in `assets/` so that the image installs the `requests` package before running the script. Then add a single line to `app.py` that imports `requests` and prints its version:
+Modify the Dockerfile in your working directory so that the image installs the `requests` package before running the script. Then add a single line to `app.py` that imports `requests` and prints its version:
 
 ```python
 import requests

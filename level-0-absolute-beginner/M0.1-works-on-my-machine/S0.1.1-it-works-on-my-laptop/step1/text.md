@@ -7,7 +7,7 @@ Ravi said the script works on his laptop. You don't know what Python version is 
 Run Ravi's script directly:
 
 ```bash
-python3 assets/app.py
+python3 app.py
 ```
 
 (If `python3` is not found, try `python`. If neither is found, that's actually a perfect example of the problem we're about to solve.)
@@ -35,7 +35,7 @@ Click "Next" to see what just happened — and then we'll fix it with Docker.
 You probably don't need hints for this step — just try the command and observe. But if you're stuck:
 
 ### Hint 1
-Make sure you are in the scenario's root directory. The path `assets/app.py` is relative.
+The file `app.py` is already in your working directory. You don't need to navigate anywhere.
 
 ### Hint 2
 If you got `command not found`, that's the point. Don't fix it by installing Python. Read on.
@@ -44,4 +44,4 @@ If you got `command not found`, that's the point. Don't fix it by installing Pyt
 If you got a syntax error, the error message itself tells you the Python version is too old to understand `match`.
 
 ### Hint 4
-The exact command is `python3 assets/app.py`. If it fails, that's the lesson.
+The exact command is `python3 app.py`. If it fails, that's the lesson.

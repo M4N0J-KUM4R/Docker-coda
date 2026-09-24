@@ -8,17 +8,17 @@ Instead of asking this machine's Python to run the script, we'll ask Docker to b
 
 Think of a container as a sealed shipping container. Inside the shipping container is everything the app needs: the Python interpreter, the script, the libraries. The shipping container doesn't care what's outside it. It just runs what's inside it.
 
-The instruction for "build me a shipping container with Python 3.11 and Ravi's app inside it" is written in a file called a `Dockerfile`. There's already one in `assets/Dockerfile`. Don't read it yet — just use it.
+The instruction for "build me a shipping container with Python 3.11 and Ravi's app inside it" is written in a file called a `Dockerfile`. There's already one in your working directory. Don't read it yet — just use it.
 
 ## Try this
 
 Build the image:
 
 ```bash
-docker build -t ravis-app assets/
+docker build -t ravis-app .
 ```
 
-What this does, in plain English: "Docker, look at the Dockerfile inside `assets/`, follow its instructions, and produce a packaged-up image. Name it `ravis-app`."
+What this does, in plain English: "Docker, look at the Dockerfile in the current directory (`.`), follow its instructions, and produce a packaged-up image. Name it `ravis-app`."
 
 You'll see Docker download Python 3.11, copy `app.py` into the image, and tag the result. This takes a few seconds the first time.
 
@@ -64,6 +64,6 @@ If `docker run` says "permission denied", your user isn't in the `docker` group.
 ### Hint 4
 Exact commands:
 ```
-docker build -t ravis-app assets/
+docker build -t ravis-app .
 docker run --rm --name ravis-app ravis-app
 ```

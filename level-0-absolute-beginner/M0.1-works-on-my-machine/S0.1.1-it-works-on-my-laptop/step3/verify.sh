@@ -1,15 +1,13 @@
 #!/bin/bash
 # step3/verify.sh — verify the learner understands the concept.
-# They demonstrate understanding by answering a question via marker file.
+# End state: ravis-app image still exists, Python version inside it is 3.10+.
 
 set -e
-
-SCENARIO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 
 # Verify the image still exists (they haven't deleted it)
 if ! docker image inspect ravis-app >/dev/null 2>&1; then
   echo "FAIL: The 'ravis-app' image seems to have been deleted. Did you run 'docker rmi'?"
-  echo "      Rebuild it: docker build -t ravis-app assets/"
+  echo "      Rebuild it: docker build -t ravis-app ."
   exit 1
 fi
 

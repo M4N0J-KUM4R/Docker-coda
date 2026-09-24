@@ -13,7 +13,7 @@ When you ran `docker build`, Docker read the Dockerfile. The Dockerfile said:
 
 1. `FROM python:3.11-slim` — start from a pre-made image that contains Python 3.11 (and nothing else — that's why it's called "slim").
 2. `WORKDIR /app` — inside the image, create a directory called `/app` and make it the working directory.
-3. `COPY app.py .` — copy `app.py` from your `assets/` folder into `/app` inside the image.
+3. `COPY app.py .` — copy `app.py` from the build context (your current directory) into `/app` inside the image.
 4. `CMD ["python", "app.py"]` — when someone runs this image, run `python app.py` by default.
 
 The result is a single, self-contained package: Python 3.11 + Ravi's script. That package doesn't know or care what Python version is on your host. It brings its own.

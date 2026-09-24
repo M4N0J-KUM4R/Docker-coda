@@ -10,7 +10,7 @@ set -e
 # 1. Image must exist
 if ! docker image inspect ravis-app >/dev/null 2>&1; then
   echo "FAIL: The image 'ravis-app' doesn't exist."
-  echo "      Run: docker build -t ravis-app assets/"
+  echo "      Run: docker build -t ravis-app ."
   exit 1
 fi
 
@@ -18,7 +18,7 @@ fi
 BASE=$(docker inspect -f '{{.Config.Image}}' ravis-app 2>/dev/null || echo "")
 if [ "$BASE" != "python:3.11-slim" ]; then
   echo "FAIL: The image ravis-app was built from '$BASE', not 'python:3.11-slim'."
-  echo "      Check that assets/Dockerfile starts with: FROM python:3.11-slim"
+  echo "      Check that Dockerfile (in your current directory) starts with: FROM python:3.11-slim"
   exit 1
 fi
 
