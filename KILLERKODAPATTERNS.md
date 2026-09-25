@@ -503,10 +503,32 @@ kubectl get pod my-pod
 
 ### Anti-patterns to avoid
 
-- ❌ Checking marker files the learner was told to `touch` (e.g., `if [ -f /root/.step1-observed ]; then ...`) — this only proves the learner ran `touch`, not that they understood the task. Use only when there's no other way to verify an observation (e.g., "watch the failure, then click here to confirm you saw it").
+- ❌ Checking marker files for **"produce an artifact"** steps (e.g., the learner was supposed to build a Docker image — checking a marker file instead of checking `docker image inspect <name>` only proves they ran `touch`, not that they understood the task). Always check the actual end state when one exists.
 - ❌ Long-running checks (over 10 seconds)
 - ❌ Checks that depend on a specific command being in the shell history
 - ❌ Checks that modify the learner's environment
+
+### When marker files ARE appropriate
+
+For **observation steps** where there's no system-state change to verify — for example, "run `python3 app.py` and watch it fail" — there's nothing to inspect afterward (the failure was the lesson, and the failure doesn't leave a trace). In these cases, a marker file is the honest way to confirm the learner actually tried:
+
+```bash
+# Step text tells the learner: "Run python3 app.py and observe what happens.
+# Then run: touch /root/.step1-observed to confirm you've seen the result."
+
+# verify.sh
+if [ ! -f "/root/.step1-observed" ]; then
+  echo "FAIL: You haven't tried running 'python3 app.py' yet."
+  echo "      Click the {{exec}} button that runs: python3 app.py"
+  echo "      Then click the {{exec}} button that runs: touch /root/.step1-observed"
+  exit 1
+fi
+```
+
+Rules for using marker files responsibly:
+- Use them only when no system-state check is possible (e.g., observation steps where the lesson is the failure itself)
+- Always combine them with a check that the original file/condition exists (e.g., verify `/root/app.py` exists before checking the marker, so the learner can't pass by just touching the marker without creating the script)
+- Tell the learner explicitly in step text that they need to create the marker ("Then run: `touch /root/.step1-observed` to confirm you've seen the result") — don't make the marker pattern a surprise
 
 ### Best-practice verify.sh template
 
@@ -716,7 +738,7 @@ Image paths are relative to the `.md` file. This is SEPARATE from the `assets` b
 | 7 | Used `filesystem/` directory | Not a Killercoda concept (Katacoda-era) | Don't use `filesystem/`. Use the `assets` block instead |
 | 8 | Used `{{open}}`, `{{test}}`, `{{hint}}` | No effect | These markers don't exist in Killercoda. Use `{{exec}}`, `{{copy}}`, `{{}}`, `{{exec interrupt}}` |
 | 9 | `setup.sh` referenced `$(dirname "$0")` | Setup fails — scenario dir not mounted | Use absolute paths (`/root/...`, `/tmp/...`) in setup.sh |
-| 10 | `verify.sh` checked command history instead of end state | Learner passed without understanding | Always check the end state (file exists, container running, image built, output matches) |
+| 10 | `verify.sh` checked command history instead of end state | Learner passed without understanding | Always check the end state (file exists, container running, image built, output matches). For observation steps where no end state exists, use a marker file the learner creates after observing (see Section 8 "When marker files ARE appropriate"). |
 
 ---
 
