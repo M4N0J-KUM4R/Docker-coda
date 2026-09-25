@@ -503,32 +503,47 @@ kubectl get pod my-pod
 
 ### Anti-patterns to avoid
 
-- ❌ Checking marker files for **"produce an artifact"** steps (e.g., the learner was supposed to build a Docker image — checking a marker file instead of checking `docker image inspect <name>` only proves they ran `touch`, not that they understood the task). Always check the actual end state when one exists.
+- ❌ Marker files (`touch /root/.step1-observed` then check the marker exists). This only proves the learner ran `touch`, not that they understood the task. **If you can't verify the end state automatically, omit `verify` from that step entirely** — let the learner click "Next" without a check. The failure they observed IS the lesson; there's nothing to verify afterward.
 - ❌ Long-running checks (over 10 seconds)
 - ❌ Checks that depend on a specific command being in the shell history
 - ❌ Checks that modify the learner's environment
 
-### When marker files ARE appropriate
+### When to omit `verify` from a step
 
-For **observation steps** where there's no system-state change to verify — for example, "run `python3 app.py` and watch it fail" — there's nothing to inspect afterward (the failure was the lesson, and the failure doesn't leave a trace). In these cases, a marker file is the honest way to confirm the learner actually tried:
+Not every step needs a `verify.sh`. In `index.json`, the `verify` field is OPTIONAL. Omit it when:
 
-```bash
-# Step text tells the learner: "Run python3 app.py and observe what happens.
-# Then run: touch /root/.step1-observed to confirm you've seen the result."
+1. **Observation steps** — the step asks the learner to "run X and watch what happens". The observation is the lesson; there's no system-state change to verify afterward. Example: "Run `python3 app.py` and see it fail because the host Python is too old."
+2. **Conceptual steps** — the step is pure explanation with no command for the learner to run. Example: a step that walks through "What Docker Just Did" with diagrams and prose.
+3. **Reading steps** — the step asks the learner to read a file or inspect output, with no action required.
 
-# verify.sh
-if [ ! -f "/root/.step1-observed" ]; then
-  echo "FAIL: You haven't tried running 'python3 app.py' yet."
-  echo "      Click the {{exec}} button that runs: python3 app.py"
-  echo "      Then click the {{exec}} button that runs: touch /root/.step1-observed"
-  exit 1
-fi
+When `verify` is omitted, Killercoda shows no "Check" button on that step — the learner just clicks "Next" when they're ready.
+
+```json
+"steps": [
+  {
+    "title": "Try to Run Ravi's App on This Machine",
+    "text": "step1/text.md"
+    // No "verify" field — observation step, no auto-verify possible
+  },
+  {
+    "title": "Run the Same App Inside Docker",
+    "text": "step2/text.md",
+    "verify": "step2/verify.sh"
+  }
+]
 ```
 
-Rules for using marker files responsibly:
-- Use them only when no system-state check is possible (e.g., observation steps where the lesson is the failure itself)
-- Always combine them with a check that the original file/condition exists (e.g., verify `/root/app.py` exists before checking the marker, so the learner can't pass by just touching the marker without creating the script)
-- Tell the learner explicitly in step text that they need to create the marker ("Then run: `touch /root/.step1-observed` to confirm you've seen the result") — don't make the marker pattern a surprise
+### When verify IS appropriate
+
+Use `verify.sh` when the step produces a checkable end state:
+
+- File created/modified: `if [ ! -f "/root/app.py" ]; then exit 1; fi`
+- Docker image built: `if ! docker image inspect ravis-app >/dev/null; then exit 1; fi`
+- Container running: `if ! docker ps --filter "name=my-nginx" --format '{{.Status}}' | grep -q "Up"; then exit 1; fi`
+- Container exited with specific code: `EXIT_CODE=$(docker inspect -f '{{.State.ExitCode}}' my-app); [ "$EXIT_CODE" = "0" ] || exit 1`
+- Image produces expected output: `OUTPUT=$(docker run --rm ravis-app); echo "$OUTPUT" | grep -q "Welcome to the home page." || exit 1`
+- Docker network exists: `docker network inspect my-net >/dev/null || exit 1`
+- Container can reach another container by name: `docker exec web-app ping -c 1 redis-db >/dev/null || exit 1`
 
 ### Best-practice verify.sh template
 
@@ -738,7 +753,7 @@ Image paths are relative to the `.md` file. This is SEPARATE from the `assets` b
 | 7 | Used `filesystem/` directory | Not a Killercoda concept (Katacoda-era) | Don't use `filesystem/`. Use the `assets` block instead |
 | 8 | Used `{{open}}`, `{{test}}`, `{{hint}}` | No effect | These markers don't exist in Killercoda. Use `{{exec}}`, `{{copy}}`, `{{}}`, `{{exec interrupt}}` |
 | 9 | `setup.sh` referenced `$(dirname "$0")` | Setup fails — scenario dir not mounted | Use absolute paths (`/root/...`, `/tmp/...`) in setup.sh |
-| 10 | `verify.sh` checked command history instead of end state | Learner passed without understanding | Always check the end state (file exists, container running, image built, output matches). For observation steps where no end state exists, use a marker file the learner creates after observing (see Section 8 "When marker files ARE appropriate"). |
+| 10 | `verify.sh` used marker files (`touch /root/.step1-observed`) to verify observation steps | Learner could pass by just running `touch` without doing the task | Omit `verify` from the step entirely. For observation steps where no system-state change exists, there's nothing to check — let the learner click "Next" when ready. Use `verify.sh` only when the step produces a checkable end state (image built, container running, file created). See Section 8 "When to omit verify from a step". |
 
 ---
 
@@ -817,10 +832,11 @@ Does the learner need a file?
 
 ## 16. Next Steps for the Curriculum
 
-Based on this reference, the existing Level 0 scenarios need these fixes:
+Based on this reference, the existing Level 0 scenarios follow these conventions:
 
-1. **S0.1.1** — re-add the `assets` block in `index.json` (we removed it when we thought it didn't work, but the official `upload-assets` example proves it does). Use `host01` as the key. Put `app.py` and `Dockerfile` in `assets/`. Reference them as `app.py` (relative) in step text.
-2. **All scenarios** — verify every `{{exec}}` marker is on the same line as the closing ` ``` ` fence. (Our `add_exec_markers.py` script should have done this correctly, but verify.)
-3. **All scenarios** — verify `setup.sh` files use only absolute paths, never `$(dirname "$0")` or `assets/` references.
+1. **Static file provisioning** — `setup.sh` writes static files (like `app.py`, `Dockerfile`) directly to `/root/` with absolute paths. Step text just tells the learner to run commands against these files — no `cat <<EOF` heredocs in markdown.
+2. **`{{exec}}` marker placement** — every `{{exec}}` is on the closing ` ``` ` fence line (verified by audit).
+3. **`setup.sh` paths** — only absolute paths (`/root/...`, `/tmp/...`); no `$(dirname "$0")` or `assets/` references.
+4. **`verify.sh` only when end state exists** — observation steps (no system-state change to verify) omit `verify` entirely. Steps that produce a checkable artifact (image built, container running, file created) use `verify.sh` with end-state checks.
 
-Future Level 1+ scenarios should follow the `learning-linux/linux-files-introduction/` template structure exactly.
+Future Level 1+ scenarios follow the `learning-linux/linux-files-introduction/` template structure: nested step directories (`step1/text.md`, `step1/verify.sh`), `intro.background` wired to `setup.sh`, `assets` block when needed for static files.
