@@ -1,0 +1,7 @@
+## Situation
+
+You start the nginx web server in a container. It says "running". You open your browser… nothing. The site is up — but locked inside the container.
+
+## Your Task
+
+Fix it with **port mapping**: connect a door on your machine to the door inside the container. Then put everything you learned in Level 1 together — this is the capstone.
