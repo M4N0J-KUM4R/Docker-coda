@@ -1,6 +1,6 @@
 {
   "title": "S3.1.2 \u2014 What Did the Container Change?",
-  "description": "Level 3 scenario. Read intro.md for the situation and your task.",
+  "description": "Someone edited files inside a running container on production (\"just a quick fix\").",
   "details": {
     "intro": {
       "text": "intro.md",

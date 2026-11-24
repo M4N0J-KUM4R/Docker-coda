@@ -1,6 +1,6 @@
 {
   "title": "S2.2.2 \u2014 Why Is My Image So Big?",
-  "description": "Level 2 scenario. Read intro.md for the situation and your task.",
+  "description": "Your app is a 10-line Python script. The image is hundreds of megabytes.",
   "details": {
     "intro": {
       "text": "intro.md",

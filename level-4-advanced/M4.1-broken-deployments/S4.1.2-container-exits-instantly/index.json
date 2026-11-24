@@ -1,6 +1,6 @@
 {
   "title": "S4.1.2 \u2014 The Container Starts and Immediately Exits",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "The deploy says \"done\" — but docker ps shows nothing. The container starts and exits within a second, over and over.",
   "details": {
     "intro": {
       "text": "intro.md",

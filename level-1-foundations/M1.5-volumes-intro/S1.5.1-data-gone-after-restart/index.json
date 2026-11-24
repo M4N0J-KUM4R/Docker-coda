@@ -1,6 +1,6 @@
 {
   "title": "S1.5.1 \u2014 I Restarted the Container and My Data Is Gone",
-  "description": "Level 1 scenario. Read intro.md for the situation and your task.",
+  "description": "A team runs a tiny note-taking app in a container. Users save notes.",
   "details": {
     "intro": {
       "text": "intro.md",

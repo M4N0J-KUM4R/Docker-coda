@@ -1,6 +1,6 @@
 {
   "title": "S5.1.1 — The Process Is Running but the App Is Hung — Add a Health Check",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "You are on call for a small shop website. Monday morning, customers say the site is broken.",
   "details": {
     "intro": {
       "text": "intro.md",

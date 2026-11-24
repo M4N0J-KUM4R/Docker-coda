@@ -9,7 +9,9 @@ Make a change: add an environment line to `web` in compose.yaml:
       - "8080:80"
     environment:
       - APP_ENV=dev
-```{{exec}}
+```{{copy}}
+
+That is a snippet, not a command — copy it into the file you are editing.
 
 Then:
 

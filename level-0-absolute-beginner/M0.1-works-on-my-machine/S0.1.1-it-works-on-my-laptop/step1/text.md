@@ -4,6 +4,8 @@ Ravi said the script works on his laptop. You don't know what Python version is 
 
 The script `app.py` is already in your working directory (the setup script put it there). Let's try to run it directly with whatever Python is on this machine.
 
+This machine is the old server. It is running an **older Python** than Ravi's laptop — older than 3.10 — so the `match` statement in `app.py` is not even valid syntax here. That is the whole problem in one word.
+
 ## Try this
 
 ```bash
@@ -20,7 +22,7 @@ You'll probably see one of three things:
 
 Whichever one happened, the point is the same: **the script's behavior depends on what is installed on the machine it runs on.**
 
-That is the core problem. Ravi's laptop has Python 3.11. The server has Python 3.6 (or no Python at all). Same script, different results.
+That is the core problem. Ravi's laptop has Python 3.11. This server has an old one. Same script, different results.
 
 ## When you've seen the result
 

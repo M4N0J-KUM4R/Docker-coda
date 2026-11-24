@@ -2,11 +2,16 @@
 
 Create `Dockerfile.entrypoint` in /tmp/s212 with:
 
-```
+```bash
+cat > /tmp/s212/Dockerfile.entrypoint <<'EOF'
 FROM alpine:3.19
 ENTRYPOINT ["echo", "hello from ENTRYPOINT to"]
 CMD ["you"]
+EOF
+cat /tmp/s212/Dockerfile.entrypoint
 ```{{exec}}
+
+One click writes the file and prints it back, so you can check it. To change a line, open the **Editor** tab at the top of the page.
 
 Build and run it plain:
 

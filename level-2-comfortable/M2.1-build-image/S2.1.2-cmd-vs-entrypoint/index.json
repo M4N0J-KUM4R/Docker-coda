@@ -1,6 +1,6 @@
 {
   "title": "S2.1.2 \u2014 CMD vs ENTRYPOINT: Which One When?",
-  "description": "Level 2 scenario. Read intro.md for the situation and your task.",
+  "description": "You built myapp with CMD. Then you notice some images act differently: docker run image arg replaces the command in some images, and adds to it in others.",
   "details": {
     "intro": {
       "text": "intro.md",

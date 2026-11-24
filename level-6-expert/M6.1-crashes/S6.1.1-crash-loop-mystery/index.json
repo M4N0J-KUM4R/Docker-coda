@@ -1,6 +1,6 @@
 {
   "title": "S6.1.1 — The Service Has Crashed Three Times in the Last Hour. Nobody Knows Why.",
-  "description": "Level 6 expert scenario. Read intro.md for the situation and your task.",
+  "description": "Pager at 09:14. The payments service has crashed three times in the last hour.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

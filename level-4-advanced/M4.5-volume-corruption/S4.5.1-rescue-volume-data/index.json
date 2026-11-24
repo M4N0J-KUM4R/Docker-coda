@@ -1,6 +1,6 @@
 {
   "title": "S4.5.1 \u2014 Rescue Data From a Damaged Volume",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "A deploy script gone wrong wrote garbage over your database volume.",
   "details": {
     "intro": {
       "text": "intro.md",

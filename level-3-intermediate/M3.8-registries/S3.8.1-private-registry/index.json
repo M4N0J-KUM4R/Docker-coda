@@ -1,6 +1,6 @@
 {
   "title": "S3.8.1 \u2014 Run Your Own Private Registry",
-  "description": "Level 3 scenario. Read intro.md for the situation and your task.",
+  "description": "Your team's images are on Docker Hub — public, or licensed seats, and every deploy reaches across the internet.",
   "details": {
     "intro": {
       "text": "intro.md",

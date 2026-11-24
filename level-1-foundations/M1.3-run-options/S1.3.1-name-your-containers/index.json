@@ -1,6 +1,6 @@
 {
   "title": "S1.3.1 \u2014 Give Your Container a Name You Can Remember",
-  "description": "Level 1 scenario. Read intro.md for the situation and your task.",
+  "description": "You run a few containers and suddenly docker ps shows names like competent_nightingale and festive_turing.",
   "details": {
     "intro": {
       "text": "intro.md",

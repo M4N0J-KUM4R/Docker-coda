@@ -1,6 +1,6 @@
 {
   "title": "S5.8.1 — Your Docker Bill Is Too High — Find the Waste",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "The cloud bill went up 40% this quarter. Nobody added anything.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

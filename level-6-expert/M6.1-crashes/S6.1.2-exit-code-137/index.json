@@ -1,6 +1,6 @@
 {
   "title": "S6.1.2 — Exit Code 137 — What Does That Even Mean?",
-  "description": "Level 6 expert scenario. Read intro.md for the situation and your task.",
+  "description": "The reporting container died overnight. docker ps -a shows Exited (137).",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

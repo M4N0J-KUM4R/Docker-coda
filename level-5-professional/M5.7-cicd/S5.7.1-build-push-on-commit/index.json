@@ -1,6 +1,6 @@
 {
   "title": "S5.7.1 — Build and Push on Every Commit to dev",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "Your team deploys by hand: someone builds an image on their laptop and pushes it.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

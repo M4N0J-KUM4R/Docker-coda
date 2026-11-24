@@ -1,6 +1,6 @@
 {
   "title": "S2.2.1 \u2014 Why Is Every Rebuild So Slow?",
-  "description": "Level 2 scenario. Read intro.md for the situation and your task.",
+  "description": "Your Dockerfile is fine, but every build takes two minutes — even when you only changed one line of app code.",
   "details": {
     "intro": {
       "text": "intro.md",

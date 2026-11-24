@@ -2,13 +2,18 @@
 
 Build the classic single-stage way. Create `/tmp/s371/Dockerfile`:
 
-```
+```bash
+cat > /tmp/s371/Dockerfile <<'EOF'
 FROM golang:1.22
 WORKDIR /src
 COPY main.go .
 RUN go build -o server main.go
 CMD ["/src/server"]
+EOF
+cat /tmp/s371/Dockerfile
 ```{{exec}}
+
+One click writes the file and prints it back, so you can check it. To change a line, open the **Editor** tab at the top of the page.
 
 Build it and weigh:
 

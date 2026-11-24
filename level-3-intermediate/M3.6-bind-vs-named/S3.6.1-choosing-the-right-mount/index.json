@@ -1,6 +1,6 @@
 {
   "title": "S3.6.1 \u2014 Choosing the Right Mount",
-  "description": "Level 3 scenario. Read intro.md for the situation and your task.",
+  "description": "You know two ways to give a container storage: -v /host/path:/container/path (bind mount) and -v name:/container/path (named volume).",
   "details": {
     "intro": {
       "text": "intro.md",

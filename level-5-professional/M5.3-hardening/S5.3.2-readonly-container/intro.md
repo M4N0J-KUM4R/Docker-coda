@@ -9,3 +9,13 @@ The fix is one flag: run the whole file system read-only, and open write access 
 1. Run a container normally and prove any file can be changed.
 2. Run it with `--read-only` and watch writes fail.
 3. Add a small writable tmpfs so the app can still work.
+
+## What You Already Know
+
+From S5.3.1 — Convert a Fat Python Image Into a Distroless One — you already know:
+
+- `docker images s531-fat`
+- `docker run --rm s531-fat sh -c "python --version && which vim curl"`
+- `docker images s531-slim s531-fat`
+
+

@@ -16,7 +16,9 @@ and change the RUN line to alpine's package tool:
 
 ```
 RUN apk add --no-cache curl gcc
-```{{exec}}
+```{{copy}}
+
+That is a snippet, not a command — copy it into the file you are editing.
 
 (`apk` is alpine's apt. `--no-cache` throws away the download lists right away — remember that flag, it kills most leftovers.)
 

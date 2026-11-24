@@ -1,6 +1,6 @@
 {
   "title": "S6.2.1 — Container-to-Container Latency Doubled Overnight. Diagnose It.",
-  "description": "Level 6 expert scenario. Read intro.md for the situation and your task.",
+  "description": "Monitoring says: requests between your API container and the cache container take twice as long as last week.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

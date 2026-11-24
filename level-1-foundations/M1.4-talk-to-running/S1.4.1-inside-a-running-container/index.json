@@ -1,6 +1,6 @@
 {
   "title": "S1.4.1 \u2014 The App Is Acting Weird, Get Inside and Look",
-  "description": "Level 1 scenario. Read intro.md for the situation and your task.",
+  "description": "An app in a container is \"acting weird\". From your machine you cannot see anything — but the answer is inside the container.",
   "details": {
     "intro": {
       "text": "intro.md",

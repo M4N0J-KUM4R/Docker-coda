@@ -1,6 +1,6 @@
 {
   "title": "S3.7.1 \u2014 Multi-Stage: Small Final Image",
-  "description": "Level 3 scenario. Read intro.md for the situation and your task.",
+  "description": "To build a Go program you need the whole Go toolchain (hundreds of MB).",
   "details": {
     "intro": {
       "text": "intro.md",

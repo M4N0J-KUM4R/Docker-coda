@@ -1,6 +1,6 @@
 {
   "title": "S2.5.1 \u2014 The App Reaches the Database by Name",
-  "description": "Level 2 scenario. Read intro.md for the situation and your task.",
+  "description": "Open the hood of container networking: private networks, DNS by name, and why apps reach their database with a name, not an IP.",
   "details": {
     "intro": {
       "text": "intro.md",

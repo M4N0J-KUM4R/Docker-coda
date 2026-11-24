@@ -13,6 +13,15 @@ That is the whole ticket. There is no checklist, no hints in the ticket, no "cli
 5. Break it on purpose and recover — prove the design holds.
 6. Write DECISIONS.md: every choice and why.
 
+## What You Already Know
+
+From S6.6.1 — The Database Container Is Slow. Is It Docker's Fault? — you already know:
+
+- `docker exec s661-db sh -c 'dd if=/dev/zero of=/testfile bs=1M count=50 2>&1 | tail -1'`
+- `docker run --rm -v /tmp/s661-bind:/data busybox:latest \`
+- `docker rm -f s661-db`
+
+
 ## The Big Idea
 
 Senior engineering is not knowing more commands. It is making choices you can defend when someone asks "why?".

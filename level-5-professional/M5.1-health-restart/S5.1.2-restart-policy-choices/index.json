@@ -1,6 +1,6 @@
 {
   "title": "S5.1.2 — Choose the Right Restart Policy for a Web Server vs a Worker",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "Your team runs two kinds of programs in Docker. A web server that must always come back when it dies.",
   "details": {
     "intro": {
       "text": "intro.md",

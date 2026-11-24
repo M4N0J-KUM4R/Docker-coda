@@ -1,6 +1,6 @@
 {
   "title": "S6.6.1 — The Database Container Is Slow. Is It Docker's Fault?",
-  "description": "Level 6 expert scenario. Read intro.md for the situation and your task.",
+  "description": "\"After we moved the database into Docker, it got slow.\" The db team blames Docker.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

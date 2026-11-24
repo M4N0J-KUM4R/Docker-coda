@@ -1,6 +1,6 @@
 {
   "title": "S5.3.1 — Convert a Fat Python Image Into a Distroless One",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "Your team's Python app ships in an 950 MB image. Builds take 8 minutes.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

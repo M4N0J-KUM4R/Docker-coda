@@ -1,6 +1,6 @@
 {
   "title": "S6.3.1 — Memory Usage Climbs Steadily Over 6 Hours. The Host OOMs Eventually.",
-  "description": "Level 6 expert scenario. Read intro.md for the situation and your task.",
+  "description": "A graph in the on-call channel: the worker container's memory climbs a little every hour.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

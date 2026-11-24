@@ -7,3 +7,13 @@ This is not a bug. It is how containers are designed. Today you will *see* it ha
 ## Your Task
 
 Prove with your own eyes that changes inside a container die with the container.
+
+## What You Already Know
+
+From S1.1.1 — Where Did That File Come From? — you already know:
+
+- `docker run alpine:3.19 ls /`
+- `docker images`
+- `docker run alpine:3.19 cat /etc/os-release`
+
+

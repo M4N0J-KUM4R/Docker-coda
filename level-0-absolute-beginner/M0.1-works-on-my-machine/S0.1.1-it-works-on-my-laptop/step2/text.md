@@ -32,7 +32,7 @@ That says: "Docker, start a container based on the `ravis-app` image. When it ex
 
 The script runs. It prints:
 
-```
+```bash
 === Ravi's App ===
 Welcome to the home page.
 Listing all users.
@@ -51,7 +51,7 @@ Click "Check" to verify the image was built correctly, then click "Next" to talk
 ## Hints
 
 ### Hint 1
-Click each `{{exec}}` button in order: build first, then run.
+Click each command block in order to run it: build first, then run.
 
 ### Hint 2
 If `docker build` says "Cannot connect to the Docker daemon", Docker isn't running. On Killercoda the daemon is already up — wait a few seconds and try again.

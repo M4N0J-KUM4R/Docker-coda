@@ -1,6 +1,6 @@
 {
   "title": "S1.3.2 \u2014 Pass Configuration Without Rebuilding the Image",
-  "description": "Level 1 scenario. Read intro.md for the situation and your task.",
+  "description": "One image, many uses. The same alpine image can say \"hello from dev\" or \"hello from prod\" — without building anything new.",
   "details": {
     "intro": {
       "text": "intro.md",

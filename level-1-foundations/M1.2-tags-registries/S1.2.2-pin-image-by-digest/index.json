@@ -1,6 +1,6 @@
 {
   "title": "S1.2.2 \u2014 Pin the Image by Digest, Not by Tag",
-  "description": "Level 1 scenario. Read intro.md for the situation and your task.",
+  "description": "You pinned alpine:3.19. Safe?",
   "details": {
     "intro": {
       "text": "intro.md",

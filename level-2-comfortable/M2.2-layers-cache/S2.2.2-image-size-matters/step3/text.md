@@ -11,7 +11,9 @@ The cleanup must happen **in the same RUN line** as the mess-making:
 
 ```
 RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
-```{{exec}}
+```{{copy}}
+
+That is a snippet, not a command — copy it into the file you are editing.
 
 For `apk add --no-cache` you already get this for free. Write the fixed one-liner into your Dockerfile, rebuild as `fat:3.0`, and weigh:
 

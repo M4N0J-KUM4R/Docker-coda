@@ -13,12 +13,12 @@ This is a normal situation. Real engineers have dozens of containers running and
 
 ## What You Already Know
 
-From S0.2.1 and S0.2.2, you know:
-- `docker run` creates a container from an image
-- `docker run -d` runs in the background
-- `docker ps` lists running containers
-- `docker ps -a` lists all containers, including stopped ones
-- `docker stop`, `docker rm` clean up
+From S0.2.2 — Run a Container in the Background — you already know:
+
+- `docker run --name my-nginx-foreground nginx:alpine`
+- `docker rm -f my-nginx-foreground`
+- `docker run -d --name my-nginx-background nginx:alpine`
+
 
 ## What You Need to Figure Out
 

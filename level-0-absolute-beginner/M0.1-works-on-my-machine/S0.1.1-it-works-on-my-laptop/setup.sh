@@ -28,6 +28,71 @@ docker pull python:3.11-slim >/dev/null 2>&1 || true
 # Make sure no leftover container is running from a previous attempt
 docker rm -f ravis-app 2>/dev/null || true
 
+# ---------------------------------------------------------------------------
+# Give the learner a deliberately OLD host Python.
+#
+# The scenario premise is: Ravi's script uses the Python 3.10 `match` statement.
+# On Ravi's laptop (3.11) it works; on this "server" it must FAIL.
+#
+# The Killercoda `ubuntu` env ships a modern Python (3.10+), so out of the box
+# `python3 app.py` would succeed here and the whole lesson would be lost - the
+# learner would never feel the "works on my laptop" pain.
+#
+# So we install a real Python 3.9 (taken from the official python:3.9-slim
+# image) and put it first on PATH as `python3`.
+#
+# SAFETY: every step is guarded. If the interpreter cannot be copied, or the
+# copy cannot actually run on this host (missing shared libraries), we remove
+# everything and leave the system Python alone. The scenario still works in
+# that case - step 1 already tells the learner the machine might have Python
+# 3.10+ ("you got lucky") - we just do not get the intended branch.
+# ---------------------------------------------------------------------------
+install_old_python() {
+  local dest=/opt/py39
+  local cid
+
+  # Bounded: the setup script must never hang the scenario.
+  timeout 150 docker pull python:3.9-slim >/dev/null 2>&1 || return 1
+
+  cid=$(docker create python:3.9-slim 2>/dev/null) || return 1
+  rm -rf "$dest"
+  mkdir -p "$dest"
+  if ! timeout 120 docker cp "$cid:/usr/local/." "$dest/" >/dev/null 2>&1; then
+    docker rm -f "$cid" >/dev/null 2>&1 || true
+    rm -rf "$dest"
+    return 1
+  fi
+  docker rm -f "$cid" >/dev/null 2>&1 || true
+
+  # The interpreter must ACTUALLY run here. If it cannot (e.g. it needs a
+  # shared library this host does not have), drop the whole thing.
+  if ! "$dest/bin/python3.9" -c 'import sys; sys.exit(0 if sys.version_info < (3, 10) else 1)' >/dev/null 2>&1; then
+    rm -rf "$dest"
+    return 1
+  fi
+
+  # /usr/local/bin comes before /usr/bin in the default PATH, so this shadows
+  # the system interpreter for the learner.
+  printf '#!/bin/sh\nexec /opt/py39/bin/python3.9 "$@"\n' > /usr/local/bin/python3
+  chmod +x /usr/local/bin/python3
+
+  # Final end-to-end check through PATH, exactly as the learner will call it.
+  if python3 -c 'import sys; sys.exit(0 if sys.version_info < (3, 10) else 1)' >/dev/null 2>&1; then
+    return 0
+  fi
+
+  # Something is off - roll back cleanly.
+  rm -f /usr/local/bin/python3
+  rm -rf "$dest"
+  return 1
+}
+
+if install_old_python; then
+  echo "setup: host python3 is now $(python3 --version 2>&1) (deliberately old)."
+else
+  echo "setup: could not provide an old host Python; leaving the system one." >&2
+fi
+
 # Provision Ravi's app.py to /root/ — this is the script that will FAIL on
 # the host Python (too old to understand 'match' statement) but SUCCEED inside
 # the Docker image (which uses Python 3.11).

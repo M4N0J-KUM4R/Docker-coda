@@ -9,3 +9,13 @@ The fix is a `/metrics` page: the app writes its own numbers there, and a machin
 1. Serve a `/metrics` page from a container.
 2. Add a new counter to it.
 3. Scrape it every few seconds into a history file.
+
+## What You Already Know
+
+From S5.2.1 — Centralize Logs From All Containers in a Stack — you already know:
+
+- `docker run -d --name s521-app1 busybox:latest sh -c 'while true; do echo "app1: order created"; sleep 2; done'`
+- `docker ps --filter name=s521-`
+- `docker logs s521-app1 > /tmp/s521-logs/all.log 2>&1`
+
+

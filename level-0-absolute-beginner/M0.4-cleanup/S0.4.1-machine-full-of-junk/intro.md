@@ -15,12 +15,12 @@ Your team lead says: "Clean it up. I want it as if Docker was just installed. Bu
 
 ## What You Already Know
 
-From S0.1, S0.2, S0.3, you know:
-- `docker run`, `docker run -d`
-- `docker ps`, `docker ps -a` (with filters and formats)
-- `docker logs`
-- `docker stop`, `docker rm`
-- The difference between images (the photograph) and containers (the prints)
+From S0.3.2 — What Did That Container Just Do? (logs) — you already know:
+
+- `docker logs logs-nginx`
+- `docker logs logs-hello`
+- `docker logs --follow logs-noisy`
+
 
 ## What You Need to Figure Out
 

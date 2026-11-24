@@ -5,3 +5,13 @@ You have a small Python app that works on your machine. Your teammate wants to r
 ## Your Task
 
 Write your first Dockerfile, build an image from it, and run your app anywhere.
+
+## What You Already Know
+
+From S1.6.1 — I Can Reach It From Inside but Not From My Browser — you already know:
+
+- `docker run -d --name weblocked nginx:alpine`
+- `docker ps`
+- `docker exec weblocked curl -s http://localhost:80`
+
+

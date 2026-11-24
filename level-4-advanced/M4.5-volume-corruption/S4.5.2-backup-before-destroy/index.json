@@ -1,6 +1,6 @@
 {
   "title": "S4.5.2 \u2014 Backup Before Destroy",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "You need to run docker system prune -a --volumes (or down -v, or a volume rm) on a shared machine.",
   "details": {
     "intro": {
       "text": "intro.md",

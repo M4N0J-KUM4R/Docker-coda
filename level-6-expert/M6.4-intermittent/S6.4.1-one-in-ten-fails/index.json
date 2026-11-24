@@ -1,6 +1,6 @@
 {
   "title": "S6.4.1 — One in Ten Requests Fails. Reproduce It Locally.",
-  "description": "Level 6 expert scenario. Read intro.md for the situation and your task.",
+  "description": "A customer says \"your checkout fails sometimes\". Support cannot reproduce it.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

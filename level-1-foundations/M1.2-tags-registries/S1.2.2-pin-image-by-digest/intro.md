@@ -5,3 +5,13 @@ You pinned `alpine:3.19`. Safe? Almost. A tag is still a *pointer* someone can m
 ## Your Task
 
 Learn where images live (registries), then pin an image by its digest — the strongest pin Docker offers.
+
+## What You Already Know
+
+From S1.2.1 — Why Did `docker pull nginx` Pull a Different Image Than Last Month? — you already know:
+
+- `docker images`
+- `docker pull alpine`
+- `docker image inspect alpine:latest --format '{{.Id}}'`
+
+

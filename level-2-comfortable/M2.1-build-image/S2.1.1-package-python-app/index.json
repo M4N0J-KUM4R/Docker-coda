@@ -1,6 +1,6 @@
 {
   "title": "S2.1.1 \u2014 Package a Python App Into an Image",
-  "description": "Level 2 scenario. Read intro.md for the situation and your task.",
+  "description": "You have a small Python app that works on your machine. Your teammate wants to run it.",
   "details": {
     "intro": {
       "text": "intro.md",

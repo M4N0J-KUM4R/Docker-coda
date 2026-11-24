@@ -2,13 +2,18 @@
 
 Rewrite the Dockerfile so the *rarely changing* parts come first and the *often changing* parts last:
 
-```
+```bash
+cat > /tmp/s221/Dockerfile <<'EOF'
 FROM alpine:3.19
 COPY requirements.txt /app/
 RUN echo "fake dependency install" && sleep 3
 COPY . /app
 CMD ["sh", "/app/app.py"]
+EOF
+cat /tmp/s221/Dockerfile
 ```{{exec}}
+
+One click writes the file and prints it back, so you can check it. To change a line, open the **Editor** tab at the top of the page.
 
 Now build twice: first normally, then after changing app.py only:
 
