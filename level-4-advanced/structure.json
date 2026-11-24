@@ -1,5 +1,115 @@
 {
-  "title": "Level 4 — Advanced Engineer",
-  "description": "Diagnose and recover from broken deployments, permission issues, network isolation failures, OOM kills, volume corruption, and compose misconfigurations. Engineering is mostly about understanding failure.",
-  "items": []
+  "title": "Level 4 \u2014 Advanced Engineer",
+  "description": "Real incidents: tag drift, fast exits, permission mismatches, network asymmetries, OOM and CPU starvation, volume rescue, compose bugs, and CVE scanning.",
+  "modules": [
+    {
+      "id": "M4.1",
+      "title": "Broken Deployments",
+      "folder": "M4.1-broken-deployments",
+      "scenarios": [
+        {
+          "id": "S4.1.1",
+          "title": "The Deployment Worked Yesterday and Fails Today",
+          "folder": "S4.1.1-latest-drift-deploy"
+        },
+        {
+          "id": "S4.1.2",
+          "title": "The Container Starts and Immediately Exits",
+          "folder": "S4.1.2-container-exits-instantly"
+        }
+      ]
+    },
+    {
+      "id": "M4.2",
+      "title": "Permissions",
+      "folder": "M4.2-permissions",
+      "scenarios": [
+        {
+          "id": "S4.2.1",
+          "title": "Permission Denied on the Data Directory",
+          "folder": "S4.2.1-cannot-write-data-dir"
+        },
+        {
+          "id": "S4.2.2",
+          "title": "Bind-Mount Permission Hell",
+          "folder": "S4.2.2-bind-mount-permissions-hell"
+        }
+      ]
+    },
+    {
+      "id": "M4.3",
+      "title": "Network Failures",
+      "folder": "M4.3-network-failures",
+      "scenarios": [
+        {
+          "id": "S4.3.1",
+          "title": "The Web App Can't Reach the Database",
+          "folder": "S4.3.1-cannot-reach-database"
+        },
+        {
+          "id": "S4.3.2",
+          "title": "Container A Can Talk to B but Not to C \u2014 Why?",
+          "folder": "S4.3.2-talks-to-b-not-c"
+        }
+      ]
+    },
+    {
+      "id": "M4.4",
+      "title": "Resource Exhaustion",
+      "folder": "M4.4-resource-exhaustion",
+      "scenarios": [
+        {
+          "id": "S4.4.1",
+          "title": "Find the OOM Killer's Victim",
+          "folder": "S4.4.1-find-the-oom-killer"
+        },
+        {
+          "id": "S4.4.2",
+          "title": "CPU Starvation: Everything Is Slow",
+          "folder": "S4.4.2-cpu-starvation"
+        }
+      ]
+    },
+    {
+      "id": "M4.5",
+      "title": "Volume Corruption and Data Safety",
+      "folder": "M4.5-volume-corruption",
+      "scenarios": [
+        {
+          "id": "S4.5.1",
+          "title": "Rescue Data From a Damaged Volume",
+          "folder": "S4.5.1-rescue-volume-data"
+        },
+        {
+          "id": "S4.5.2",
+          "title": "Backup Before Destroy",
+          "folder": "S4.5.2-backup-before-destroy"
+        }
+      ]
+    },
+    {
+      "id": "M4.6",
+      "title": "Compose Misconfiguration",
+      "folder": "M4.6-compose-misconfig",
+      "scenarios": [
+        {
+          "id": "S4.6.1",
+          "title": "The Stack Won't Come Up",
+          "folder": "S4.6.1-stack-wont-come-up"
+        }
+      ]
+    },
+    {
+      "id": "M4.7",
+      "title": "Vulnerabilities",
+      "folder": "M4.7-vulnerabilities",
+      "scenarios": [
+        {
+          "id": "S4.7.1",
+          "title": "Scan and Fix CVEs",
+          "folder": "S4.7.1-scan-and-fix-cves"
+        }
+      ]
+    }
+  ]
 }
