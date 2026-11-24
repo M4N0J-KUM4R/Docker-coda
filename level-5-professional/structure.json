@@ -1,75 +1,58 @@
 {
   "title": "Level 5 — Professional",
   "description": "Production thinking: health checks, observability, image hardening, secrets, zero-downtime deploys, rollback, CI/CD with Docker, cost optimization.",
-  "modules": [
+  "items": [
     {
-      "id": "M5.1",
-      "title": "Health and Restart",
-      "folder": "M5.1-health-restart",
-      "scenarios": [
-        { "id": "S5.1.1", "title": "The Process Is Running but the App Is Hung — Add a Health Check", "folder": "S5.1.1-hung-app-health-check" },
-        { "id": "S5.1.2", "title": "Choose the Right Restart Policy for a Web Server vs a Worker", "folder": "S5.1.2-restart-policy-choices" }
-      ]
+      "path": "M5.1-health-restart/S5.1.1-hung-app-health-check",
+      "title": "The Process Is Running but the App Is Hung — Add a Health Check"
     },
     {
-      "id": "M5.2",
-      "title": "Observability",
-      "folder": "M5.2-observability",
-      "scenarios": [
-        { "id": "S5.2.1", "title": "Centralize Logs From All Containers in a Stack", "folder": "S5.2.1-centralize-logs" },
-        { "id": "S5.2.2", "title": "Expose a /metrics Endpoint and Scrape It", "folder": "S5.2.2-metrics-endpoint" }
-      ]
+      "path": "M5.1-health-restart/S5.1.2-restart-policy-choices",
+      "title": "Choose the Right Restart Policy for a Web Server vs a Worker"
     },
     {
-      "id": "M5.3",
-      "title": "Hardening",
-      "folder": "M5.3-hardening",
-      "scenarios": [
-        { "id": "S5.3.1", "title": "Convert a Fat Python Image Into a Distroless One", "folder": "S5.3.1-fat-to-minimal-image" },
-        { "id": "S5.3.2", "title": "Run the Container Read-Only", "folder": "S5.3.2-readonly-container" }
-      ]
+      "path": "M5.2-observability/S5.2.1-centralize-logs",
+      "title": "Centralize Logs From All Containers in a Stack"
     },
     {
-      "id": "M5.4",
-      "title": "Secrets",
-      "folder": "M5.4-secrets",
-      "scenarios": [
-        { "id": "S5.4.1", "title": "Stop Putting Passwords in the Dockerfile", "folder": "S5.4.1-no-passwords-in-dockerfile" }
-      ]
+      "path": "M5.2-observability/S5.2.2-metrics-endpoint",
+      "title": "Expose a /metrics Endpoint and Scrape It"
     },
     {
-      "id": "M5.5",
-      "title": "Zero-Downtime Deploys",
-      "folder": "M5.5-zero-downtime",
-      "scenarios": [
-        { "id": "S5.5.1", "title": "Deploy a New Version Without Dropping a Single Request", "folder": "S5.5.1-zero-downtime-deploy" },
-        { "id": "S5.5.2", "title": "Rolling Update with Health Gate", "folder": "S5.5.2-rolling-update-health-gate" }
-      ]
+      "path": "M5.3-hardening/S5.3.1-fat-to-minimal-image",
+      "title": "Convert a Fat Python Image Into a Distroless One"
     },
     {
-      "id": "M5.6",
-      "title": "Rollback",
-      "folder": "M5.6-rollback",
-      "scenarios": [
-        { "id": "S5.6.1", "title": "The New Version Is Broken — Roll Back in Under 60 Seconds", "folder": "S5.6.1-rollback-under-60-seconds" }
-      ]
+      "path": "M5.3-hardening/S5.3.2-readonly-container",
+      "title": "Run the Container Read-Only"
     },
     {
-      "id": "M5.7",
-      "title": "CI/CD with Docker",
-      "folder": "M5.7-cicd",
-      "scenarios": [
-        { "id": "S5.7.1", "title": "Build and Push on Every Commit to dev", "folder": "S5.7.1-build-push-on-commit" },
-        { "id": "S5.7.2", "title": "Pin Your Image by Digest", "folder": "S5.7.2-pin-the-digest" }
-      ]
+      "path": "M5.4-secrets/S5.4.1-no-passwords-in-dockerfile",
+      "title": "Stop Putting Passwords in the Dockerfile"
     },
     {
-      "id": "M5.8",
-      "title": "Cost Optimization",
-      "folder": "M5.8-cost-optimization",
-      "scenarios": [
-        { "id": "S5.8.1", "title": "Your Docker Bill Is Too High — Find the Waste", "folder": "S5.8.1-find-the-waste" }
-      ]
+      "path": "M5.5-zero-downtime/S5.5.1-zero-downtime-deploy",
+      "title": "Deploy a New Version Without Dropping a Single Request"
+    },
+    {
+      "path": "M5.5-zero-downtime/S5.5.2-rolling-update-health-gate",
+      "title": "Rolling Update with Health Gate"
+    },
+    {
+      "path": "M5.6-rollback/S5.6.1-rollback-under-60-seconds",
+      "title": "The New Version Is Broken — Roll Back in Under 60 Seconds"
+    },
+    {
+      "path": "M5.7-cicd/S5.7.1-build-push-on-commit",
+      "title": "Build and Push on Every Commit to dev"
+    },
+    {
+      "path": "M5.7-cicd/S5.7.2-pin-the-digest",
+      "title": "Pin Your Image by Digest"
+    },
+    {
+      "path": "M5.8-cost-optimization/S5.8.1-find-the-waste",
+      "title": "Your Docker Bill Is Too High — Find the Waste"
     }
   ]
 }

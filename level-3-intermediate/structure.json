@@ -1,107 +1,42 @@
 {
-  "title": "Level 3 \u2014 Intermediate Engineer",
+  "title": "Level 3 — Intermediate Engineer",
   "description": "Debug running containers, tame logs, cage resource hogs, run as non-root, design network topologies, choose storage right, build multi-stage, and run a private registry.",
-  "modules": [
+  "items": [
     {
-      "id": "M3.1",
-      "title": "Debug Running Containers",
-      "folder": "M3.1-debug-running",
-      "scenarios": [
-        {
-          "id": "S3.1.1",
-          "title": "Running but Unresponsive",
-          "folder": "S3.1.1-app-unresponsive"
-        },
-        {
-          "id": "S3.1.2",
-          "title": "What Did the Container Change?",
-          "folder": "S3.1.2-what-files-did-container-change"
-        }
-      ]
+      "path": "M3.1-debug-running/S3.1.1-app-unresponsive",
+      "title": "Running but Unresponsive"
     },
     {
-      "id": "M3.2",
-      "title": "Logging That Survives",
-      "folder": "M3.2-logging",
-      "scenarios": [
-        {
-          "id": "S3.2.1",
-          "title": "Logs Are a Stream, Not a File",
-          "folder": "S3.2.1-logs-are-a-stream"
-        }
-      ]
+      "path": "M3.1-debug-running/S3.1.2-what-files-did-container-change",
+      "title": "What Did the Container Change?"
     },
     {
-      "id": "M3.3",
-      "title": "Resource Limits",
-      "folder": "M3.3-resource-limits",
-      "scenarios": [
-        {
-          "id": "S3.3.1",
-          "title": "The Runaway Container",
-          "folder": "S3.3.1-runaway-container"
-        }
-      ]
+      "path": "M3.2-logging/S3.2.1-logs-are-a-stream",
+      "title": "Logs Are a Stream, Not a File"
     },
     {
-      "id": "M3.4",
-      "title": "Security Basics",
-      "folder": "M3.4-security-basics",
-      "scenarios": [
-        {
-          "id": "S3.4.1",
-          "title": "Stop Running as Root",
-          "folder": "S3.4.1-stop-running-as-root"
-        }
-      ]
+      "path": "M3.3-resource-limits/S3.3.1-runaway-container",
+      "title": "The Runaway Container"
     },
     {
-      "id": "M3.5",
-      "title": "Networks Deep",
-      "folder": "M3.5-networks-deep",
-      "scenarios": [
-        {
-          "id": "S3.5.1",
-          "title": "Design Your Own Network Topology",
-          "folder": "S3.5.1-custom-bridge-design"
-        }
-      ]
+      "path": "M3.4-security-basics/S3.4.1-stop-running-as-root",
+      "title": "Stop Running as Root"
     },
     {
-      "id": "M3.6",
-      "title": "Bind Mounts vs Named Volumes",
-      "folder": "M3.6-bind-vs-named",
-      "scenarios": [
-        {
-          "id": "S3.6.1",
-          "title": "Choosing the Right Mount",
-          "folder": "S3.6.1-choosing-the-right-mount"
-        }
-      ]
+      "path": "M3.5-networks-deep/S3.5.1-custom-bridge-design",
+      "title": "Design Your Own Network Topology"
     },
     {
-      "id": "M3.7",
-      "title": "Multi-Stage Builds",
-      "folder": "M3.7-multi-stage",
-      "scenarios": [
-        {
-          "id": "S3.7.1",
-          "title": "Multi-Stage: Small Final Image",
-          "folder": "S3.7.1-small-final-image"
-        }
-      ]
+      "path": "M3.6-bind-vs-named/S3.6.1-choosing-the-right-mount",
+      "title": "Choosing the Right Mount"
     },
     {
-      "id": "M3.8",
-      "title": "Registries (Module Capstone)",
-      "folder": "M3.8-registries",
-      "scenarios": [
-        {
-          "id": "S3.8.1",
-          "title": "Run Your Own Private Registry",
-          "folder": "S3.8.1-private-registry"
-        }
-      ]
+      "path": "M3.7-multi-stage/S3.7.1-small-final-image",
+      "title": "Multi-Stage: Small Final Image"
+    },
+    {
+      "path": "M3.8-registries/S3.8.1-private-registry",
+      "title": "Run Your Own Private Registry"
     }
   ]
 }

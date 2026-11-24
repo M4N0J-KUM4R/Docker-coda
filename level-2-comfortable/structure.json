@@ -1,81 +1,38 @@
 {
-  "title": "Level 2 \u2014 Comfortable User",
+  "title": "Level 2 — Comfortable User",
   "description": "Build your own images, master layers and cache, configure per environment, run multi-container apps with compose, and understand container networking.",
-  "modules": [
+  "items": [
     {
-      "id": "M2.1",
-      "title": "Build Your Own Images",
-      "folder": "M2.1-build-image",
-      "scenarios": [
-        {
-          "id": "S2.1.1",
-          "title": "Package a Python App Into an Image",
-          "folder": "S2.1.1-package-python-app"
-        },
-        {
-          "id": "S2.1.2",
-          "title": "CMD vs ENTRYPOINT: Which One When?",
-          "folder": "S2.1.2-cmd-vs-entrypoint"
-        }
-      ]
+      "path": "M2.1-build-image/S2.1.1-package-python-app",
+      "title": "Package a Python App Into an Image"
     },
     {
-      "id": "M2.2",
-      "title": "Layers and Build Cache",
-      "folder": "M2.2-layers-cache",
-      "scenarios": [
-        {
-          "id": "S2.2.1",
-          "title": "Why Is Every Rebuild So Slow?",
-          "folder": "S2.2.1-cache-rebuild-fast"
-        },
-        {
-          "id": "S2.2.2",
-          "title": "Why Is My Image So Big?",
-          "folder": "S2.2.2-image-size-matters"
-        }
-      ]
+      "path": "M2.1-build-image/S2.1.2-cmd-vs-entrypoint",
+      "title": "CMD vs ENTRYPOINT: Which One When?"
     },
     {
-      "id": "M2.3",
-      "title": "Environment and Configuration",
-      "folder": "M2.3-env-config",
-      "scenarios": [
-        {
-          "id": "S2.3.1",
-          "title": "One Image, Every Environment",
-          "folder": "S2.3.1-one-image-many-envs"
-        }
-      ]
+      "path": "M2.2-layers-cache/S2.2.1-cache-rebuild-fast",
+      "title": "Why Is Every Rebuild So Slow?"
     },
     {
-      "id": "M2.4",
-      "title": "Multi-Container Apps with Compose",
-      "folder": "M2.4-compose-multi",
-      "scenarios": [
-        {
-          "id": "S2.4.1",
-          "title": "Two Containers, One File",
-          "folder": "S2.4.1-two-containers-compose"
-        }
-      ]
+      "path": "M2.2-layers-cache/S2.2.2-image-size-matters",
+      "title": "Why Is My Image So Big?"
     },
     {
-      "id": "M2.5",
-      "title": "Container Networking (Module Capstone)",
-      "folder": "M2.5-container-networking",
-      "scenarios": [
-        {
-          "id": "S2.5.1",
-          "title": "The App Reaches the Database by Name",
-          "folder": "S2.5.1-app-reaches-db-by-name"
-        },
-        {
-          "id": "S2.5.2",
-          "title": "Capstone: Full Stack in Compose",
-          "folder": "S2.5.2-compose-capstone"
-        }
-      ]
+      "path": "M2.3-env-config/S2.3.1-one-image-many-envs",
+      "title": "One Image, Every Environment"
+    },
+    {
+      "path": "M2.4-compose-multi/S2.4.1-two-containers-compose",
+      "title": "Two Containers, One File"
+    },
+    {
+      "path": "M2.5-container-networking/S2.5.1-app-reaches-db-by-name",
+      "title": "The App Reaches the Database by Name"
+    },
+    {
+      "path": "M2.5-container-networking/S2.5.2-compose-capstone",
+      "title": "Capstone: Full Stack in Compose"
     }
   ]
 }

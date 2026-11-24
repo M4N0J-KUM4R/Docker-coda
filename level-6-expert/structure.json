@@ -1,56 +1,38 @@
 {
   "title": "Level 6 — Expert",
   "description": "Take an unfamiliar misbehaving containerized system with incomplete information and diagnose the root cause. No step-by-step guidance. Reason about cascading failures, intermittent issues, and performance degradation.",
-  "modules": [
+  "items": [
     {
-      "id": "M6.1",
-      "title": "Crashes",
-      "folder": "M6.1-crashes",
-      "scenarios": [
-        { "id": "S6.1.1", "title": "The Service Has Crashed Three Times in the Last Hour. Nobody Knows Why.", "folder": "S6.1.1-crash-loop-mystery" },
-        { "id": "S6.1.2", "title": "Exit Code 137 — What Does That Even Mean?", "folder": "S6.1.2-exit-code-137" }
-      ]
+      "path": "M6.1-crashes/S6.1.1-crash-loop-mystery",
+      "title": "The Service Has Crashed Three Times in the Last Hour. Nobody Knows Why."
     },
     {
-      "id": "M6.2",
-      "title": "Network Performance",
-      "folder": "M6.2-net-perf",
-      "scenarios": [
-        { "id": "S6.2.1", "title": "Container-to-Container Latency Doubled Overnight. Diagnose It.", "folder": "S6.2.1-container-latency-doubled" }
-      ]
+      "path": "M6.1-crashes/S6.1.2-exit-code-137",
+      "title": "Exit Code 137 — What Does That Even Mean?"
     },
     {
-      "id": "M6.3",
-      "title": "Memory Leaks",
-      "folder": "M6.3-memory-leak",
-      "scenarios": [
-        { "id": "S6.3.1", "title": "Memory Usage Climbs Steadily Over 6 Hours. The Host OOMs Eventually.", "folder": "S6.3.1-memory-climbs-oom" }
-      ]
+      "path": "M6.2-net-perf/S6.2.1-container-latency-doubled",
+      "title": "Container-to-Container Latency Doubled Overnight. Diagnose It."
     },
     {
-      "id": "M6.4",
-      "title": "Intermittent Failures",
-      "folder": "M6.4-intermittent",
-      "scenarios": [
-        { "id": "S6.4.1", "title": "One in Ten Requests Fails. Reproduce It Locally.", "folder": "S6.4.1-one-in-ten-fails" },
-        { "id": "S6.4.2", "title": "The Compose Stack Comes Up Fine 80% of the Time. Find the Race.", "folder": "S6.4.2-compose-race" }
-      ]
+      "path": "M6.3-memory-leak/S6.3.1-memory-climbs-oom",
+      "title": "Memory Usage Climbs Steadily Over 6 Hours. The Host OOMs Eventually."
     },
     {
-      "id": "M6.5",
-      "title": "Cascading Failures",
-      "folder": "M6.5-cascades",
-      "scenarios": [
-        { "id": "S6.5.1", "title": "The Database Was Slow, Then Everything Died. Reconstruct the Cascade.", "folder": "S6.5.1-db-slow-then-everything-died" }
-      ]
+      "path": "M6.4-intermittent/S6.4.1-one-in-ten-fails",
+      "title": "One in Ten Requests Fails. Reproduce It Locally."
     },
     {
-      "id": "M6.6",
-      "title": "Storage and I/O",
-      "folder": "M6.6-storage-io",
-      "scenarios": [
-        { "id": "S6.6.1", "title": "The Database Container Is Slow. Is It Docker's Fault?", "folder": "S6.6.1-db-slow-is-it-docker" }
-      ]
+      "path": "M6.4-intermittent/S6.4.2-compose-race",
+      "title": "The Compose Stack Comes Up Fine 80% of the Time. Find the Race."
+    },
+    {
+      "path": "M6.5-cascades/S6.5.1-db-slow-then-everything-died",
+      "title": "The Database Was Slow, Then Everything Died. Reconstruct the Cascade."
+    },
+    {
+      "path": "M6.6-storage-io/S6.6.1-db-slow-is-it-docker",
+      "title": "The Database Container Is Slow. Is It Docker's Fault?"
     }
   ]
 }

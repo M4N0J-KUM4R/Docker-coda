@@ -1,58 +1,46 @@
 {
   "title": "Level 1 — Foundations",
   "description": "You know what Docker is. Now build real skills: images vs containers, tags and digests, run options, going inside a running container, volumes, and publishing ports.",
-  "modules": [
+  "items": [
     {
-      "id": "M1.1",
-      "title": "Images vs Containers",
-      "folder": "M1.1-images-vs-containers",
-      "scenarios": [
-        { "id": "S1.1.1", "title": "Where Did That File Come From?", "folder": "S1.1.1-where-did-that-file-come-from" },
-        { "id": "S1.1.2", "title": "I Changed a File in the Container — Is It Saved?", "folder": "S1.1.2-changed-file-not-saved" }
-      ]
+      "path": "M1.1-images-vs-containers/S1.1.1-where-did-that-file-come-from",
+      "title": "Where Did That File Come From?"
     },
     {
-      "id": "M1.2",
-      "title": "Tags and Registries",
-      "folder": "M1.2-tags-registries",
-      "scenarios": [
-        { "id": "S1.2.1", "title": "Why Did `docker pull nginx` Pull a Different Image Than Last Month?", "folder": "S1.2.1-latest-tag-drift" },
-        { "id": "S1.2.2", "title": "Pin the Image by Digest, Not by Tag", "folder": "S1.2.2-pin-image-by-digest" }
-      ]
+      "path": "M1.1-images-vs-containers/S1.1.2-changed-file-not-saved",
+      "title": "I Changed a File in the Container — Is It Saved?"
     },
     {
-      "id": "M1.3",
-      "title": "Run Options",
-      "folder": "M1.3-run-options",
-      "scenarios": [
-        { "id": "S1.3.1", "title": "Give Your Container a Name You Can Remember", "folder": "S1.3.1-name-your-containers" },
-        { "id": "S1.3.2", "title": "Pass Configuration Without Rebuilding the Image", "folder": "S1.3.2-pass-config-at-runtime" }
-      ]
+      "path": "M1.2-tags-registries/S1.2.1-latest-tag-drift",
+      "title": "Why Did `docker pull nginx` Pull a Different Image Than Last Month?"
     },
     {
-      "id": "M1.4",
-      "title": "Talk to a Running Container",
-      "folder": "M1.4-talk-to-running",
-      "scenarios": [
-        { "id": "S1.4.1", "title": "The App Is Acting Weird, Get Inside and Look", "folder": "S1.4.1-inside-a-running-container" }
-      ]
+      "path": "M1.2-tags-registries/S1.2.2-pin-image-by-digest",
+      "title": "Pin the Image by Digest, Not by Tag"
     },
     {
-      "id": "M1.5",
-      "title": "Volumes",
-      "folder": "M1.5-volumes-intro",
-      "scenarios": [
-        { "id": "S1.5.1", "title": "I Restarted the Container and My Data Is Gone", "folder": "S1.5.1-data-gone-after-restart" },
-        { "id": "S1.5.2", "title": "Use a Volume So Data Survives", "folder": "S1.5.2-first-volume" }
-      ]
+      "path": "M1.3-run-options/S1.3.1-name-your-containers",
+      "title": "Give Your Container a Name You Can Remember"
     },
     {
-      "id": "M1.6",
-      "title": "Port Mapping (Capstone)",
-      "folder": "M1.6-port-mapping-capstone",
-      "scenarios": [
-        { "id": "S1.6.1", "title": "I Can Reach It From Inside but Not From My Browser", "folder": "S1.6.1-open-the-port" }
-      ]
+      "path": "M1.3-run-options/S1.3.2-pass-config-at-runtime",
+      "title": "Pass Configuration Without Rebuilding the Image"
+    },
+    {
+      "path": "M1.4-talk-to-running/S1.4.1-inside-a-running-container",
+      "title": "The App Is Acting Weird, Get Inside and Look"
+    },
+    {
+      "path": "M1.5-volumes-intro/S1.5.1-data-gone-after-restart",
+      "title": "I Restarted the Container and My Data Is Gone"
+    },
+    {
+      "path": "M1.5-volumes-intro/S1.5.2-first-volume",
+      "title": "Use a Volume So Data Survives"
+    },
+    {
+      "path": "M1.6-port-mapping-capstone/S1.6.1-open-the-port",
+      "title": "I Can Reach It From Inside but Not From My Browser"
     }
   ]
 }
