@@ -38,23 +38,41 @@ docker rm -f ravis-app 2>/dev/null || true
 # `python3 app.py` would succeed here and the whole lesson would be lost - the
 # learner would never feel the "works on my laptop" pain.
 #
-# So we install a real Python 3.9 (taken from the official python:3.9-slim
-# image) and put it first on PATH as `python3`.
+# So we install a real Python 3.9 and put it first on PATH as `python3`.
 #
-# SAFETY: every step is guarded. If the interpreter cannot be copied, or the
-# copy cannot actually run on this host (missing shared libraries), we remove
-# everything and leave the system Python alone. The scenario still works in
-# that case - step 1 already tells the learner the machine might have Python
-# 3.10+ ("you got lucky") - we just do not get the intended branch.
+# We take it from python:3.9-slim-bullseye specifically: the default
+# python:3.9-slim tag is now built against a newer glibc and refuses to start
+# on Ubuntu 22.04 (GLIBC_2.38 not found). The bullseye build runs on both
+# Ubuntu 22.04 and 24.04. Verified against both.
+#
+# SAFETY: every step is guarded and the whole thing is rolled back if the
+# interpreter cannot be made to work. If that happens the scenario still works -
+# step 1 already tells the learner the machine might have Python 3.10+ ("you got
+# lucky") - we just do not get the intended branch.
 # ---------------------------------------------------------------------------
-install_old_python() {
+
+# The host python3 must REJECT a match statement. That is the exact thing
+# app.py needs, so it is the thing we test for - not just the version number.
+old_python_is_good() {
+  python3 -c '
+import sys
+try:
+    compile("match 1:\n case 1: pass", "<test>", "exec")
+except SyntaxError:
+    sys.exit(0)
+sys.exit(1)
+' >/dev/null 2>&1
+}
+
+try_old_python_from() {
+  local tag="$1"
   local dest=/opt/py39
   local cid
 
   # Bounded: the setup script must never hang the scenario.
-  timeout 150 docker pull python:3.9-slim >/dev/null 2>&1 || return 1
+  timeout 150 docker pull "$tag" >/dev/null 2>&1 || return 1
 
-  cid=$(docker create python:3.9-slim 2>/dev/null) || return 1
+  cid=$(docker create "$tag" 2>/dev/null) || return 1
   rm -rf "$dest"
   mkdir -p "$dest"
   if ! timeout 120 docker cp "$cid:/usr/local/." "$dest/" >/dev/null 2>&1; then
@@ -77,13 +95,21 @@ install_old_python() {
   chmod +x /usr/local/bin/python3
 
   # Final end-to-end check through PATH, exactly as the learner will call it.
-  if python3 -c 'import sys; sys.exit(0 if sys.version_info < (3, 10) else 1)' >/dev/null 2>&1; then
+  if old_python_is_good; then
     return 0
   fi
 
   # Something is off - roll back cleanly.
   rm -f /usr/local/bin/python3
   rm -rf "$dest"
+  return 1
+}
+
+install_old_python() {
+  # bullseye first: it is the build that runs on the widest range of hosts.
+  try_old_python_from python:3.9-slim-bullseye && return 0
+  # then the current tag, in case bullseye is unavailable
+  try_old_python_from python:3.9-slim && return 0
   return 1
 }
 
