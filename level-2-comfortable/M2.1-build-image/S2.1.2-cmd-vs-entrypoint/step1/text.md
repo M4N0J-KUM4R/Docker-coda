@@ -6,19 +6,13 @@ Build the CMD image and run it:
 cd /tmp/s212
 docker build -t cmd-img -f Dockerfile.cmd .
 docker run --rm cmd-img
-```
-
 ```{{exec}}
-```
 
 `hello from CMD`. Now add a word to the run command:
 
 ```bash
 docker run --rm cmd-img echo goodbye
-```
-
 ```{{exec}}
-```
 
 `goodbye` only. Your `echo hello from CMD` was **replaced**. That is the rule:
 
@@ -28,4 +22,4 @@ That is why `docker run alpine:3.19 ls /` (Level 0) ran `ls` — alpine's CMD st
 
 ### Hint
 
-{{hint:This is also why some READMEs say "docker run image" and others say "docker run image some-command" — it depends on CMD vs ENTRYPOINT.}}
+> **Hint:** This is also why some READMEs say "docker run image" and others say "docker run image some-command" — it depends on CMD vs ENTRYPOINT.

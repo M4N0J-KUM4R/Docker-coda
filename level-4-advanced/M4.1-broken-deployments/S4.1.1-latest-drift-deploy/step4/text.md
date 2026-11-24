@@ -14,13 +14,10 @@ Clean the lab:
 
 ```bash
 docker rmi shop-api:latest shop-api:3.19 shop-api:pinned busybox:latest 2>/dev/null
-```
-
 ```{{exec}}
-```
 
 You have now *lived* the most common Docker incident and closed it properly. The remaining Level 4 scenarios are variations on this theme: evidence → cause → pin → postmortem.
 
 ### Hint
 
-{{hint:Real postmortems are blameless and concrete: timestamps, fingerprints, and one action item per cause.}}
+> **Hint:** Real postmortems are blameless and concrete: timestamps, fingerprints, and one action item per cause.

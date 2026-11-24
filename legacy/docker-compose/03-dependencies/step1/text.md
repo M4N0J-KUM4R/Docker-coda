@@ -46,7 +46,7 @@ We will ensure the App waits for Redis to be fully ready.
 
 2.  Run it:
     ```bash
-    docker compose up
+    docker-compose up
     ```{{exec}}
     *Observe the logs!*
     *You will see `redis-db` starting.*

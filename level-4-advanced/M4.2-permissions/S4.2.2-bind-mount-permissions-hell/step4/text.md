@@ -8,9 +8,6 @@ Clean up the lab:
 
 ```bash
 docker volume rm s422-work 2>/dev/null; true
-```
-
 ```{{exec}}
-```
 
 Bind-mount permissions are an *environment* problem — the same image needs different mount strategies in dev vs CI. Now you have a name and a fix for each.

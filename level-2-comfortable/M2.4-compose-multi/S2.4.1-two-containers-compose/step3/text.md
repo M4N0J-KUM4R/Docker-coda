@@ -9,33 +9,24 @@ Make a change: add an environment line to `web` in compose.yaml:
       - "8080:80"
     environment:
       - APP_ENV=dev
-```
-
 ```{{exec}}
-```
 
 Then:
 
 ```bash
-docker compose up -d
-```
-
+docker-compose up -d
 ```{{exec}}
-```
 
 Compose recreates **only what changed** — `web` gets a new container, `cache` is untouched. Check it took:
 
 ```bash
-docker compose exec web sh -c 'echo $APP_ENV'
-```
-
+docker-compose exec web sh -c 'echo $APP_ENV'
 ```{{exec}}
-```
 
-`dev`. This edit-and-`up` loop is your daily workflow now. Finish with `docker compose down`.
+`dev`. This edit-and-`up` loop is your daily workflow now. Finish with `docker-compose down`.
 
 **The habits:** `up -d` to apply the file, `down` to strike the set, `logs` to see inside, `ps` to see status.
 
 ### Hint
 
-{{hint:If a port is taken, compose fails loudly — change the left side (8081:80) in the file, not on a command line. That is the point: the file is the truth.}}
+> **Hint:** If a port is taken, compose fails loudly — change the left side (8081:80) in the file, not on a command line. That is the point: the file is the truth.

@@ -10,7 +10,7 @@ This is, in miniature, how production apps are structured: stateless services th
 
 ## Break It
 
-Run `docker compose down -v` — the volume is deleted and the note with it. `-v` is the "I mean it" flag. Also try removing `depends_on` and running `up` — usually fine, but on a slow machine the app may start before the database accepts connections; real apps need retry logic, not just ordering.
+Run `docker-compose down -v` — the volume is deleted and the note with it. `-v` is the "I mean it" flag. Also try removing `depends_on` and running `up` — usually fine, but on a slow machine the app may start before the database accepts connections; real apps need retry logic, not just ordering.
 
 ## Think About This
 
@@ -19,7 +19,7 @@ Run `docker compose down -v` — the volume is deleted and the note with it. `-v
 
 ## Challenge
 
-Add a `cache` service (redis:alpine) and a `viewer` (alpine) service. From viewer, reach *both* db and cache by name. Then rebuild the stack with `docker compose up -d --force-recreate` and confirm both services reconnect. You are now dangerous.
+Add a `cache` service (redis:alpine) and a `viewer` (alpine) service. From viewer, reach *both* db and cache by name. Then rebuild the stack with `docker-compose up -d --force-recreate` and confirm both services reconnect. You are now dangerous.
 
 ## Success Criteria
 

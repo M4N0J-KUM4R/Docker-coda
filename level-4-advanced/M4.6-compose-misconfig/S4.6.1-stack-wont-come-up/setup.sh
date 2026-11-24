@@ -9,13 +9,13 @@ if ! docker info >/dev/null 2>&1; then
   exit 1
 fi
 
-docker compose version >/dev/null 2>&1 || { echo "FAIL: docker compose not available." >&2; exit 1; }
+docker-compose version >/dev/null 2>&1 || { echo "FAIL: docker-compose not available." >&2; exit 1; }
 
 docker pull nginx:alpine >/dev/null 2>&1 || true
 docker pull alpine:3.19 >/dev/null 2>&1 || true
 
 mkdir -p /tmp/s461
-docker compose -p s461 down --remove-orphans >/dev/null 2>&1 || true
+docker-compose -p s461 down --remove-orphans >/dev/null 2>&1 || true
 
 # A squatter on port 8085 (the "port taken" bug's partner in crime)
 docker rm -f s461-squatter >/dev/null 2>&1 || true

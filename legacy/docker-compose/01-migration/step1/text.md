@@ -76,11 +76,11 @@ We want to run a **Shop** app connected to a **Redis** cache.
 
 4.  **Launch**:
     ```bash
-    docker compose up -d
+    docker-compose up -d
     ```{{exec}}
     *Magic! Docker created the network, pulled images, and started both containers.*
 
 5.  **Status**:
     ```bash
-    docker compose ps
+    docker-compose ps
     ```{{exec}}

@@ -15,13 +15,10 @@ Wait about 5 seconds, then read the health status:
 
 ```bash
 docker inspect -f '{{.State.Health.Status}}' s511-app
-```
+```{{exec}}
 
 It should say "healthy". Docker now tests the app every 3 seconds.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:The first check takes a few seconds. If the status says "starting", wait and check again.}}
+> **Hint:** The first check takes a few seconds. If the status says "starting", wait and check again.

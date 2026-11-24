@@ -6,10 +6,7 @@ Now run:
 
 ```bash
 docker run alpine:3.19 ls /
-```
-
 ```{{exec}}
-```
 
 You just ran the `ls` program **of Alpine Linux**, inside a tiny box of files called an *image*.
 
@@ -22,4 +19,4 @@ The `ls` you ran came from *inside the image*, not from this machine.
 
 ### Hint
 
-{{hint:You do not need to install anything. The image already contains a full (very small) Linux file system: /bin, /etc, /usr and more.}}
+> **Hint:** You do not need to install anything. The image already contains a full (very small) Linux file system: /bin, /etc, /usr and more.

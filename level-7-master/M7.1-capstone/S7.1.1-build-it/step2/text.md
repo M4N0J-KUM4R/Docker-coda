@@ -8,13 +8,10 @@ COPY start.sh /start.sh
 CMD ["sh", "/start.sh"]
 INNEREOF
 cd /tmp/s711-app && docker build -t s711-web:v1 .
-```
+```{{exec}}
 
 The tag is v1 — not latest. You already know why (Level 5, rollback).
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:Check the image exists with docker image inspect s711-web:v1 before moving on.}}
+> **Hint:** Check the image exists with docker image inspect s711-web:v1 before moving on.

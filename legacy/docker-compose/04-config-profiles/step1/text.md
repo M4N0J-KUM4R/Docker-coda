@@ -30,19 +30,19 @@ We will create a config that behaves differently based on how you run it.
 
 3.  Run normally:
     ```bash
-    docker compose up -d
-    docker compose ps
+    docker-compose up -d
+    docker-compose ps
     ```{{exec}}
     *Only `app` starts.*
 
 4.  Verify `.env` interpolation:
     ```bash
-    docker compose exec app env | grep PASSWORD
+    docker-compose exec app env | grep PASSWORD
     ```{{exec}}
     *Output: `PASSWORD=supersecret`.*
 
 5.  Run with **Profiles**:
     ```bash
-    docker compose --profile debug up
+    docker-compose --profile debug up
     ```{{exec}}
     *Now `debug-tool` runs too!*

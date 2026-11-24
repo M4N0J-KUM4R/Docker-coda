@@ -10,7 +10,7 @@ grep -q "APP_ENV" /tmp/s241/compose.yaml || {
 }
 
 cd /tmp/s241
-docker compose down --remove-orphans >/dev/null 2>&1 || true
+docker-compose down --remove-orphans >/dev/null 2>&1 || true
 
 echo "PASS: Edit the file, up again — compose recreates only what changed. File is the truth."
 exit 0

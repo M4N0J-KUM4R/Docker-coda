@@ -4,51 +4,51 @@
   "items": [
     {
       "path": "M4.1-broken-deployments/S4.1.1-latest-drift-deploy",
-      "title": "The Deployment Worked Yesterday and Fails Today"
+      "title": "S4.1.1 — The Deployment Worked Yesterday and Fails Today"
     },
     {
       "path": "M4.1-broken-deployments/S4.1.2-container-exits-instantly",
-      "title": "The Container Starts and Immediately Exits"
+      "title": "S4.1.2 — The Container Starts and Immediately Exits"
     },
     {
       "path": "M4.2-permissions/S4.2.1-cannot-write-data-dir",
-      "title": "Permission Denied on the Data Directory"
+      "title": "S4.2.1 — Permission Denied on the Data Directory"
     },
     {
       "path": "M4.2-permissions/S4.2.2-bind-mount-permissions-hell",
-      "title": "Bind-Mount Permission Hell"
+      "title": "S4.2.2 — Bind-Mount Permission Hell"
     },
     {
       "path": "M4.3-network-failures/S4.3.1-cannot-reach-database",
-      "title": "The Web App Can't Reach the Database"
+      "title": "S4.3.1 — The Web App Can't Reach the Database"
     },
     {
       "path": "M4.3-network-failures/S4.3.2-talks-to-b-not-c",
-      "title": "Container A Can Talk to B but Not to C — Why?"
+      "title": "S4.3.2 — Container A Can Talk to B but Not to C — Why?"
     },
     {
       "path": "M4.4-resource-exhaustion/S4.4.1-find-the-oom-killer",
-      "title": "Find the OOM Killer's Victim"
+      "title": "S4.4.1 — Find the OOM Killer's Victim"
     },
     {
       "path": "M4.4-resource-exhaustion/S4.4.2-cpu-starvation",
-      "title": "CPU Starvation: Everything Is Slow"
+      "title": "S4.4.2 — CPU Starvation: Everything Is Slow"
     },
     {
       "path": "M4.5-volume-corruption/S4.5.1-rescue-volume-data",
-      "title": "Rescue Data From a Damaged Volume"
+      "title": "S4.5.1 — Rescue Data From a Damaged Volume"
     },
     {
       "path": "M4.5-volume-corruption/S4.5.2-backup-before-destroy",
-      "title": "Backup Before Destroy"
+      "title": "S4.5.2 — Backup Before Destroy"
     },
     {
       "path": "M4.6-compose-misconfig/S4.6.1-stack-wont-come-up",
-      "title": "The Stack Won't Come Up"
+      "title": "S4.6.1 — The Stack Won't Come Up"
     },
     {
       "path": "M4.7-vulnerabilities/S4.7.1-scan-and-fix-cves",
-      "title": "Scan and Fix CVEs"
+      "title": "S4.7.1 — Scan and Fix CVEs"
     }
   ]
 }

@@ -4,39 +4,39 @@
   "items": [
     {
       "path": "M3.1-debug-running/S3.1.1-app-unresponsive",
-      "title": "Running but Unresponsive"
+      "title": "S3.1.1 — Running but Unresponsive"
     },
     {
       "path": "M3.1-debug-running/S3.1.2-what-files-did-container-change",
-      "title": "What Did the Container Change?"
+      "title": "S3.1.2 — What Did the Container Change?"
     },
     {
       "path": "M3.2-logging/S3.2.1-logs-are-a-stream",
-      "title": "Logs Are a Stream, Not a File"
+      "title": "S3.2.1 — Logs Are a Stream, Not a File"
     },
     {
       "path": "M3.3-resource-limits/S3.3.1-runaway-container",
-      "title": "The Runaway Container"
+      "title": "S3.3.1 — The Runaway Container"
     },
     {
       "path": "M3.4-security-basics/S3.4.1-stop-running-as-root",
-      "title": "Stop Running as Root"
+      "title": "S3.4.1 — Stop Running as Root"
     },
     {
       "path": "M3.5-networks-deep/S3.5.1-custom-bridge-design",
-      "title": "Design Your Own Network Topology"
+      "title": "S3.5.1 — Design Your Own Network Topology"
     },
     {
       "path": "M3.6-bind-vs-named/S3.6.1-choosing-the-right-mount",
-      "title": "Choosing the Right Mount"
+      "title": "S3.6.1 — Choosing the Right Mount"
     },
     {
       "path": "M3.7-multi-stage/S3.7.1-small-final-image",
-      "title": "Multi-Stage: Small Final Image"
+      "title": "S3.7.1 — Multi-Stage: Small Final Image"
     },
     {
       "path": "M3.8-registries/S3.8.1-private-registry",
-      "title": "Run Your Own Private Registry"
+      "title": "S3.8.1 — Run Your Own Private Registry"
     }
   ]
 }

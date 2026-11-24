@@ -4,10 +4,7 @@ An image is built from a recipe file named `Dockerfile` (no ending, capital D). 
 
 ```bash
 cd /tmp/s211-app
-```
-
 ```{{exec}}
-```
 
 Create a file named `Dockerfile` with exactly these lines:
 
@@ -18,10 +15,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY . .
 CMD ["python", "app.py"]
-```
-
 ```{{exec}}
-```
 
 **Read it in simple words, line by line:**
 
@@ -34,4 +28,4 @@ CMD ["python", "app.py"]
 
 ### Hint
 
-{{hint:The file must be named exactly "Dockerfile" — capital D, no .txt ending.}}
+> **Hint:** The file must be named exactly "Dockerfile" — capital D, no .txt ending.

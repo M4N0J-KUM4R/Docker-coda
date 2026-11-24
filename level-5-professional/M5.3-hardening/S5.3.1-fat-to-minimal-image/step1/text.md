@@ -11,13 +11,10 @@ Ask the image what is inside:
 
 ```bash
 docker run --rm s531-fat sh -c "python --version && which vim curl"
-```
+```{{exec}}
 
 All that weight, just to print one line.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:The build pulls a big base image the first time, so it can take a few minutes. Later builds reuse the layers.}}
+> **Hint:** The build pulls a big base image the first time, so it can take a few minutes. Later builds reuse the layers.

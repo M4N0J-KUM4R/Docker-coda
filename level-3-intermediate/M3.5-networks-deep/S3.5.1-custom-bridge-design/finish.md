@@ -19,7 +19,7 @@ Connect the db to frontend-net "just to test" — the wall now has a hole, and t
 
 ## Challenge
 
-Rebuild this exact topology in compose: services `api` (networks: frontend-net, backend-net), `db` (backend-net only), `frontend` (frontend-net, ports 8082:80). Verify with `docker compose exec api ping db` and a failed ping from a scratch container. Then `down`.
+Rebuild this exact topology in compose: services `api` (networks: frontend-net, backend-net), `db` (backend-net only), `frontend` (frontend-net, ports 8082:80). Verify with `docker-compose exec api ping db` and a failed ping from a scratch container. Then `down`.
 
 ## Success Criteria
 

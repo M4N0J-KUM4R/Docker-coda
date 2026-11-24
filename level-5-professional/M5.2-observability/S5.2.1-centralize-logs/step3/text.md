@@ -17,11 +17,8 @@ Stop the followers when you are done:
 
 ```bash
 pkill -f "docker logs -f"
-```
-
 ```{{exec}}
-```
 
 ### Hint
 
-{{hint:The & at the end runs the command in the background so your terminal stays free.}}
+> **Hint:** The & at the end runs the command in the background so your terminal stays free.

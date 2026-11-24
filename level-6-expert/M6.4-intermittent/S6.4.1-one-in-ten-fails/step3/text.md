@@ -13,13 +13,10 @@ cd /tmp/s641-app && docker build -q -t s641-server . >/dev/null
 docker run -d --name s641-server -p 8080:8080 -v /tmp/s641-app:/tmp/s641-app s641-server
 sleep 1
 for i in $(seq 1 100); do curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080; done | sort | uniq -c
-```
+```{{exec}}
 
 One hundred requests, one answer: 200. Case closed.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:The proof of a fix is the same experiment that found the bug — same loop, new result.}}
+> **Hint:** The proof of a fix is the same experiment that found the bug — same loop, new result.

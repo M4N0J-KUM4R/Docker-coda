@@ -13,13 +13,10 @@ Build and measure the new image:
 ```bash
 cd /tmp/s531-app && docker build -t s531-slim .
 docker images s531-slim s531-fat
-```
+```{{exec}}
 
 Much smaller. Same Python, same app — no vim, no wget, no full Debian toolset.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:-slim is the same Python on a much smaller base. Real distroless images (gcr.io/distroless) go even further: no shell at all.}}
+> **Hint:** -slim is the same Python on a much smaller base. Real distroless images (gcr.io/distroless) go even further: no shell at all.

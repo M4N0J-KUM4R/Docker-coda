@@ -12,13 +12,10 @@ sed -i 's/PAYMENTS_RETYR=/PAYMENTS_RETRY=/' /tmp/s611-app/config.env
 docker rm -f s611-payments
 docker run -d --name s611-payments -v /tmp/s611-app:/tmp/s611-app s611-payments
 sleep 2 && docker ps --filter name=s611-payments && docker logs s611-payments
-```
+```{{exec}}
 
 Still running after a few seconds is your proof.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:The fix is done when the service stays up past the point where it used to die — not when the typo is gone.}}
+> **Hint:** The fix is done when the service stays up past the point where it used to die — not when the typo is gone.

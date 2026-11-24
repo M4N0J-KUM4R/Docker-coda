@@ -32,7 +32,7 @@ We will create a custom Python app and build it with Compose.
 
 4.  **Build and Run**:
     ```bash
-    docker compose up --build
+    docker-compose up --build
     ```{{exec}}
     *Watch the build logs! Then it runs and prints "Hello...".*
 
@@ -43,6 +43,6 @@ We will create a custom Python app and build it with Compose.
 
 6.  **Rebuild**:
     ```bash
-    docker compose up --build
+    docker-compose up --build
     ```{{exec}}
     *If you didn't use `--build`, it would run the OLD image!*

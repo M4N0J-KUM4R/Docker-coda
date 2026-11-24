@@ -16,13 +16,10 @@ And from your own machine through the published port:
 
 ```bash
 wget -qO- http://localhost:8080/metrics
-```
+```{{exec}}
 
 Both show the same page. Your app just became readable by machines.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:httpd -f stays in the foreground so the container keeps running. -h sets the folder it serves.}}
+> **Hint:** httpd -f stays in the foreground so the container keeps running. -h sets the folder it serves.

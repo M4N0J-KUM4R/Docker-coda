@@ -1,6 +1,6 @@
 # Step 2 — Run the Same App Inside Docker
 
-The script didn't work on this machine. Now let's do something different.
+Maybe the script failed on this machine, maybe it ran fine — it depends on which Python this machine happens to have. Either way, the behavior depended on the machine. Now let's do something different.
 
 Instead of asking this machine's Python to run the script, we'll ask Docker to bring its own Python — a Python that's exactly the version Ravi used, regardless of what's installed on this machine.
 
@@ -18,7 +18,7 @@ docker build -t ravis-app .
 
 What this does, in plain English: "Docker, look at the Dockerfile in the current directory (`.`), follow its instructions, and produce a packaged-up image. Name it `ravis-app`."
 
-You'll see Docker download Python 3.11, copy `app.py` into the image, and tag the result. This takes a few seconds the first time.
+You'll see Docker use Python 3.11 (already cached on this machine), copy `app.py` into the image, and tag the result. This takes a few seconds the first time.
 
 ## Run the image
 
@@ -40,7 +40,7 @@ Showing user 42.
 404 Not Found.
 ```
 
-The exact same `app.py` that failed a moment ago now works perfectly.
+The exact same `app.py` that misbehaved (or depended on luck) on this machine now works identically everywhere.
 
 ## When you've seen the output
 
@@ -54,10 +54,10 @@ Click "Check" to verify the image was built correctly, then click "Next" to talk
 Click each `{{exec}}` button in order: build first, then run.
 
 ### Hint 2
-If `docker build` says "Cannot connect to the Docker daemon", Docker isn't running. Start it: `sudo systemctl start docker` or `service docker start`.
+If `docker build` says "Cannot connect to the Docker daemon", Docker isn't running. On Killercoda the daemon is already up — wait a few seconds and try again.
 
 ### Hint 3
-If `docker run` says "permission denied", your user isn't in the `docker` group. Prefix commands with `sudo`, or run: `sudo usermod -aG docker $USER` and re-login.
+If `docker run` says "permission denied", prefix the command with `sudo`.
 
 ### Hint 4
 The two commands (in order):

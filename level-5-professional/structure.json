@@ -4,55 +4,55 @@
   "items": [
     {
       "path": "M5.1-health-restart/S5.1.1-hung-app-health-check",
-      "title": "The Process Is Running but the App Is Hung — Add a Health Check"
+      "title": "S5.1.1 — The Process Is Running but the App Is Hung — Add a Health Check"
     },
     {
       "path": "M5.1-health-restart/S5.1.2-restart-policy-choices",
-      "title": "Choose the Right Restart Policy for a Web Server vs a Worker"
+      "title": "S5.1.2 — Choose the Right Restart Policy for a Web Server vs a Worker"
     },
     {
       "path": "M5.2-observability/S5.2.1-centralize-logs",
-      "title": "Centralize Logs From All Containers in a Stack"
+      "title": "S5.2.1 — Centralize Logs From All Containers in a Stack"
     },
     {
       "path": "M5.2-observability/S5.2.2-metrics-endpoint",
-      "title": "Expose a /metrics Endpoint and Scrape It"
+      "title": "S5.2.2 — Expose a /metrics Endpoint and Scrape It"
     },
     {
       "path": "M5.3-hardening/S5.3.1-fat-to-minimal-image",
-      "title": "Convert a Fat Python Image Into a Distroless One"
+      "title": "S5.3.1 — Convert a Fat Python Image Into a Distroless One"
     },
     {
       "path": "M5.3-hardening/S5.3.2-readonly-container",
-      "title": "Run the Container Read-Only"
+      "title": "S5.3.2 — Run the Container Read-Only"
     },
     {
       "path": "M5.4-secrets/S5.4.1-no-passwords-in-dockerfile",
-      "title": "Stop Putting Passwords in the Dockerfile"
+      "title": "S5.4.1 — Stop Putting Passwords in the Dockerfile"
     },
     {
       "path": "M5.5-zero-downtime/S5.5.1-zero-downtime-deploy",
-      "title": "Deploy a New Version Without Dropping a Single Request"
+      "title": "S5.5.1 — Deploy a New Version Without Dropping a Single Request"
     },
     {
       "path": "M5.5-zero-downtime/S5.5.2-rolling-update-health-gate",
-      "title": "Rolling Update with Health Gate"
+      "title": "S5.5.2 — Rolling Update with Health Gate"
     },
     {
       "path": "M5.6-rollback/S5.6.1-rollback-under-60-seconds",
-      "title": "The New Version Is Broken — Roll Back in Under 60 Seconds"
+      "title": "S5.6.1 — The New Version Is Broken — Roll Back in Under 60 Seconds"
     },
     {
       "path": "M5.7-cicd/S5.7.1-build-push-on-commit",
-      "title": "Build and Push on Every Commit to dev"
+      "title": "S5.7.1 — Build and Push on Every Commit to dev"
     },
     {
       "path": "M5.7-cicd/S5.7.2-pin-the-digest",
-      "title": "Pin Your Image by Digest"
+      "title": "S5.7.2 — Pin Your Image by Digest"
     },
     {
       "path": "M5.8-cost-optimization/S5.8.1-find-the-waste",
-      "title": "Your Docker Bill Is Too High — Find the Waste"
+      "title": "S5.8.1 — Your Docker Bill Is Too High — Find the Waste"
     }
   ]
 }

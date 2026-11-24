@@ -11,14 +11,14 @@ set -e
 # 1. Dockerfile must exist
 if [ ! -f "/root/Dockerfile" ]; then
   echo "FAIL: The file /root/Dockerfile is missing."
-  echo "      Click the first {{exec}} button in step 2 to create Dockerfile."
+  echo "      It was placed there by setup; run the first command in step 2 (docker build -t ravis-app .)"
   exit 1
 fi
 
 # 2. Image must exist
 if ! docker image inspect ravis-app >/dev/null 2>&1; then
   echo "FAIL: The image 'ravis-app' doesn't exist."
-  echo "      Click the {{exec}} button that runs: docker build -t ravis-app ."
+  echo "      Run: docker build -t ravis-app ."
   exit 1
 fi
 

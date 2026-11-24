@@ -10,11 +10,8 @@ Clean up:
 
 ```bash
 docker rmi cmd-img ep-img
-```
-
 ```{{exec}}
-```
 
 ### Hint
 
-{{hint:Escape hatch: docker run --entrypoint sh image gives you a shell even in an ENTRYPOINT image — a debugging trick worth remembering.}}
+> **Hint:** Escape hatch: docker run --entrypoint sh image gives you a shell even in an ENTRYPOINT image — a debugging trick worth remembering.

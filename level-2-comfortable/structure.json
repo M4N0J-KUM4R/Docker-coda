@@ -4,35 +4,35 @@
   "items": [
     {
       "path": "M2.1-build-image/S2.1.1-package-python-app",
-      "title": "Package a Python App Into an Image"
+      "title": "S2.1.1 — Package a Python App Into an Image"
     },
     {
       "path": "M2.1-build-image/S2.1.2-cmd-vs-entrypoint",
-      "title": "CMD vs ENTRYPOINT: Which One When?"
+      "title": "S2.1.2 — CMD vs ENTRYPOINT: Which One When?"
     },
     {
       "path": "M2.2-layers-cache/S2.2.1-cache-rebuild-fast",
-      "title": "Why Is Every Rebuild So Slow?"
+      "title": "S2.2.1 — Why Is Every Rebuild So Slow?"
     },
     {
       "path": "M2.2-layers-cache/S2.2.2-image-size-matters",
-      "title": "Why Is My Image So Big?"
+      "title": "S2.2.2 — Why Is My Image So Big?"
     },
     {
       "path": "M2.3-env-config/S2.3.1-one-image-many-envs",
-      "title": "One Image, Every Environment"
+      "title": "S2.3.1 — One Image, Every Environment"
     },
     {
       "path": "M2.4-compose-multi/S2.4.1-two-containers-compose",
-      "title": "Two Containers, One File"
+      "title": "S2.4.1 — Two Containers, One File"
     },
     {
       "path": "M2.5-container-networking/S2.5.1-app-reaches-db-by-name",
-      "title": "The App Reaches the Database by Name"
+      "title": "S2.5.1 — The App Reaches the Database by Name"
     },
     {
       "path": "M2.5-container-networking/S2.5.2-compose-capstone",
-      "title": "Capstone: Full Stack in Compose"
+      "title": "S2.5.2 — Capstone: Full Stack in Compose"
     }
   ]
 }

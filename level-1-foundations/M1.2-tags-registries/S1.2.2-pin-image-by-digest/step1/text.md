@@ -11,13 +11,10 @@ Search the public registry from the command line:
 
 ```bash
 docker search alpine
-```
-
 ```{{exec}}
-```
 
 `OFFICIAL [OK]` means the original makers of the software maintain that image.
 
 ### Hint
 
-{{hint:If the first part of an image name looks like a web address, that part is the registry. No address = Docker Hub.}}
+> **Hint:** If the first part of an image name looks like a web address, that part is the registry. No address = Docker Hub.

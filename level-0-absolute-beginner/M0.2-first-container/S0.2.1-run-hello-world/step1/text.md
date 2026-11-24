@@ -59,7 +59,7 @@ The command is exactly `docker run hello-world`. There are no flags needed.
 If you see "permission denied", your user isn't in the docker group. Prefix with `sudo` or add your user to the docker group.
 
 ### Hint 3
-If you see "Cannot connect to the Docker daemon", Docker isn't running. Start Docker Desktop (or `sudo systemctl start docker`).
+If you see "Cannot connect to the Docker daemon", Docker isn't running. On Killercoda it is already up — wait a few seconds and try again.
 
 ### Hint 4
 Run: `docker run hello-world`

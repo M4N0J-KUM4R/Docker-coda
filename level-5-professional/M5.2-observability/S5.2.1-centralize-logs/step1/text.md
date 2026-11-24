@@ -9,13 +9,10 @@ Check that both are running:
 
 ```bash
 docker ps --filter name=s521-
-```
+```{{exec}}
 
 Read one app's logs with `docker logs s521-app1`. That works, but you have to look at each container one by one. With 20 containers that is 20 terminal windows.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:A good app logs to stdout, not to a file inside the container. Files inside the container die with the container. docker logs works because the app writes to stdout.}}
+> **Hint:** A good app logs to stdout, not to a file inside the container. Files inside the container die with the container. docker logs works because the app writes to stdout.

@@ -10,22 +10,16 @@ Try the CI-gate pattern by hand:
 
 ```bash
 docker scout cves legacy-app:2.0 --exit-code 1 >/dev/null 2>&1 && echo "GATE: FAIL" || echo "GATE: PASS"; true
-```
-
 ```{{exec}}
-```
 
 Close the lab:
 
 ```bash
 docker rmi legacy-app:1.0 legacy-app:2.0
-```
-
 ```{{exec}}
-```
 
 **Level 4 complete.** You have now run the full advanced-incident gauntlet: drift, crashes, permissions, networks, resources, data rescue, config bugs, and vulnerabilities — every one with the same shape: *evidence, cause, fix, prevention.*
 
 ### Hint
 
-{{hint:'New critical' gates matter more than 'any CVE' gates — old findings never clear and teams learn to ignore red. Signal beats noise.}}
+> **Hint:** 'New critical' gates matter more than 'any CVE' gates — old findings never clear and teams learn to ignore red. Signal beats noise.

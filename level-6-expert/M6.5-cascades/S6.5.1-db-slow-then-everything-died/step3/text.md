@@ -11,13 +11,10 @@ docker run -d --name s651-api1 s651-api sh /api.sh api1
 docker run -d --name s651-api2 s651-api sh /api.sh api2
 sleep 8
 docker logs --tail 3 s651-api1 && docker logs --tail 3 s651-api2
-```
+```{{exec}}
 
 The db gets CPU room to breathe; the apis stop piling on. The cascade unwinds — slow db stays slow, but nothing else dies.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:Backoff + limits is the standard cure for cascades: slow down the attackers (your own clients), feed the victim.}}
+> **Hint:** Backoff + limits is the standard cure for cascades: slow down the attackers (your own clients), feed the victim.

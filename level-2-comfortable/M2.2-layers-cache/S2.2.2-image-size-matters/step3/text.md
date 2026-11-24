@@ -11,23 +11,17 @@ The cleanup must happen **in the same RUN line** as the mess-making:
 
 ```
 RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
-```
-
 ```{{exec}}
-```
 
 For `apk add --no-cache` you already get this for free. Write the fixed one-liner into your Dockerfile, rebuild as `fat:3.0`, and weigh:
 
 ```bash
 docker build -t fat:3.0 .
 docker images | grep fat
-```
-
 ```{{exec}}
-```
 
 **The rule:** whatever you download or unpack during a build, delete *in the same RUN line*.
 
 ### Hint
 
-{{hint:For the true heavyweight cut — compiling in one image, shipping only the result — that is multi-stage builds, coming in Level 3.}}
+> **Hint:** For the true heavyweight cut — compiling in one image, shipping only the result — that is multi-stage builds, coming in Level 3.

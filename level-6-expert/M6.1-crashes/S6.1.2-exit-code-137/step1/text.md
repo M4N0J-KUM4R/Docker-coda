@@ -6,13 +6,10 @@ docker run -d --name s612-victim --memory 32m busybox:latest \
   sh -c 'dd if=/dev/zero of=/dev/null bs=64M'
 sleep 5
 docker ps -a --filter name=s612-victim
-```
+```{{exec}}
 
 The container is gone and the exit code is 137. Reproduced.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:dd writes 64 MB into memory while the container may only use 32 MB. The kernel steps in.}}
+> **Hint:** dd writes 64 MB into memory while the container may only use 32 MB. The kernel steps in.

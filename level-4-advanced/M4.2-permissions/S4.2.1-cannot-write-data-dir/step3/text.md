@@ -6,10 +6,7 @@ The quick fixes you will be tempted by — and why each is a trap:
 
 ```bash
 docker run --rm -v s421-data:/data alpine:3.19 chmod -R 777 /data/store
-```
-
 ```{{exec}}
-```
 
 It works — and now *any* user in the container (and any attacker who lands there) can write. A footnote in the postmortem forever.
 
@@ -19,11 +16,8 @@ The professional order of fixes: (1) chown to the app's uid, (2) fix the Dockerf
 
 ```bash
 docker volume rm s421-data
-```
-
 ```{{exec}}
-```
 
 ### Hint
 
-{{hint:If you must chmod, give the *group* write (775) and share a group — never world-writable.}}
+> **Hint:** If you must chmod, give the *group* write (775) and share a group — never world-writable.

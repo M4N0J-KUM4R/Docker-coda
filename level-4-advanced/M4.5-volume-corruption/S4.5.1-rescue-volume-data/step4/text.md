@@ -12,22 +12,16 @@ Practice the backup habit right now — one command you will reuse forever:
 docker run --rm -v s451-data:/data:ro -v s451-backup:/backup alpine:3.19 \
   tar czf /backup/data-$(date +%F).tar.gz -C /data .
 docker run --rm -v s451-backup:/b alpine:3.19 ls -lh /b
-```
-
 ```{{exec}}
-```
 
 Clean the lab:
 
 ```bash
 docker volume rm s451-data s451-rescue s451-backup
-```
-
 ```{{exec}}
-```
 
 **The triage card:** freeze → ro-inspect → rescue out → rebuild → restore → backup → prevent.
 
 ### Hint
 
-{{hint:That tar one-liner is the standard 'backup a volume' recipe — mount data read-only, mount destination, tar. Works on every server.}}
+> **Hint:** That tar one-liner is the standard 'backup a volume' recipe — mount data read-only, mount destination, tar. Works on every server.

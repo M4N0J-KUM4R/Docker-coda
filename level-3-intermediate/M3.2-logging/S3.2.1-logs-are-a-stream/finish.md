@@ -15,11 +15,11 @@
 ## Think About This
 
 - Your framework logs to `/var/log/app.log` by default and you cannot change it — what is the classic trick? (Symlink or tee the file to /dev/stdout at startup.)
-- Where do *multi-container* compose logs go? (docker compose logs -f aggregates every service's stream — try it.)
+- Where do *multi-container* compose logs go? (docker-compose logs -f aggregates every service's stream — try it.)
 
 ## Challenge
 
-Run `docker compose logs` on the Level 2 capstone stack and find one line from each service, interleaved with correct timestamps. Then cap a compose service's logs with `logging: driver: json-file, options: max-size: 10m` in the file.
+Run `docker-compose logs` on the Level 2 capstone stack and find one line from each service, interleaved with correct timestamps. Then cap a compose service's logs with `logging: driver: json-file, options: max-size: 10m` in the file.
 
 ## Success Criteria
 

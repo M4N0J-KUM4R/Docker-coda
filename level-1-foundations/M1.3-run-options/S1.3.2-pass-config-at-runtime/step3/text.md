@@ -10,19 +10,13 @@ docker run -dit --name greeter -e MODE=dev alpine:3.19 sleep 1000
 docker exec greeter sh -c 'echo "mode is $MODE"'
 # prod
 docker run --rm -e MODE=prod alpine:3.19 sh -c 'echo "mode is $MODE"'
-```
-
 ```{{exec}}
-```
 
 Clean up:
 
 ```bash
 docker rm -f greeter
-```
-
 ```{{exec}}
-```
 
 **The rule:** an image holds *code and files*; the environment holds *settings*. Never mix them.
 
@@ -30,4 +24,4 @@ docker rm -f greeter
 
 ### Hint
 
-{{hint:`sleep 1000` keeps the container alive so you can exec into it — a common testing trick.}}
+> **Hint:** `sleep 1000` keeps the container alive so you can exec into it — a common testing trick.

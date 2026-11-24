@@ -9,13 +9,10 @@ The first line writes, the second one appends (`>>`). Now the whole story is in 
 
 ```bash
 grep -c app1 /tmp/s521-logs/all.log; grep -c app2 /tmp/s521-logs/all.log
-```
+```{{exec}}
 
 Both counts are above zero. One file, both apps.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:2>&1 sends error output to the same place, so errors land in the file too. Forgetting it is a classic way to lose the most interesting lines.}}
+> **Hint:** 2>&1 sends error output to the same place, so errors land in the file too. Forgetting it is a classic way to lose the most interesting lines.

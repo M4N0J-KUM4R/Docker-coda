@@ -19,7 +19,7 @@ Run two caged containers and a heavy one on the same machine; watch `docker stat
 
 ## Challenge
 
-Write the cage in compose for the Level 2 capstone: `mem_limit: 256m`, `cpus: 0.5` on the app, up it, and verify with `docker compose ps` + `docker stats`. Then `docker compose down`.
+Write the cage in compose for the Level 2 capstone: `mem_limit: 256m`, `cpus: 0.5` on the app, up it, and verify with `docker-compose ps` + `docker stats`. Then `docker-compose down`.
 
 ## Success Criteria
 

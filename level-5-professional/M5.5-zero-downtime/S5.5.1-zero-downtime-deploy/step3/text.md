@@ -8,13 +8,10 @@ curl -s localhost:8080   # Version 1
 sed -i 's/s551-v1:80/s551-v2:80/' /tmp/s551-html/nginx-proxy.conf
 docker exec s551-proxy nginx -s reload
 curl -s localhost:8080   # Version 2 — no request was lost
-```
+```{{exec}}
 
 The reload moves traffic without a single dropped request. After that, stop the old v1 whenever you like.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:Real platforms (load balancers, Kubernetes Services) do exactly this: run the new, check it, then switch traffic.}}
+> **Hint:** Real platforms (load balancers, Kubernetes Services) do exactly this: run the new, check it, then switch traffic.

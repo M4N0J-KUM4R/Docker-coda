@@ -14,13 +14,10 @@ INNEREOF
 chmod +x /tmp/s571-app/deploy.sh
 /tmp/s571-app/deploy.sh
 /tmp/s571-app/deploy.sh
-```
+```{{exec}}
 
 Run it twice. The second run is fast — Docker sees nothing changed and reuses the cached layers. That speed is what lets teams deploy many times a day.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:On a real team, this script is not run by hand — a CI server (GitHub Actions, GitLab CI) runs it after every push. Same script, same steps.}}
+> **Hint:** On a real team, this script is not run by hand — a CI server (GitHub Actions, GitLab CI) runs it after every push. Same script, same steps.

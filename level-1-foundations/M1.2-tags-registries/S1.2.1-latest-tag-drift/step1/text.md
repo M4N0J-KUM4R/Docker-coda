@@ -4,10 +4,7 @@ An image name has two parts: `name:tag`.
 
 ```bash
 docker images
-```
-
 ```{{exec}}
-```
 
 Look at `alpine:3.19`. The name is `alpine`, the tag is `3.19`. The tag says **which version of the files** this image holds.
 
@@ -15,10 +12,7 @@ Now the trap. When you write a name *without* a tag:
 
 ```bash
 docker pull alpine
-```
-
 ```{{exec}}
-```
 
 Docker quietly adds `:latest`. Run `docker images` again and you will see a new row: `alpine   latest`.
 
@@ -26,4 +20,4 @@ Docker quietly adds `:latest`. Run `docker images` again and you will see a new 
 
 ### Hint
 
-{{hint:Nothing broke yet. This step is about *seeing* that an untagged pull silently becomes a pull of the moving `latest` tag.}}
+> **Hint:** Nothing broke yet. This step is about *seeing* that an untagged pull silently becomes a pull of the moving `latest` tag.

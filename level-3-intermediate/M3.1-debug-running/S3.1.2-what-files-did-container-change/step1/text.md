@@ -4,10 +4,7 @@ Docker keeps a ledger of every file the container's writable layer touched:
 
 ```bash
 docker diff hotfix-web
-```
-
 ```{{exec}}
-```
 
 Read the little letters — they are the whole story:
 
@@ -19,4 +16,4 @@ You should find three entries: the edited `index.html`, an added `/root/hotfix.t
 
 ### Hint
 
-{{hint:docker diff here means "difference from the image", not the source-code diff tool with the same name.}}
+> **Hint:** docker diff here means "difference from the image", not the source-code diff tool with the same name.

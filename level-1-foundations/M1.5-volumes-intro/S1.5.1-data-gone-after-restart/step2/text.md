@@ -6,10 +6,7 @@ A deploy happens: the container is removed and a fresh one starts. That is exact
 docker rm -f notes-app
 docker run -dit --name notes-app alpine:3.19 sh
 docker exec notes-app cat /data/notes.txt
-```
-
 ```{{exec}}
-```
 
 `No such file or directory`. The notes are gone.
 
@@ -19,4 +16,4 @@ The fix is not "be careful with restarts". The fix is: **save the data somewhere
 
 ### Hint
 
-{{hint:A container is meant to be replaceable. Anything you want to keep must live outside that replaceable part.}}
+> **Hint:** A container is meant to be replaceable. Anything you want to keep must live outside that replaceable part.

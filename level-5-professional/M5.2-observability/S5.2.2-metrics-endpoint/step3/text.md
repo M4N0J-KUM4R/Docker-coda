@@ -12,13 +12,10 @@ Look at the history:
 
 ```bash
 cat /tmp/s522-snapshots.log
-```
+```{{exec}}
 
 Five snapshots, one every 2 seconds. A monitoring system does exactly this — it just runs forever and stores it in a time-series database.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:This loop is Prometheus in miniature: read the /metrics page, save it with a time, sleep, repeat.}}
+> **Hint:** This loop is Prometheus in miniature: read the /metrics page, save it with a time, sleep, repeat.

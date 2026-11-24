@@ -4,43 +4,43 @@
   "items": [
     {
       "path": "M1.1-images-vs-containers/S1.1.1-where-did-that-file-come-from",
-      "title": "Where Did That File Come From?"
+      "title": "S1.1.1 — Where Did That File Come From?"
     },
     {
       "path": "M1.1-images-vs-containers/S1.1.2-changed-file-not-saved",
-      "title": "I Changed a File in the Container — Is It Saved?"
+      "title": "S1.1.2 — I Changed a File in the Container — Is It Saved?"
     },
     {
       "path": "M1.2-tags-registries/S1.2.1-latest-tag-drift",
-      "title": "Why Did `docker pull nginx` Pull a Different Image Than Last Month?"
+      "title": "S1.2.1 — Why Did `docker pull nginx` Pull a Different Image Than Last Month?"
     },
     {
       "path": "M1.2-tags-registries/S1.2.2-pin-image-by-digest",
-      "title": "Pin the Image by Digest, Not by Tag"
+      "title": "S1.2.2 — Pin the Image by Digest, Not by Tag"
     },
     {
       "path": "M1.3-run-options/S1.3.1-name-your-containers",
-      "title": "Give Your Container a Name You Can Remember"
+      "title": "S1.3.1 — Give Your Container a Name You Can Remember"
     },
     {
       "path": "M1.3-run-options/S1.3.2-pass-config-at-runtime",
-      "title": "Pass Configuration Without Rebuilding the Image"
+      "title": "S1.3.2 — Pass Configuration Without Rebuilding the Image"
     },
     {
       "path": "M1.4-talk-to-running/S1.4.1-inside-a-running-container",
-      "title": "The App Is Acting Weird, Get Inside and Look"
+      "title": "S1.4.1 — The App Is Acting Weird, Get Inside and Look"
     },
     {
       "path": "M1.5-volumes-intro/S1.5.1-data-gone-after-restart",
-      "title": "I Restarted the Container and My Data Is Gone"
+      "title": "S1.5.1 — I Restarted the Container and My Data Is Gone"
     },
     {
       "path": "M1.5-volumes-intro/S1.5.2-first-volume",
-      "title": "Use a Volume So Data Survives"
+      "title": "S1.5.2 — Use a Volume So Data Survives"
     },
     {
       "path": "M1.6-port-mapping-capstone/S1.6.1-open-the-port",
-      "title": "I Can Reach It From Inside but Not From My Browser"
+      "title": "S1.6.1 — I Can Reach It From Inside but Not From My Browser"
     }
   ]
 }

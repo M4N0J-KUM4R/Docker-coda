@@ -6,13 +6,10 @@ Play the app. Start a container and save a "user note" inside it:
 docker run -dit --name notes-app alpine:3.19 sh
 docker exec notes-app sh -c 'echo "milk, eggs" > /data/notes.txt'
 docker exec notes-app cat /data/notes.txt
-```
-
 ```{{exec}}
-```
 
 Saved. The app is happy. So far so good.
 
 ### Hint
 
-{{hint:/data is just a folder the "app" chose for its files — inside the container, like always.}}
+> **Hint:** /data is just a folder the "app" chose for its files — inside the container, like always.

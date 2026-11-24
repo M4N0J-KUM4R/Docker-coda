@@ -4,35 +4,35 @@
   "items": [
     {
       "path": "M6.1-crashes/S6.1.1-crash-loop-mystery",
-      "title": "The Service Has Crashed Three Times in the Last Hour. Nobody Knows Why."
+      "title": "S6.1.1 — The Service Has Crashed Three Times in the Last Hour. Nobody Knows Why."
     },
     {
       "path": "M6.1-crashes/S6.1.2-exit-code-137",
-      "title": "Exit Code 137 — What Does That Even Mean?"
+      "title": "S6.1.2 — Exit Code 137 — What Does That Even Mean?"
     },
     {
       "path": "M6.2-net-perf/S6.2.1-container-latency-doubled",
-      "title": "Container-to-Container Latency Doubled Overnight. Diagnose It."
+      "title": "S6.2.1 — Container-to-Container Latency Doubled Overnight. Diagnose It."
     },
     {
       "path": "M6.3-memory-leak/S6.3.1-memory-climbs-oom",
-      "title": "Memory Usage Climbs Steadily Over 6 Hours. The Host OOMs Eventually."
+      "title": "S6.3.1 — Memory Usage Climbs Steadily Over 6 Hours. The Host OOMs Eventually."
     },
     {
       "path": "M6.4-intermittent/S6.4.1-one-in-ten-fails",
-      "title": "One in Ten Requests Fails. Reproduce It Locally."
+      "title": "S6.4.1 — One in Ten Requests Fails. Reproduce It Locally."
     },
     {
       "path": "M6.4-intermittent/S6.4.2-compose-race",
-      "title": "The Compose Stack Comes Up Fine 80% of the Time. Find the Race."
+      "title": "S6.4.2 — The Compose Stack Comes Up Fine 80% of the Time. Find the Race."
     },
     {
       "path": "M6.5-cascades/S6.5.1-db-slow-then-everything-died",
-      "title": "The Database Was Slow, Then Everything Died. Reconstruct the Cascade."
+      "title": "S6.5.1 — The Database Was Slow, Then Everything Died. Reconstruct the Cascade."
     },
     {
       "path": "M6.6-storage-io/S6.6.1-db-slow-is-it-docker",
-      "title": "The Database Container Is Slow. Is It Docker's Fault?"
+      "title": "S6.6.1 — The Database Container Is Slow. Is It Docker's Fault?"
     }
   ]
 }

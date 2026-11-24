@@ -23,23 +23,23 @@ We will create a robust, scalable web farm.
 
 2.  Run scaled up to 3 instances:
     ```bash
-    docker compose up -d --scale worker=3
+    docker-compose up -d --scale worker=3
     ```{{exec}}
 
 3.  Verify scaling:
     ```bash
-    docker compose ps
+    docker-compose ps
     ```{{exec}}
     *You should see `worker-1`, `worker-2`, `worker-3`.*
 
 4.  **Test Restart Policy**: Kill one instance locally.
     ```bash
     # Kill the first one (it sends SIGKILL)
-    docker kill $(docker compose ps -q | head -n 1)
+    docker kill $(docker-compose ps -q | head -n 1)
     ```{{exec}}
 
 5.  Check status again:
     ```bash
-    docker compose ps
+    docker-compose ps
     ```{{exec}}
     *It should say `Up ... (less than a second)` or similar. It came back to life!*

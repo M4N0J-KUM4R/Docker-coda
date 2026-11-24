@@ -6,10 +6,7 @@ Look at what you have stored:
 
 ```bash
 docker images
-```
-
 ```{{exec}}
-```
 
 You should see a line like:
 
@@ -27,4 +24,4 @@ So when you ran `docker run alpine:3.19`, Docker said: "Do I have *alpine, versi
 
 ### Hint
 
-{{hint:If the image was already pulled (setup did it for you), `docker run` did not download anything. That is why it started so fast.}}
+> **Hint:** If the image was already pulled (setup did it for you), `docker run` did not download anything. That is why it started so fast.

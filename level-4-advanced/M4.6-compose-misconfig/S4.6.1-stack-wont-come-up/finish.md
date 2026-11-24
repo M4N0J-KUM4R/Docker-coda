@@ -1,6 +1,6 @@
 ## What Actually Happened
 
-1. `docker compose config` parses and normalizes the file — always the first stop.
+1. `docker-compose config` parses and normalizes the file — always the first stop.
 2. Port collision: the host side moves (you never kill teammates' containers to deploy yours).
 3. Image typo: pull errors name the exact reference — compare characters, fix, up.
 4. Health gate: a check that can never pass keeps `depends_on: service_healthy` closed forever; fix the check to test something true.
@@ -24,7 +24,7 @@ Add a fourth bug for a teammate: bind-mount a file that doesn't exist (compose c
 
 ## Success Criteria
 
-- You reach for `docker compose config` before your own eyes.
+- You reach for `docker-compose config` before your own eyes.
 - You classify compose failures into ports / images / health and fix each in place.
 
 ## Next up

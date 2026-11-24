@@ -6,10 +6,7 @@ Ask three popular images the same question:
 docker run --rm alpine:3.19 whoami
 docker run --rm nginx:alpine whoami
 docker run --rm python:3.11-slim whoami
-```
-
 ```{{exec}}
-```
 
 `root` almost everywhere. Even nginx's *worker* processes drop privileges, but its master (PID 1, the one Docker watches) is root.
 
@@ -17,4 +14,4 @@ docker run --rm python:3.11-slim whoami
 
 ### Hint
 
-{{hint:whoami prints the current user's name. root is user id 0 — you will see ids again in step 3.}}
+> **Hint:** whoami prints the current user's name. root is user id 0 — you will see ids again in step 3.

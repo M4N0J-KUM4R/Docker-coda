@@ -10,13 +10,10 @@ Peek at volumes you already have (none yet, probably):
 
 ```bash
 docker volume ls
-```
-
 ```{{exec}}
-```
 
 Empty list, clean slate. In the next scenario you will create your first one and the notes will survive a full delete.
 
 ### Hint
 
-{{hint:Rule of thumb: data users care about → volume. Code you are editing → bind mount. Everything else → let it be throwaway.}}
+> **Hint:** Rule of thumb: data users care about → volume. Code you are editing → bind mount. Everything else → let it be throwaway.

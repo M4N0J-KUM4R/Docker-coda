@@ -8,15 +8,12 @@ Then check it:
 
 ```bash
 docker inspect -f 'exit={{.State.ExitCode}} restarts={{.RestartCount}}' s512-job
-```
+```{{exec}}
 
 Exit code 0, restart count 0. `on-failure` only restarts failures. A finished job stays finished.
 
 That is the rule of thumb: web servers get `always`, workers get `on-failure` (with a cap), one-shot jobs get `no`.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:Exit code 0 means success. on-failure sees success and does nothing.}}
+> **Hint:** Exit code 0 means success. on-failure sees success and does nothing.

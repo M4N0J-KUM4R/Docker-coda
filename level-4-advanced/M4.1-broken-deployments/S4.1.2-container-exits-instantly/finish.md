@@ -15,7 +15,7 @@ Delete a stopped container before reading its logs — evidence destroyed, your 
 ## Think About This
 
 - Why does `docker run -it --entrypoint sh image` work even when the app is broken? (The shell replaces the broken entrypoint; image contents are untouched.)
-- Your compose service exits instantly *only in prod* — what differs? (Config! Env vars, mounted files. Same triage, plus `docker compose exec` on a healthy sibling.)
+- Your compose service exits instantly *only in prod* — what differs? (Config! Env vars, mounted files. Same triage, plus `docker-compose exec` on a healthy sibling.)
 
 ## Challenge
 

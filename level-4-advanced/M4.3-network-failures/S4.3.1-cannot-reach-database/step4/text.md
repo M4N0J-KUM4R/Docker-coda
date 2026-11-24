@@ -16,13 +16,10 @@ Close the incident:
 ```bash
 docker rm -f web-1 db-1
 docker network rm shop-frontend shop-backend
-```
-
 ```{{exec}}
-```
 
 Five checks, one minute each, in order — that discipline is what "senior" means in an outage channel.
 
 ### Hint
 
-{{hint:Compress the whole list into one probe: the app's own healthcheck hitting the db through its service name.}}
+> **Hint:** Compress the whole list into one probe: the app's own healthcheck hitting the db through its service name.

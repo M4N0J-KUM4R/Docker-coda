@@ -10,13 +10,10 @@ Now look at your new Dockerfile:
 
 ```bash
 cat /tmp/s531-app/Dockerfile
-```
+```{{exec}}
 
 Two lines of build logic. Nothing to scan, nothing to patch, fast to pull on every server.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:Small is not just about disk. Smaller images mean faster deploys, fewer CVEs to fix, and less to attack.}}
+> **Hint:** Small is not just about disk. Smaller images mean faster deploys, fewer CVEs to fix, and less to attack.

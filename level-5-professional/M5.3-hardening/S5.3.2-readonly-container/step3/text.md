@@ -17,13 +17,10 @@ Writing to /tmp must work:
 
 ```bash
 docker exec s532-ro sh -c 'echo app-data > /tmp/cache && cat /tmp/cache'
-```
+```{{exec}}
 
 That is the professional shape: locked file system, one small writable door.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:tmpfs lives in memory, not on disk. It disappears when the container stops — perfect for temp files, wrong for data you want to keep.}}
+> **Hint:** tmpfs lives in memory, not on disk. It disappears when the container stops — perfect for temp files, wrong for data you want to keep.

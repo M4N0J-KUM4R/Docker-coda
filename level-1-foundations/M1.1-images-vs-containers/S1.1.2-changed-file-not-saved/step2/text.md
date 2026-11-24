@@ -4,19 +4,13 @@ Now delete the container:
 
 ```bash
 docker rm -f writer
-```
-
 ```{{exec}}
-```
 
 And check it is really gone:
 
 ```bash
 docker ps -a
-```
-
 ```{{exec}}
-```
 
 No `writer` in the list. The container — and **everything written inside it** — is gone.
 
@@ -26,4 +20,4 @@ The image itself never changed. Run it again and you get a clean, fresh containe
 
 ### Hint
 
-{{hint:Think of it like a whiteboard: the image is the printed sheet under it. Erase the whiteboard and your writing is gone — the print is untouched.}}
+> **Hint:** Think of it like a whiteboard: the image is the printed sheet under it. Erase the whiteboard and your writing is gone — the print is untouched.

@@ -5,10 +5,7 @@ Turn the lesson into deploy hardening:
 ```bash
 docker rm -f fixed crasher2
 docker rmi crash-a crash-b crash-c 2>/dev/null
-```
-
 ```{{exec}}
-```
 
 Two permanent upgrades for your real deploys:
 
@@ -21,4 +18,4 @@ Postmortem line for your catalogue:
 
 ### Hint
 
-{{hint:Orchestrators (compose, k8s) call this CrashLoopBackOff — same disease, fancier name. You already diagnose it.}}
+> **Hint:** Orchestrators (compose, k8s) call this CrashLoopBackOff — same disease, fancier name. You already diagnose it.

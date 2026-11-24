@@ -20,11 +20,8 @@ The container is back. Docker restarted it on its own. Check how many times it r
 
 ```bash
 docker inspect -f '{{.RestartCount}}' s512-web
-```
-
 ```{{exec}}
-```
 
 ### Hint
 
-{{hint:docker kill stops the process the hard way. With --restart always, Docker treats that as a crash and starts the container again. A normal `docker stop` would NOT restart it — a stop is always a human decision.}}
+> **Hint:** docker kill stops the process the hard way. With --restart always, Docker treats that as a crash and starts the container again. A normal `docker stop` would NOT restart it — a stop is always a human decision.

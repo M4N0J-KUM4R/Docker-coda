@@ -7,7 +7,7 @@ if ! docker info >/dev/null 2>&1; then
   exit 1
 fi
 
-cd /tmp && docker compose -p s642 -f /tmp/s642/docker-compose.yml down --remove-orphans >/dev/null 2>&1 || true
+cd /tmp && docker-compose -p s642 -f /tmp/s642/docker-compose.yml down --remove-orphans >/dev/null 2>&1 || true
 
 rm -rf /tmp/s642
 mkdir -p /tmp/s642

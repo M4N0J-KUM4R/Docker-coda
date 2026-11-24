@@ -28,4 +28,4 @@ Add `ENV PORT=5000` to the Dockerfile, make app.sh print `$PORT`, rebuild as 1.1
 
 ## Next up
 
-S2.4.1 — Two containers, one file: docker compose.
+S2.4.1 — Two containers, one file: docker-compose.

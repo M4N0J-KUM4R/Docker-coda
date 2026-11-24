@@ -21,18 +21,15 @@ services:
         condition: service_healthy
 INNEREOF
 for i in 1 2 3; do
-  docker compose -p s642 -f /tmp/s642/docker-compose.yml down >/dev/null 2>&1
-  docker compose -p s642 -f /tmp/s642/docker-compose.yml up -d >/dev/null 2>&1
+  docker-compose -p s642 -f /tmp/s642/docker-compose.yml down >/dev/null 2>&1
+  docker-compose -p s642 -f /tmp/s642/docker-compose.yml up -d >/dev/null 2>&1
   sleep 4
   docker ps -a --filter name=s642-web --format 'run '"$i"': web {{.Status}}'
 done
-```
+```{{exec}}
 
 Three runs, three healthy stacks. The ghost is dead — not by luck, by a `condition: service_healthy`.
 
-```{{exec}}
-```
-
 ### Hint
 
-{{hint:This exact fix pattern (healthcheck + condition) works for every "wait for the dependency" problem in every stack.}}
+> **Hint:** This exact fix pattern (healthcheck + condition) works for every "wait for the dependency" problem in every stack.

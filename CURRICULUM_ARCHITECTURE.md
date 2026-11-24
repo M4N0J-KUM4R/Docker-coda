@@ -10,7 +10,7 @@
 
 Most Docker tutorials fail in two ways.
 
-The first failure is command tourism. They walk you through `docker run`, `docker ps`, `docker build`, `docker compose up`, and call it education. The learner ends up with a list of memorized commands and zero ability to handle a real engineering situation that does not appear in the cheat sheet.
+The first failure is command tourism. They walk you through `docker run`, `docker ps`, `docker build`, `docker-compose up`, and call it education. The learner ends up with a list of memorized commands and zero ability to handle a real engineering situation that does not appear in the cheat sheet.
 
 The second failure is theory dumping. They explain what a container is, what a namespace is, what cgroups are, before the learner has ever felt the need for any of those things. The learner is told the answer to a question they have not yet asked.
 
@@ -494,7 +494,7 @@ Each module card contains:
 #### M5.6 — Rollback Strategies
 - **Objective**: Roll back a bad deployment quickly and safely.
 - **Prerequisites**: M5.5.
-- **Concepts introduced**: Image tags as rollback points, `docker compose up --no-deps` with old tag, rollback drills.
+- **Concepts introduced**: Image tags as rollback points, `docker-compose up --no-deps` with old tag, rollback drills.
 - **Scenarios (1)**:
   - S5.6.1 — "The New Version Is Broken — Roll Back in Under 60 Seconds"
 - **Tests**: Type 5
@@ -1055,7 +1055,7 @@ The original architecture draft specified a single root-level `verify.sh`. We've
 ### `setup.sh` rules
 
 - Must be idempotent (running it twice produces the same state).
-- Must check for required tools (`docker`, `docker compose`) and fail with a clear message if missing.
+- Must check for required tools (`docker`, `docker-compose`) and fail with a clear message if missing.
 - Must NOT print anything on success (KillerKoda captures stdout).
 - Must complete in under 60 seconds for Levels 0-3, under 120 seconds for Levels 4-7.
 - Must clean up any prior state from a previous run (containers, volumes, networks created by this scenario).

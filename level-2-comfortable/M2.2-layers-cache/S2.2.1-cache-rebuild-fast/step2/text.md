@@ -5,10 +5,7 @@ You changed one line of `app.py`. Rebuild:
 ```bash
 echo "app version 2" > app.py
 docker build -t slow:1.1 .
-```
-
 ```{{exec}}
-```
 
 Everything rebuilt — including the slow "install dependencies" layer. Why?
 
@@ -16,4 +13,4 @@ Everything rebuilt — including the slow "install dependencies" layer. Why?
 
 ### Hint
 
-{{hint:It is like an queue: once one person cuts in line, everyone behind them must shuffle forward again.}}
+> **Hint:** It is like an queue: once one person cuts in line, everyone behind them must shuffle forward again.

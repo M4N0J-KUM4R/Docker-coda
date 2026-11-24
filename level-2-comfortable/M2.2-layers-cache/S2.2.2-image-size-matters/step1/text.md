@@ -6,10 +6,7 @@ Build the provided image and compare sizes:
 cd /tmp/s222
 docker build -t fat:1.0 .
 docker images
-```
-
 ```{{exec}}
-```
 
 `fat:1.0` is much bigger than `alpine:3.19` (about 5 MB). Why?
 
@@ -20,4 +17,4 @@ docker images
 
 ### Hint
 
-{{hint:docker images sorts by nothing useful — pipe to sort -k7 -h to compare the SIZE column nicely.}}
+> **Hint:** docker images sorts by nothing useful — pipe to sort -k7 -h to compare the SIZE column nicely.

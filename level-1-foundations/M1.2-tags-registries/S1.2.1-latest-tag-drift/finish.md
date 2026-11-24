@@ -15,7 +15,7 @@ Run `docker pull alpine:latest` twice a few weeks apart in real life — or imag
 
 ## Think About This
 
-- Your app image is `myapp:latest` in production. A teammate pushes a broken build. What does the next `docker compose pull` do?
+- Your app image is `myapp:latest` in production. A teammate pushes a broken build. What does the next `docker-compose pull` do?
 - Version tags can also be re-pushed by mistake — later (Level 3) you will pin by digest, which can never move.
 
 ## Challenge
