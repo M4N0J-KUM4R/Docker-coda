@@ -1,5 +1,81 @@
 {
-  "title": "Level 2 — Comfortable User",
-  "description": "Write your first Dockerfile. Understand layered filesystem and build cache. Configure images with env vars. Run multi-container apps with docker-compose. Use custom networks for container-to-container communication.",
-  "items": []
+  "title": "Level 2 \u2014 Comfortable User",
+  "description": "Build your own images, master layers and cache, configure per environment, run multi-container apps with compose, and understand container networking.",
+  "modules": [
+    {
+      "id": "M2.1",
+      "title": "Build Your Own Images",
+      "folder": "M2.1-build-image",
+      "scenarios": [
+        {
+          "id": "S2.1.1",
+          "title": "Package a Python App Into an Image",
+          "folder": "S2.1.1-package-python-app"
+        },
+        {
+          "id": "S2.1.2",
+          "title": "CMD vs ENTRYPOINT: Which One When?",
+          "folder": "S2.1.2-cmd-vs-entrypoint"
+        }
+      ]
+    },
+    {
+      "id": "M2.2",
+      "title": "Layers and Build Cache",
+      "folder": "M2.2-layers-cache",
+      "scenarios": [
+        {
+          "id": "S2.2.1",
+          "title": "Why Is Every Rebuild So Slow?",
+          "folder": "S2.2.1-cache-rebuild-fast"
+        },
+        {
+          "id": "S2.2.2",
+          "title": "Why Is My Image So Big?",
+          "folder": "S2.2.2-image-size-matters"
+        }
+      ]
+    },
+    {
+      "id": "M2.3",
+      "title": "Environment and Configuration",
+      "folder": "M2.3-env-config",
+      "scenarios": [
+        {
+          "id": "S2.3.1",
+          "title": "One Image, Every Environment",
+          "folder": "S2.3.1-one-image-many-envs"
+        }
+      ]
+    },
+    {
+      "id": "M2.4",
+      "title": "Multi-Container Apps with Compose",
+      "folder": "M2.4-compose-multi",
+      "scenarios": [
+        {
+          "id": "S2.4.1",
+          "title": "Two Containers, One File",
+          "folder": "S2.4.1-two-containers-compose"
+        }
+      ]
+    },
+    {
+      "id": "M2.5",
+      "title": "Container Networking (Module Capstone)",
+      "folder": "M2.5-container-networking",
+      "scenarios": [
+        {
+          "id": "S2.5.1",
+          "title": "The App Reaches the Database by Name",
+          "folder": "S2.5.1-app-reaches-db-by-name"
+        },
+        {
+          "id": "S2.5.2",
+          "title": "Capstone: Full Stack in Compose",
+          "folder": "S2.5.2-compose-capstone"
+        }
+      ]
+    }
+  ]
 }
