@@ -8,8 +8,11 @@ docker-compose -p s642 -f /tmp/s642/docker-compose.yml logs web
 cat /tmp/s642/docker-compose.yml
 ```{{exec}}
 
-The web log says `DB NOT READY`. The compose file says `depends_on: db` — but read it carefully: that only means "start db FIRST", not "start web AFTER db is READY". Postgres needs a few seconds to accept connections. When web wins the race, it dies. When it loses, everything looks fine.
+The web log says `DB NOT READY`. The compose file says `depends_on: db` — but read it carefully:
+that only means "start db FIRST", not "start web AFTER db is READY". Postgres needs a few seconds to
+accept connections. When web wins the race, it dies. When it loses, everything looks fine.
 
 ### Hint
 
-> **Hint:** depends_on answers "who starts first". It says nothing about ready. Ready is a health check's job.
+> **Hint:** depends_on answers "who starts first". It says nothing about ready. Ready is a health
+> check's job.

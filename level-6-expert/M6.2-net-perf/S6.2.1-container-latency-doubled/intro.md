@@ -1,6 +1,8 @@
 ## Situation
 
-Monitoring says: requests between your API container and the cache container take twice as long as last week. Same hosts, same images, same network. A teammate wants to "just restart everything". Before anyone touches anything: measure, find, then fix.
+Monitoring says: requests between your API container and the cache container take twice as long as
+last week. Same hosts, same images, same network. A teammate wants to "just restart everything".
+Before anyone touches anything: measure, find, then fix.
 
 ## Your Task
 
@@ -10,4 +12,5 @@ Monitoring says: requests between your API container and the cache container tak
 
 ## How Experts Think
 
-Performance problems have a suspect list: CPU, memory, disk, network. Measure one at a time. The one that explains the numbers is your answer.
+Performance problems have a suspect list: CPU, memory, disk, network. Measure one at a time. The one
+that explains the numbers is your answer.

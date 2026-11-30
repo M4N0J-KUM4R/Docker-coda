@@ -9,7 +9,8 @@ for c in $(docker ps -q); do
 done; true
 ```{{exec}}
 
-**2. Alert on the signature.** A cron/CI check that greps `dmesg` for new `Killed process` lines and pages someone.
+**2. Alert on the signature.** A cron/CI check that greps `dmesg` for new `Killed process` lines and
+pages someone.
 
 Close the lab:
 
@@ -21,4 +22,5 @@ docker rm -f tenant-api tenant-web tenant-leak
 
 ### Hint
 
-> **Hint:** Prevention is the part people skip. One afternoon of 'no uncaged containers' policy prevents the next midnight page.
+> **Hint:** Prevention is the part people skip. One afternoon of 'no uncaged containers' policy
+> prevents the next midnight page.

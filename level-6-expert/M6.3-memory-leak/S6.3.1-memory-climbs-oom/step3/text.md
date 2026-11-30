@@ -1,4 +1,5 @@
-You cannot fix the app bug from here — but you CAN stop it from killing the host. Cap the container's memory and let Docker restart it when it hits the ceiling:
+You cannot fix the app bug from here — but you CAN stop it from killing the host. Cap the
+container's memory and let Docker restart it when it hits the ceiling:
 
 ```bash
 docker rm -f s631-worker
@@ -7,8 +8,11 @@ for i in 1 2 3; do docker stats --no-stream --format '{{.Name}} mem={{.MemUsage}
 docker inspect -f 'restarts_done_by_policy: restarts={{.RestartCount}} oom={{.State.OOMKilled}}' s631-worker
 ```{{exec}}
 
-Now the leak can hurt one container, which restarts — not the host, which would take every other service down with it. The real fix (finding the growing string in the code) goes to the app team, with your numbers attached.
+Now the leak can hurt one container, which restarts — not the host, which would take every other
+service down with it. The real fix (finding the growing string in the code) goes to the app team,
+with your numbers attached.
 
 ### Hint
 
-> **Hint:** --memory + --restart unless-stopped is the standard containment for leak-suspect workloads.
+> **Hint:** --memory + --restart unless-stopped is the standard containment for leak-suspect
+> workloads.

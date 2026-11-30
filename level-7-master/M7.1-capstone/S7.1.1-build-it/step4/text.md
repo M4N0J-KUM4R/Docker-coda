@@ -12,7 +12,8 @@ sleep 7
 docker inspect -f '{{.State.Health.Status}}' s711-web
 ```{{exec}}
 
-`healthy` plus bounded logs: the app reports its own truth and can never eat the host's disk with logs.
+`healthy` plus bounded logs: the app reports its own truth and can never eat the host's disk with
+logs.
 
 ### Hint
 

@@ -1,6 +1,8 @@
 ## Situation
 
-Your team deploys by hand: someone builds an image on their laptop and pushes it. Once, the wrong image went out because the person built from an old folder. You want a script that anyone can run after any commit, and it always does the same thing: build, tag, push.
+Your team deploys by hand: someone builds an image on their laptop and pushes it. Once, the wrong
+image went out because the person built from an old folder. You want a script that anyone can run
+after any commit, and it always does the same thing: build, tag, push.
 
 ## Your Task
 
@@ -10,4 +12,5 @@ Your team deploys by hand: someone builds an image on their laptop and pushes it
 
 ## The Big Idea
 
-CI/CD means: a commit goes in, the same steps run every time — build, tag, push — with no human memory involved.
+CI/CD means: a commit goes in, the same steps run every time — build, tag, push — with no human
+memory involved.

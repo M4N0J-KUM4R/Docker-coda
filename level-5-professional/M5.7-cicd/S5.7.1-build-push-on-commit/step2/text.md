@@ -1,4 +1,5 @@
-A registry image name has two parts: `address/name:tag`. Tag your image with the registry address, then push:
+A registry image name has two parts: `address/name:tag`. Tag your image with the registry address,
+then push:
 
 ```bash
 docker tag s571-app localhost:5000/s571-app:v1
@@ -16,4 +17,5 @@ docker logs s571-pull
 
 ### Hint
 
-> **Hint:** If the tag part feels odd: you are not renaming the image, you are writing a second label (a pointer) on it.
+> **Hint:** If the tag part feels odd: you are not renaming the image, you are writing a second
+> label (a pointer) on it.

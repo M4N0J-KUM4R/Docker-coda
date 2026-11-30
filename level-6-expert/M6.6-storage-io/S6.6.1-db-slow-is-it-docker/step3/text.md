@@ -7,8 +7,10 @@ docker exec s661-db sh -c 'dd if=/dev/zero of=/var/lib/db/realfile bs=1M count=5
 docker inspect -f '{{range .Mounts}}{{.Type}} {{.Destination}}{{"\n"}}{{end}}' s661-db
 ```{{exec}}
 
-The inspect output must say `volume /var/lib/db`. The db now writes to the fastest layer you measured, and the data survives restarts — speed AND safety.
+The inspect output must say `volume /var/lib/db`. The db now writes to the fastest layer you
+measured, and the data survives restarts — speed AND safety.
 
 ### Hint
 
-> **Hint:** Named volume for data the app owns; bind mount only when the HOST must own the files (config, code you edit).
+> **Hint:** Named volume for data the app owns; bind mount only when the HOST must own the files
+> (config, code you edit).

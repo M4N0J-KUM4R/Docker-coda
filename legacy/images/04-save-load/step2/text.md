@@ -3,7 +3,9 @@
 We have arrived at the off-grid server with our tarball.
 
 ### Your Mission
+
 1.  **Load** the image back into Docker:
+
     ```bash
     docker load -i alpine-backup.tar
     ```{{exec}}
@@ -12,4 +14,4 @@ We have arrived at the off-grid server with our tarball.
     ```bash
     docker images alpine
     ```{{exec}}
-    *It's back! Same ID, same history.*
+    _It's back! Same ID, same history._

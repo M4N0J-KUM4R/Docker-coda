@@ -13,7 +13,9 @@ COPY --from=build /src/server /server
 CMD ["/server"]
 ```{{exec}}
 
-**Read it simply:** two `FROM`s = two stages. The first (nicknamed `build`) compiles the program inside the fat image — then is thrown away. The second starts from tiny alpine and copies *only the binary* out of the builder with `COPY --from=build`. The compiler never enters the final image.
+**Read it simply:** two `FROM`s = two stages. The first (nicknamed `build`) compiles the program
+inside the fat image — then is thrown away. The second starts from tiny alpine and copies _only the
+binary_ out of the builder with `COPY --from=build`. The compiler never enters the final image.
 
 Build and weigh:
 
@@ -26,4 +28,5 @@ From ~800 MB to ~15 MB. Same program.
 
 ### Hint
 
-> **Hint:** AS build names the stage; --from=build reaches into it. Stages are throwaway rooms; only what you copy out survives.
+> **Hint:** AS build names the stage; --from=build reaches into it. Stages are throwaway rooms; only
+> what you copy out survives.

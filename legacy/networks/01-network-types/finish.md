@@ -1,6 +1,7 @@
 # Tour Complete.
 
 **Summary:**
+
 - **Bridge**: Default. Good for 90% of apps.
 - **Host**: Good for performance / networking tools.
 - **None**: Good for secure batch jobs.

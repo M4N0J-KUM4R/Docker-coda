@@ -1,4 +1,5 @@
-First build the image. Then start a registry — a small server whose whole job is storing images. Docker Hub is one; here you run your own, on port 5000:
+First build the image. Then start a registry — a small server whose whole job is storing images.
+Docker Hub is one; here you run your own, on port 5000:
 
 ```bash
 cd /tmp/s571-app && docker build -t s571-app .
@@ -10,4 +11,5 @@ The catalog answers `{"repositories":[]}` — an empty registry, waiting for you
 
 ### Hint
 
-> **Hint:** registry:2 is the official image store. Companies run one of these (private) so images never leave their network.
+> **Hint:** registry:2 is the official image store. Companies run one of these (private) so images
+> never leave their network.

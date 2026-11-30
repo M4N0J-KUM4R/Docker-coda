@@ -1,4 +1,5 @@
-Now turn it into a script — this is your "CI pipeline" in embryo. Save it as /tmp/s571-app/deploy.sh:
+Now turn it into a script — this is your "CI pipeline" in embryo. Save it as
+/tmp/s571-app/deploy.sh:
 
 ```bash
 cat > /tmp/s571-app/deploy.sh <<'INNEREOF'
@@ -16,8 +17,10 @@ chmod +x /tmp/s571-app/deploy.sh
 /tmp/s571-app/deploy.sh
 ```{{exec}}
 
-Run it twice. The second run is fast — Docker sees nothing changed and reuses the cached layers. That speed is what lets teams deploy many times a day.
+Run it twice. The second run is fast — Docker sees nothing changed and reuses the cached layers.
+That speed is what lets teams deploy many times a day.
 
 ### Hint
 
-> **Hint:** On a real team, this script is not run by hand — a CI server (GitHub Actions, GitLab CI) runs it after every push. Same script, same steps.
+> **Hint:** On a real team, this script is not run by hand — a CI server (GitHub Actions, GitLab CI)
+> runs it after every push. Same script, same steps.

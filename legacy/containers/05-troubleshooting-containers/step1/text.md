@@ -1,9 +1,9 @@
 # The Silent Treatment (Logs)
 
-The container `crashing-app` started and immediately died.
-It's not in `docker ps`.
+The container `crashing-app` started and immediately died. It's not in `docker ps`.
 
 ### Your Mission
+
 1.  Find the container in the "graveyard" (stopped containers):
     ```bash
     docker ps -a
@@ -18,5 +18,4 @@ It's not in `docker ps`.
     ```bash
     docker run -d --name fixed-app -e DB_HOST=localhost alpine sleep infinity
     ```{{exec}}
-    *Now it should work (or at least stay running).*
-
+    _Now it should work (or at least stay running)._

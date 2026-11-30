@@ -6,19 +6,24 @@
 
 ## Why This Matters
 
-An incident is a story spread over many containers. If the story lives in 10 places, you lose time — and time is what an incident costs. One central place turns 10 searches into 1.
+An incident is a story spread over many containers. If the story lives in 10 places, you lose time —
+and time is what an incident costs. One central place turns 10 searches into 1.
 
 ## Break It
 
-Run a container that writes its logs to a file inside itself (`sh -c 'echo hi > /inside.log; sleep infinity'`). Try `docker logs` on it — empty. The log dies with the container.
+Run a container that writes its logs to a file inside itself
+(`sh -c 'echo hi > /inside.log; sleep infinity'`). Try `docker logs` on it — empty. The log dies
+with the container.
 
 ## Think About This
 
-Big teams use a log shipper (Fluent Bit, Vector) or a platform (Loki, ELK, Datadog) so this happens for every container automatically. What would you want to search for after yesterday's outage?
+Big teams use a log shipper (Fluent Bit, Vector) or a platform (Loki, ELK, Datadog) so this happens
+for every container automatically. What would you want to search for after yesterday's outage?
 
 ## Challenge
 
-Give each log line a timestamp and the app name in the same format (`2026-01-01 app1: ...`), so a grep can follow one customer across both apps.
+Give each log line a timestamp and the app name in the same format (`2026-01-01 app1: ...`), so a
+grep can follow one customer across both apps.
 
 ## Success Criteria
 

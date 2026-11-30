@@ -9,13 +9,15 @@ docker run --rm -v /tmp/s452-backups:/backup:ro -v s452-restore-test:/data alpin
 docker run --rm -v s452-restore-test:/data:ro alpine:3.19 cat /data/order-2001.txt
 ```{{exec}}
 
-`order 2001, $99` — the round trip works: data → tar → volume → data, byte for byte. Retire the test volume:
+`order 2001, $99` — the round trip works: data → tar → volume → data, byte for byte. Retire the test
+volume:
 
 ```bash
 docker volume rm s452-restore-test
 ```{{exec}}
 
-Now, and only now, is destruction *safe*. Say what you verified: inventory seen, backup taken, file list checked, restore rehearsed. Four green checks.
+Now, and only now, is destruction _safe_. Say what you verified: inventory seen, backup taken, file
+list checked, restore rehearsed. Four green checks.
 
 ### Hint
 

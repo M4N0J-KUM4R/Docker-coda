@@ -10,7 +10,8 @@ curl -s http://localhost:18083
 
 `hello from a 10MB server` — from an image smaller than most node_modules folders.
 
-One more professional touch: the alpine stage runs as root by default (S3.4!). Polish the final stage:
+One more professional touch: the alpine stage runs as root by default (S3.4!). Polish the final
+stage:
 
 ```
 FROM alpine:3.19
@@ -20,7 +21,8 @@ COPY --from=build /src/server /server
 CMD ["/server"]
 ```{{exec}}
 
-Rebuild as `gotiny:1.1` and check with `docker top`. Small *and* non-root — that is a shippable image. Clean up:
+Rebuild as `gotiny:1.1` and check with `docker top`. Small _and_ non-root — that is a shippable
+image. Clean up:
 
 ```bash
 docker rm -f tiny-go
@@ -29,4 +31,6 @@ docker rmi gofat:1.0 gotiny:1.0
 
 ### Hint
 
-> **Hint:** Go binaries are statically linked — no libraries needed at runtime. That is why alpine alone is enough. Python/Node apps still need their runtime in the final stage; multi-stage still removes build-only junk (pip build deps, compilers).
+> **Hint:** Go binaries are statically linked — no libraries needed at runtime. That is why alpine
+> alone is enough. Python/Node apps still need their runtime in the final stage; multi-stage still
+> removes build-only junk (pip build deps, compilers).

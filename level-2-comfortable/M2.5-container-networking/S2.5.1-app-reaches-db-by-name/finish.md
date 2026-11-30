@@ -7,21 +7,28 @@
 ## Why This Matters
 
 - It explains the config pattern `db:5432` you see in every real project.
-- It explains why "-p" (publishing ports) is the *only* door from your machine into a container.
-- It is the first line of container security: put the database on its own network and nobody uninvited can knock.
+- It explains why "-p" (publishing ports) is the _only_ door from your machine into a container.
+- It is the first line of container security: put the database on its own network and nobody
+  uninvited can knock.
 
 ## Break It
 
-Run the client with `docker run --rm alpine:3.19 ping s251-web` (no --network). It gets the *default* network — no name book entry, "bad address". Most "my app can't reach the database" stories end here: wrong network, not broken app.
+Run the client with `docker run --rm alpine:3.19 ping s251-web` (no --network). It gets the
+_default_ network — no name book entry, "bad address". Most "my app can't reach the database"
+stories end here: wrong network, not broken app.
 
 ## Think About This
 
-- Compose made this automatic — service names resolved with zero setup. What network did it create? (`docker network ls` — there is one named after the project.)
-- Why is "just publish every port" a bad habit? (Every published port is a door from the outside; publish only what the outside truly needs.)
+- Compose made this automatic — service names resolved with zero setup. What network did it create?
+  (`docker network ls` — there is one named after the project.)
+- Why is "just publish every port" a bad habit? (Every published port is a door from the outside;
+  publish only what the outside truly needs.)
 
 ## Challenge
 
-Rebuild the lab with two networks: `frontend` and `backend`. Put a web container on *both* (docker network connect). From the web container, reach a second container on backend, and show that a third container on frontend-only cannot. You just designed a real network topology.
+Rebuild the lab with two networks: `frontend` and `backend`. Put a web container on _both_ (docker
+network connect). From the web container, reach a second container on backend, and show that a third
+container on frontend-only cannot. You just designed a real network topology.
 
 ## Success Criteria
 

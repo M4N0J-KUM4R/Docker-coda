@@ -1,6 +1,8 @@
 ## Situation
 
-You ran `nginx` in the background with `-d`. It's been running for ten minutes. Has it served any requests? Has it crashed? Is it logging anything? You have no idea — the container is detached, its output went somewhere you can't see.
+You ran `nginx` in the background with `-d`. It's been running for ten minutes. Has it served any
+requests? Has it crashed? Is it logging anything? You have no idea — the container is detached, its
+output went somewhere you can't see.
 
 This is the second-most-common question after "what's running?" — and the answer is `docker logs`.
 
@@ -14,10 +16,12 @@ This is the second-most-common question after "what's running?" — and the answ
 ## What You Already Know
 
 From S0.3.1, you know:
+
 - `docker ps` lists running containers
 - `docker ps -a` lists all containers including stopped
 - Filters and formats help narrow down
 
 ## What You Need to Figure Out
 
-When a container is detached, where does its output go? How do you read it later? How do you watch it live?
+When a container is detached, where does its output go? How do you read it later? How do you watch
+it live?

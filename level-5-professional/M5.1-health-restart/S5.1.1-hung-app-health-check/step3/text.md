@@ -16,4 +16,5 @@ Note: the process is still running. Only the health check knows something is wro
 
 ### Hint
 
-> **Hint:** You only removed the marker file. The sleep process keeps running — that is exactly why "Up" was never enough.
+> **Hint:** You only removed the marker file. The sleep process keeps running — that is exactly why
+> "Up" was never enough.

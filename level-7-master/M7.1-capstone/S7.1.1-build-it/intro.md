@@ -1,8 +1,11 @@
 ## Situation
 
-The product team walks over with a wish and no spec: "We have a small web app. Deploy it. It should be reliable, secure, observable, and easy for developers to update. Budget: one small server."
+The product team walks over with a wish and no spec: "We have a small web app. Deploy it. It should
+be reliable, secure, observable, and easy for developers to update. Budget: one small server."
 
-That is the whole ticket. There is no checklist, no hints in the ticket, no "click here". You have finished Levels 0–6. Now you are the engineer: design it, build it, test it, break it, recover it, and explain every choice.
+That is the whole ticket. There is no checklist, no hints in the ticket, no "click here". You have
+finished Levels 0–6. Now you are the engineer: design it, build it, test it, break it, recover it,
+and explain every choice.
 
 ## Your Task
 
@@ -15,4 +18,5 @@ That is the whole ticket. There is no checklist, no hints in the ticket, no "cli
 
 ## The Big Idea
 
-Senior engineering is not knowing more commands. It is making choices you can defend when someone asks "why?".
+Senior engineering is not knowing more commands. It is making choices you can defend when someone
+asks "why?".

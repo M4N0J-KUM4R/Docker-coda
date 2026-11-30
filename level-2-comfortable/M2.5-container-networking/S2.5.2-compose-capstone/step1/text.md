@@ -20,7 +20,9 @@ volumes:
   db-data:
 ```{{exec}}
 
-**Read it simply:** `db` runs postgres with a password (fine for a student lab — not for prod), and its data folder is a named volume from the bottom of the file. `app` waits for `db` (`depends_on`) and idles so you can exec into it.
+**Read it simply:** `db` runs postgres with a password (fine for a student lab — not for prod), and
+its data folder is a named volume from the bottom of the file. `app` waits for `db` (`depends_on`)
+and idles so you can exec into it.
 
 Start the stack:
 
@@ -31,4 +33,5 @@ docker-compose up -d
 
 ### Hint
 
-> **Hint:** The volumes: block at the bottom declares named volumes; services then mount them by name.
+> **Hint:** The volumes: block at the bottom declares named volumes; services then mount them by
+> name.

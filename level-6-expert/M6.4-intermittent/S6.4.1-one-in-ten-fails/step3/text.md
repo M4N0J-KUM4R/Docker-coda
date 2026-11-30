@@ -4,7 +4,8 @@ Read the code with the evidence in your hand — you are looking for a coin flip
 cat /tmp/s641-app/server.sh
 ```
 
-Found it: `$((RANDOM % 10)) -eq 0` — one line that fails one in ten requests ON PURPOSE (a "feature flag" someone half-built, never finished). Remove the coin flip and prove the fix:
+Found it: `$((RANDOM % 10)) -eq 0` — one line that fails one in ten requests ON PURPOSE (a "feature
+flag" someone half-built, never finished). Remove the coin flip and prove the fix:
 
 ```bash
 docker rm -f s641-server

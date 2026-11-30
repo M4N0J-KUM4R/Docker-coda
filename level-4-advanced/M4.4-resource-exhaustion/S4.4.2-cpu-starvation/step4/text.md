@@ -9,7 +9,8 @@ for c in $(docker ps -q); do
 done; true
 ```{{exec}}
 
-Make "every container ships with memory + cpu limits" a review rule, and keep a standing alert on CPU% > 90 for N minutes (the starvation signature).
+Make "every container ships with memory + cpu limits" a review rule, and keep a standing alert on
+CPU% > 90 for N minutes (the starvation signature).
 
 Close the lab:
 
@@ -17,8 +18,10 @@ Close the lab:
 docker rm -f hog site-api site-worker
 ```{{exec}}
 
-**The arc:** measure → control test → fair-share cap → policy. "Everything is slow" is no longer a mystery; it is a sorted table and one flag.
+**The arc:** measure → control test → fair-share cap → policy. "Everything is slow" is no longer a
+mystery; it is a sorted table and one flag.
 
 ### Hint
 
-> **Hint:** Batch vs latency workloads deserve different cages: hard caps for latency-critical services, cpu-shares for background crunchers.
+> **Hint:** Batch vs latency workloads deserve different cages: hard caps for latency-critical
+> services, cpu-shares for background crunchers.

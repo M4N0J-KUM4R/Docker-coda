@@ -16,10 +16,12 @@ docker run --rm cmd-img echo goodbye
 
 `goodbye` only. Your `echo hello from CMD` was **replaced**. That is the rule:
 
-> `CMD` says "run this *unless* the user gives a command". Anything after the image name replaces it.
+> `CMD` says "run this _unless_ the user gives a command". Anything after the image name replaces
+> it.
 
 That is why `docker run alpine:3.19 ls /` (Level 0) ran `ls` — alpine's CMD stepped aside.
 
 ### Hint
 
-> **Hint:** This is also why some READMEs say "docker run image" and others say "docker run image some-command" — it depends on CMD vs ENTRYPOINT.
+> **Hint:** This is also why some READMEs say "docker run image" and others say "docker run image
+> some-command" — it depends on CMD vs ENTRYPOINT.

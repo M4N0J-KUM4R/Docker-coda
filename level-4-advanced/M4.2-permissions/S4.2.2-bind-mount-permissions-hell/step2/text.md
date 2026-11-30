@@ -9,8 +9,10 @@ ls -ln /tmp/s422-share/app.txt
 
 It wrote, and the host file belongs to 1001 — your "teammate". Same uid = no translation = no pain.
 
-In a real dev setup you make this automatic: build the dev image with `ARG UID` and set `--build-arg UID=$(id -u)` so the image's user *is* you. Document the uid like the API it is.
+In a real dev setup you make this automatic: build the dev image with `ARG UID` and set
+`--build-arg UID=$(id -u)` so the image's user _is_ you. Document the uid like the API it is.
 
 ### Hint
 
-> **Hint:** Some teams create a shared group (e.g. GID 2000), chgrp the project folder to it, and add every image user to that group — group permissions instead of matching uids.
+> **Hint:** Some teams create a shared group (e.g. GID 2000), chgrp the project folder to it, and
+> add every image user to that group — group permissions instead of matching uids.

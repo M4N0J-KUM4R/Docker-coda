@@ -1,36 +1,14 @@
 #!/bin/bash
 # setup.sh — Scenario S0.1.1 "It Works on My Laptop, Not on the Server"
-# Idempotent: running it twice produces the same state.
-#
-# This script runs in the learner's environment at /root/ (CWD). It creates
-# the files the learner needs at startup so step text doesn't need heredocs.
-# Per KILLERKODAPATTERNS.md Section 6: setup.sh CAN write files with absolute
-# paths — this is the correct mechanism for static files we want to provision
-# reliably.
+# Idempotent: running it twice produces the same scenario files and image.
+# KillerKoda runs this as intro.background in the learner's environment.
 
 set -e
 
-# Check docker is available
-if ! command -v docker >/dev/null 2>&1; then
-  echo "FAIL: docker is not installed or not on PATH. Install Docker first." >&2
-  exit 1
-fi
-
-# Check docker daemon is running
-if ! docker info >/dev/null 2>&1; then
-  echo "FAIL: docker daemon is not running. Start Docker Desktop or dockerd." >&2
-  exit 1
-fi
-
-# Pre-pull the image so step 2 doesn't hang on download during the lesson
-docker pull python:3.11-slim >/dev/null 2>&1 || true
-
-# Make sure no leftover container is running from a previous attempt
-docker rm -f ravis-app 2>/dev/null || true
-
-# Provision Ravi's app.py to /root/ — this is the script that will FAIL on
-# the host Python (too old to understand 'match' statement) but SUCCEED inside
-# the Docker image (which uses Python 3.11).
+# Provision the files before any Docker checks or image downloads. The setup
+# runs in the background, so this minimizes the chance a learner reaches the
+# first step while app.py is still missing.
+mkdir -p /root
 cat > /root/app.py <<'PYEOF'
 def handle_request(route):
     match route.split("/"):
@@ -51,8 +29,6 @@ if __name__ == "__main__":
     print(handle_request("unknown/path"))
 PYEOF
 
-# Provision the Dockerfile to /root/ — this is what the learner will build
-# into the ravis-app image in step 2.
 cat > /root/Dockerfile <<'DOCKEREOF'
 FROM python:3.11-slim
 WORKDIR /app
@@ -60,7 +36,21 @@ COPY app.py .
 CMD ["python", "app.py"]
 DOCKEREOF
 
-# Files are now at /root/app.py and /root/Dockerfile. Step text just tells
-# the learner what to run — no heredocs in markdown.
+# Docker is required for the build-and-run steps, but not for provisioning the
+# host-side lesson files above.
+if ! command -v docker >/dev/null 2>&1; then
+  echo "FAIL: docker is not installed or not on PATH." >&2
+  exit 1
+fi
+if ! docker info >/dev/null 2>&1; then
+  echo "FAIL: docker daemon is not running." >&2
+  exit 1
+fi
+
+# Remove only this scenario's leftover container, then pre-pull the base image
+# so the build step is quick. Both operations happen after the lesson files
+# have been created.
+docker rm -f ravis-app 2>/dev/null || true
+docker pull python:3.11-slim >/dev/null 2>&1 || true
 
 exit 0

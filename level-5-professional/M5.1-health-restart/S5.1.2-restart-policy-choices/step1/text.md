@@ -24,4 +24,6 @@ docker inspect -f '{{.RestartCount}}' s512-web
 
 ### Hint
 
-> **Hint:** docker kill stops the process the hard way. With --restart always, Docker treats that as a crash and starts the container again. A normal `docker stop` would NOT restart it — a stop is always a human decision.
+> **Hint:** docker kill stops the process the hard way. With --restart always, Docker treats that as
+> a crash and starts the container again. A normal `docker stop` would NOT restart it — a stop is
+> always a human decision.

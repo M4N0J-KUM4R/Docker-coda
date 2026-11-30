@@ -20,10 +20,12 @@ Now the payoff. Send the image to your teammate:
 docker save myapp:1.0 -o myapp.tar
 ```{{exec}}
 
-One file. They run `docker load -i myapp.tar` and then the same `docker run` — no Python install, no pip, no "works on my machine". (Or push it to a registry, as you learned in Level 1.)
+One file. They run `docker load -i myapp.tar` and then the same `docker run` — no Python install, no
+pip, no "works on my machine". (Or push it to a registry, as you learned in Level 1.)
 
 Clean up: `docker rm -f myapp`.
 
 ### Hint
 
-> **Hint:** Flask inside the container listens on 0.0.0.0:5000 — that is why app.py says host="0.0.0.0". Otherwise the port door would lead to a wall.
+> **Hint:** Flask inside the container listens on 0.0.0.0:5000 — that is why app.py says
+> host="0.0.0.0". Otherwise the port door would lead to a wall.

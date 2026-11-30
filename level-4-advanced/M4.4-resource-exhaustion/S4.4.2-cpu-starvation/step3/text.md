@@ -1,6 +1,7 @@
 ## Step 3 — Fix: Fair Share, Not Banishment
 
-The hog may be a *legitimate* batch job — the sin was taking everything, not using CPU. Give it a fair share:
+The hog may be a _legitimate_ batch job — the sin was taking everything, not using CPU. Give it a
+fair share:
 
 ```bash
 docker rm -f hog
@@ -14,8 +15,10 @@ docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}' | sort -k2 -rh
 time docker exec site-api sh -c 'echo x > /dev/null'
 ```{{exec}}
 
-The hog still works — capped at a quarter core. The victims breathe again. **CPU limits are how neighbours share a machine; `--cpus 0.25` means "25% of one core, no matter how hungry you are."**
+The hog still works — capped at a quarter core. The victims breathe again. **CPU limits are how
+neighbours share a machine; `--cpus 0.25` means "25% of one core, no matter how hungry you are."**
 
 ### Hint
 
-> **Hint:** For batch jobs, low priority without a hard cap can be even better: --cpu-shares (relative weight) lets them use idle CPU but yield instantly.
+> **Hint:** For batch jobs, low priority without a hard cap can be even better: --cpu-shares
+> (relative weight) lets them use idle CPU but yield instantly.

@@ -1,4 +1,5 @@
-Now collect both apps into one file. `docker logs` prints to standard output, so you can redirect it:
+Now collect both apps into one file. `docker logs` prints to standard output, so you can redirect
+it:
 
 ```bash
 docker logs s521-app1 > /tmp/s521-logs/all.log 2>&1
@@ -15,4 +16,5 @@ Both counts are above zero. One file, both apps.
 
 ### Hint
 
-> **Hint:** 2>&1 sends error output to the same place, so errors land in the file too. Forgetting it is a classic way to lose the most interesting lines.
+> **Hint:** 2>&1 sends error output to the same place, so errors land in the file too. Forgetting it
+> is a classic way to lose the most interesting lines.

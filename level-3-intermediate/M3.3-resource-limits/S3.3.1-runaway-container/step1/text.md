@@ -14,7 +14,9 @@ Watch it from the host side:
 docker stats --no-stream
 ```{{exec}}
 
-The key column is `MEM %` — memory used **of the machine's total**, not of any limit. Because this container has *no limit*, it may grow until the machine itself runs out. On a shared server that is how one bad build takes down the neighbourhood.
+The key column is `MEM %` — memory used **of the machine's total**, not of any limit. Because this
+container has _no limit_, it may grow until the machine itself runs out. On a shared server that is
+how one bad build takes down the neighbourhood.
 
 ### Hint
 

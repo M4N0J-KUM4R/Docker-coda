@@ -30,7 +30,8 @@ Run:
 docker ps -a
 ```{{exec}}
 
-The `-a` flag means "all" — including stopped containers. You'll see `my-nginx-background` (running) AND the old `my-nginx-foreground` (exited, if it still exists).
+The `-a` flag means "all" — including stopped containers. You'll see `my-nginx-background` (running)
+AND the old `my-nginx-foreground` (exited, if it still exists).
 
 ## Stop the background container
 
@@ -40,7 +41,8 @@ You're done with it for now. Stop it cleanly:
 docker stop my-nginx-background
 ```{{exec}}
 
-Docker sends a SIGTERM to nginx. nginx gracefully shuts down. The container stops but isn't removed — `docker ps -a` will still show it.
+Docker sends a SIGTERM to nginx. nginx gracefully shuts down. The container stops but isn't removed
+— `docker ps -a` will still show it.
 
 Then remove it:
 
@@ -54,7 +56,8 @@ Verify it's gone:
 docker ps -a
 ```{{exec}}
 
-The container is gone. The image (`nginx:alpine`) is still on your machine — you can run it again any time without pulling.
+The container is gone. The image (`nginx:alpine`) is still on your machine — you can run it again
+any time without pulling.
 
 ## When you've done all of the above
 
@@ -65,17 +68,22 @@ Click "Next" to wrap up.
 ## Hints
 
 ### Hint 1
+
 `docker ps` lists running containers. `docker ps -a` lists all containers including stopped ones.
 
 ### Hint 2
-To stop a running container: `docker stop <name>`
-To remove a stopped container: `docker rm <name>`
+
+To stop a running container: `docker stop <name>` To remove a stopped container: `docker rm <name>`
 
 ### Hint 3
-If you want to skip the stop step and remove a running container directly, use `docker rm -f <name>` (force).
+
+If you want to skip the stop step and remove a running container directly, use `docker rm -f <name>`
+(force).
 
 ### Hint 4
+
 The commands in order:
+
 ```
 docker ps
 docker ps -a

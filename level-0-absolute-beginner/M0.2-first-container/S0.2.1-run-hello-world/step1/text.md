@@ -1,6 +1,7 @@
 # Step 1 — Run the hello-world Image
 
-The image is called `hello-world`. It's published on Docker Hub. Your machine probably doesn't have it yet. Let's see what happens.
+The image is called `hello-world`. It's published on Docker Hub. Your machine probably doesn't have
+it yet. Let's see what happens.
 
 ## Try this
 
@@ -19,7 +20,8 @@ Unable to find image 'hello-world:latest' locally
 latest: Pulling from library/hello-world
 ```
 
-That's Docker telling you: "I don't have this image on this machine, so I'm going to fetch it from Docker Hub." Then it downloads the image (very small — about 13KB) and runs it.
+That's Docker telling you: "I don't have this image on this machine, so I'm going to fetch it from
+Docker Hub." Then it downloads the image (very small — about 13KB) and runs it.
 
 After the download, you'll see the welcome message:
 
@@ -53,13 +55,19 @@ Click "Next" to talk about the three things that just happened.
 ## Hints
 
 ### Hint 1
+
 The command is exactly `docker run hello-world`. There are no flags needed.
 
 ### Hint 2
-If you see "permission denied", your user isn't in the docker group. Prefix with `sudo` or add your user to the docker group.
+
+If you see "permission denied", your user isn't in the docker group. Prefix with `sudo` or add your
+user to the docker group.
 
 ### Hint 3
-If you see "Cannot connect to the Docker daemon", Docker isn't running. On Killercoda it is already up — wait a few seconds and try again.
+
+If you see "Cannot connect to the Docker daemon", Docker isn't running. On Killercoda it is already
+up — wait a few seconds and try again.
 
 ### Hint 4
+
 Run: `docker run hello-world`

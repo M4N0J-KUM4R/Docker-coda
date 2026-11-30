@@ -1,6 +1,8 @@
 ## Step 1 — Where Images Live: Registries
 
-When you write `docker pull alpine:3.19`, Docker goes to the big public registry: **Docker Hub** (`docker.io`). Short names are expanded for you: `alpine:3.19` really means `docker.io/library/alpine:3.19`.
+When you write `docker pull alpine:3.19`, Docker goes to the big public registry: **Docker Hub**
+(`docker.io`). Short names are expanded for you: `alpine:3.19` really means
+`docker.io/library/alpine:3.19`.
 
 Other registries show a web-address-like first part:
 
@@ -17,4 +19,5 @@ docker search alpine
 
 ### Hint
 
-> **Hint:** If the first part of an image name looks like a web address, that part is the registry. No address = Docker Hub.
+> **Hint:** If the first part of an image name looks like a web address, that part is the registry.
+> No address = Docker Hub.

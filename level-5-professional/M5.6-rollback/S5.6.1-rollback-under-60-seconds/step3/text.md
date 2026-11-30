@@ -8,7 +8,8 @@ date
 docker logs s561-app
 ```{{exec}}
 
-`serving version: v1` in the log means production is safe again. Users never saw a root-cause analysis — they saw the old version come back fast.
+`serving version: v1` in the log means production is safe again. Users never saw a root-cause
+analysis — they saw the old version come back fast.
 
 ### Hint
 

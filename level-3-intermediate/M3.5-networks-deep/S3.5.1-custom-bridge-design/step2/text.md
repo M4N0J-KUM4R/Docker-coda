@@ -1,6 +1,7 @@
 ## Step 2 — The Gatekeeper: One Container, Two Networks
 
-The API needs both worlds: it serves the frontend and queries the database. Attach it to *both* networks:
+The API needs both worlds: it serves the frontend and queries the database. Attach it to _both_
+networks:
 
 ```bash
 docker run -d --name api --network backend-net alpine:3.19 sleep 1000
@@ -17,8 +18,10 @@ docker exec api ping -c1 db
 docker run --rm --network frontend-net alpine:3.19 ping -c1 db
 ```{{exec}}
 
-First ping answers, second fails. **You just implemented a DMZ** — the api is the only door between the public wall and the private wall. Every serious deployment is shaped like this.
+First ping answers, second fails. **You just implemented a DMZ** — the api is the only door between
+the public wall and the private wall. Every serious deployment is shaped like this.
 
 ### Hint
 
-> **Hint:** docker network connect attaches a *running* container to another network without restarting it. Detach with docker network disconnect.
+> **Hint:** docker network connect attaches a _running_ container to another network without
+> restarting it. Detach with docker network disconnect.

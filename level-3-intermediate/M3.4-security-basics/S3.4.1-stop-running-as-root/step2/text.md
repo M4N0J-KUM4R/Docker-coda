@@ -8,7 +8,8 @@ USER 1000
 CMD ["sh", "-c", "sleep 1000"]
 ```{{exec}}
 
-(`1000` is the first normal user's number on Linux. A name works too, but only if it exists in the image — numbers always work.)
+(`1000` is the first normal user's number on Linux. A name works too, but only if it exists in the
+image — numbers always work.)
 
 Build, run, and audit again:
 
@@ -19,7 +20,8 @@ docker exec userapp whoami
 docker top userapp
 ```{{exec}}
 
-`whoami` may say nothing (alpine has no user named "1000"), but `docker top` shows the truth: the process runs as user `1000`, not root. One line — whole different blast radius.
+`whoami` may say nothing (alpine has no user named "1000"), but `docker top` shows the truth: the
+process runs as user `1000`, not root. One line — whole different blast radius.
 
 ### Hint
 

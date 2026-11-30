@@ -1,12 +1,15 @@
 ## Situation
 
-The scanner found something ugly. Your app's Dockerfile has a database password written right inside it:
+The scanner found something ugly. Your app's Dockerfile has a database password written right inside
+it:
 
 ```
 ENV DB_PASSWORD=<old-leaked-password>
 ```
 
-Worse: the image is on the company registry, and anyone who can pull the image can read that password with one `docker inspect`. Rotating the password is not enough — it stays baked into every old image too.
+Worse: the image is on the company registry, and anyone who can pull the image can read that
+password with one `docker inspect`. Rotating the password is not enough — it stays baked into every
+old image too.
 
 ## Your Task
 

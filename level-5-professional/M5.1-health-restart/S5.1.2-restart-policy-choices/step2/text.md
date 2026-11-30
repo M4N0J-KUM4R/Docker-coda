@@ -10,10 +10,13 @@ Wait a few seconds, then count the retries:
 docker inspect -f '{{.RestartCount}}' s512-worker
 ```{{exec}}
 
-Run it a second time and you will see the number go up. Docker keeps trying because the exit code says "failure".
+Run it a second time and you will see the number go up. Docker keeps trying because the exit code
+says "failure".
 
-Careful: with `on-failure` and no limit, a truly broken worker retries forever. In real life add a cap: `--restart on-failure:5`.
+Careful: with `on-failure` and no limit, a truly broken worker retries forever. In real life add a
+cap: `--restart on-failure:5`.
 
 ### Hint
 
-> **Hint:** The worker exits with code 1, so on-failure counts it as a failure and restarts it. Watch the RestartCount grow each time you check.
+> **Hint:** The worker exits with code 1, so on-failure counts it as a failure and restarts it.
+> Watch the RestartCount grow each time you check.

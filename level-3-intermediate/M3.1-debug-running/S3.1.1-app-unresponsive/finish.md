@@ -7,20 +7,27 @@
 
 ## Why This Matters
 
-The logs → processes → port order works on every containerized app, any language, any stack. It turns "it's down" panic into a 3-minute evidence-gathering routine, and the written cause is what separates an operator from a firefighter.
+The logs → processes → port order works on every containerized app, any language, any stack. It
+turns "it's down" panic into a 3-minute evidence-gathering routine, and the written cause is what
+separates an operator from a firefighter.
 
 ## Break It
 
-Run `docker restart` twice more — still stuck. Then exec in and kill the process: `docker exec shop-api kill -9 1`… the whole container dies (PID 1 is the app). Now you know why signals to PID 1 are special.
+Run `docker restart` twice more — still stuck. Then exec in and kill the process:
+`docker exec shop-api kill -9 1`… the whole container dies (PID 1 is the app). Now you know why
+signals to PID 1 are special.
 
 ## Think About This
 
-- Why did the port probe from a sidecar work when the image had no tools? (Same network namespace, different filesystems.)
-- What would a `healthcheck` have added here? (Docker would mark it unhealthy automatically — compose `depends_on: condition: service_healthy` builds on exactly this.)
+- Why did the port probe from a sidecar work when the image had no tools? (Same network namespace,
+  different filesystems.)
+- What would a `healthcheck` have added here? (Docker would mark it unhealthy automatically —
+  compose `depends_on: condition: service_healthy` builds on exactly this.)
 
 ## Challenge
 
-Recreate the lab, but before looking at logs, write down your three guesses. Then verify each with logs/top/probe. Calibrating your instincts is the fastest way to level up.
+Recreate the lab, but before looking at logs, write down your three guesses. Then verify each with
+logs/top/probe. Calibrating your instincts is the fastest way to level up.
 
 ## Success Criteria
 

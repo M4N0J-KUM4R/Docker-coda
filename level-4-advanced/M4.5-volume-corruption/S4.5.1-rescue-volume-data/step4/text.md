@@ -2,9 +2,12 @@
 
 The cause was a deploy script with write access to a data volume. Prevent it:
 
-1. **Least privilege for volumes:** app containers get the data volume; deploy scripts get nothing (or read-only).
-2. **Backups:** you had *no* backup of order-1001 — the real loss. A nightly backup volume/copy makes tomorrow's incident a yawn.
-3. **Postmortem line:** "deploy script wrote to data volume; data lost: order-1001; fix: read-only mounts for deploy tooling + nightly backup."
+1. **Least privilege for volumes:** app containers get the data volume; deploy scripts get nothing
+   (or read-only).
+2. **Backups:** you had _no_ backup of order-1001 — the real loss. A nightly backup volume/copy
+   makes tomorrow's incident a yawn.
+3. **Postmortem line:** "deploy script wrote to data volume; data lost: order-1001; fix: read-only
+   mounts for deploy tooling + nightly backup."
 
 Practice the backup habit right now — one command you will reuse forever:
 
@@ -24,4 +27,5 @@ docker volume rm s451-data s451-rescue s451-backup
 
 ### Hint
 
-> **Hint:** That tar one-liner is the standard 'backup a volume' recipe — mount data read-only, mount destination, tar. Works on every server.
+> **Hint:** That tar one-liner is the standard 'backup a volume' recipe — mount data read-only,
+> mount destination, tar. Works on every server.

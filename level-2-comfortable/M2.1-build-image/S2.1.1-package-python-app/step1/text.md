@@ -1,6 +1,7 @@
 ## Step 1 — The Recipe Is Called a Dockerfile
 
-An image is built from a recipe file named `Dockerfile` (no ending, capital D). Go to the app folder and create one:
+An image is built from a recipe file named `Dockerfile` (no ending, capital D). Go to the app folder
+and create one:
 
 ```bash
 cd /tmp/s211-app

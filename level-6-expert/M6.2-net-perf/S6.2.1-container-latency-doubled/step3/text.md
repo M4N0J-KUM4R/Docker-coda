@@ -7,8 +7,10 @@ sleep 3
 docker exec s621-api ping -c 10 s621-cache | tail -3
 ```{{exec}}
 
-The neighbour still runs (batch jobs are allowed to exist!) but its appetite is capped, and your pings return to the baseline. Latency fixed without stopping anyone's work.
+The neighbour still runs (batch jobs are allowed to exist!) but its appetite is capped, and your
+pings return to the baseline. Latency fixed without stopping anyone's work.
 
 ### Hint
 
-> **Hint:** --cpus 0.25 means "at most a quarter of one CPU core". Workloads share; the kernel enforces.
+> **Hint:** --cpus 0.25 means "at most a quarter of one CPU core". Workloads share; the kernel
+> enforces.

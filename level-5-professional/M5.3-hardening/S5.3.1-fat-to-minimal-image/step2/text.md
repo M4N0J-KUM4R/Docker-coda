@@ -19,4 +19,5 @@ Much smaller. Same Python, same app — no vim, no wget, no full Debian toolset.
 
 ### Hint
 
-> **Hint:** -slim is the same Python on a much smaller base. Real distroless images (gcr.io/distroless) go even further: no shell at all.
+> **Hint:** -slim is the same Python on a much smaller base. Real distroless images
+> (gcr.io/distroless) go even further: no shell at all.

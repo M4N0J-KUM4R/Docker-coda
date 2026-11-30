@@ -13,8 +13,10 @@ sleep 8
 docker logs --tail 3 s651-api1 && docker logs --tail 3 s651-api2
 ```{{exec}}
 
-The db gets CPU room to breathe; the apis stop piling on. The cascade unwinds — slow db stays slow, but nothing else dies.
+The db gets CPU room to breathe; the apis stop piling on. The cascade unwinds — slow db stays slow,
+but nothing else dies.
 
 ### Hint
 
-> **Hint:** Backoff + limits is the standard cure for cascades: slow down the attackers (your own clients), feed the victim.
+> **Hint:** Backoff + limits is the standard cure for cascades: slow down the attackers (your own
+> clients), feed the victim.

@@ -5,8 +5,10 @@ docker run -d --name s551-v2 --network s551-net s551-web:v2
 docker ps --filter name=s551-v
 ```{{exec}}
 
-Both containers are up. Users are still served by v1. Nothing is broken. Only now can you think about moving traffic.
+Both containers are up. Users are still served by v1. Nothing is broken. Only now can you think
+about moving traffic.
 
 ### Hint
 
-> **Hint:** This is the whole trick of zero downtime: there is always at least one healthy container serving users.
+> **Hint:** This is the whole trick of zero downtime: there is always at least one healthy container
+> serving users.

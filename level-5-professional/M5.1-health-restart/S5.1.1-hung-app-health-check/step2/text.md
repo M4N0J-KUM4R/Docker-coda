@@ -21,4 +21,5 @@ It should say "healthy". Docker now tests the app every 3 seconds.
 
 ### Hint
 
-> **Hint:** The first check takes a few seconds. If the status says "starting", wait and check again.
+> **Hint:** The first check takes a few seconds. If the status says "starting", wait and check
+> again.

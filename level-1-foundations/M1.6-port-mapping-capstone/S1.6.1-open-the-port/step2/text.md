@@ -7,7 +7,8 @@ docker rm -f weblocked
 docker run -d --name site -p 8080:80 nginx:alpine
 ```{{exec}}
 
-Read `-p 8080:80` in simple words: **machine-port : container-port**. "My port 8080 leads to the container's port 80."
+Read `-p 8080:80` in simple words: **machine-port : container-port**. "My port 8080 leads to the
+container's port 80."
 
 Check that Docker built the door:
 
@@ -25,4 +26,5 @@ The nginx welcome page. You published your first website from a container.
 
 ### Hint
 
-> **Hint:** Why 8080 and not 80? Port 80 on your machine may be taken (or need admin rights). Any free machine port works on the left side.
+> **Hint:** Why 8080 and not 80? Port 80 on your machine may be taken (or need admin rights). Any
+> free machine port works on the left side.

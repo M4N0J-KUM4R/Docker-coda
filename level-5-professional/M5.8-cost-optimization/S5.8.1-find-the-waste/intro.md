@@ -1,6 +1,7 @@
 ## Situation
 
-The cloud bill went up 40% this quarter. Nobody added anything. Storage is the suspect: old images, dead containers and forgotten volumes pile up quietly, and every gigabyte is billed.
+The cloud bill went up 40% this quarter. Nobody added anything. Storage is the suspect: old images,
+dead containers and forgotten volumes pile up quietly, and every gigabyte is billed.
 
 ## Your Task
 

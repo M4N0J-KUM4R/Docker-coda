@@ -1,6 +1,8 @@
 ## Situation
 
-Your team's Python app ships in an 950 MB image. Builds take 8 minutes. A security scan found hundreds of packages inside the image — most of them the app never uses. Every extra package is extra attack surface and extra download time.
+Your team's Python app ships in an 950 MB image. Builds take 8 minutes. A security scan found
+hundreds of packages inside the image — most of them the app never uses. Every extra package is
+extra attack surface and extra download time.
 
 Today you shrink it. Same app, small image.
 

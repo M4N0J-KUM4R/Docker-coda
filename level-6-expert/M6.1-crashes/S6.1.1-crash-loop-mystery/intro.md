@@ -1,6 +1,8 @@
 ## Situation
 
-Pager at 09:14. The payments service has crashed three times in the last hour. Nobody changed anything — "it was working yesterday". There is no step-by-step guide this time. You have a dead container and your head.
+Pager at 09:14. The payments service has crashed three times in the last hour. Nobody changed
+anything — "it was working yesterday". There is no step-by-step guide this time. You have a dead
+container and your head.
 
 ## Your Task
 

@@ -7,8 +7,10 @@ docker exec ct-a ping -c1 -W2 ct-b; echo "A->B: $?"
 docker exec ct-a ping -c1 -W2 ct-c; echo "A->C: $?"
 ```{{exec}}
 
-Exactly as reported: A→B answers, A→C fails with `bad address`. Both facts confirmed — you resist the urge to "fix" before *mapping*.
+Exactly as reported: A→B answers, A→C fails with `bad address`. Both facts confirmed — you resist
+the urge to "fix" before _mapping_.
 
 ### Hint
 
-> **Hint:** Echoing $? right after prints the ping exit code: 0 = answered, non-zero = failed. Cheap, objective evidence.
+> **Hint:** Echoing $? right after prints the ping exit code: 0 = answered, non-zero = failed.
+> Cheap, objective evidence.

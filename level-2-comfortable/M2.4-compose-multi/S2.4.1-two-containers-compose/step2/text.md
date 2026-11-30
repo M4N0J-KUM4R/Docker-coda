@@ -13,7 +13,8 @@ Watch them appear:
 docker-compose ps
 ```{{exec}}
 
-Two containers running, named after the project folder (`s241_web_1`, `s241_cache_1`). Try the web one:
+Two containers running, named after the project folder (`s241_web_1`, `s241_cache_1`). Try the web
+one:
 
 ```bash
 curl -s http://localhost:8080
@@ -25,8 +26,10 @@ nginx answers. Now the magic command:
 docker-compose down
 ```{{exec}}
 
-Everything stopped and removed, network cleaned up. `up` builds the whole stage; `down` strikes it. (Compose has a name for each "up" group — the *project*, by default the folder name.)
+Everything stopped and removed, network cleaned up. `up` builds the whole stage; `down` strikes it.
+(Compose has a name for each "up" group — the _project_, by default the folder name.)
 
 ### Hint
 
-> **Hint:** -d means detached (background), like before. Add docker-compose logs web when something misbehaves.
+> **Hint:** -d means detached (background), like before. Add docker-compose logs web when something
+> misbehaves.

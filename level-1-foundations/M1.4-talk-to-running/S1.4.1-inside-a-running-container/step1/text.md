@@ -6,8 +6,10 @@ A container called `websrv` is running (setup started it). Check on it:
 docker ps
 ```{{exec}}
 
-From the outside you only see: name, image, status. That is like standing outside a house reading the mailbox. To see the rooms, you must go in.
+From the outside you only see: name, image, status. That is like standing outside a house reading
+the mailbox. To see the rooms, you must go in.
 
 ### Hint
 
-> **Hint:** The PORTS column may say the app listens on port 80 *inside*. Ports come in the next module — ignore them for now.
+> **Hint:** The PORTS column may say the app listens on port 80 _inside_. Ports come in the next
+> module — ignore them for now.

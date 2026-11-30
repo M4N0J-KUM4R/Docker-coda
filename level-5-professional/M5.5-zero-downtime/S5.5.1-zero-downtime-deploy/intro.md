@@ -1,6 +1,8 @@
 ## Situation
 
-Your team runs a small web app in one container. Every deploy works like this: stop the old container, start the new one. Users pay for that gap — during every deploy the site is down for seconds. Today a customer complained: "your site was down again, right when I was paying."
+Your team runs a small web app in one container. Every deploy works like this: stop the old
+container, start the new one. Users pay for that gap — during every deploy the site is down for
+seconds. Today a customer complained: "your site was down again, right when I was paying."
 
 ## Your Task
 
@@ -10,5 +12,5 @@ Your team runs a small web app in one container. Every deploy works like this: s
 
 ## The Big Idea
 
-Old way: stop old, start new — a gap in the middle.
-New way: start new first, check it works, then move traffic, then stop old. The gap never happens.
+Old way: stop old, start new — a gap in the middle. New way: start new first, check it works, then
+move traffic, then stop old. The gap never happens.

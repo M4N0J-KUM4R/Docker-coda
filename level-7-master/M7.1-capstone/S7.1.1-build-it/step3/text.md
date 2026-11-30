@@ -8,8 +8,10 @@ docker run -d --name s711-web --network s711-net -p 8081:8000 \
 curl -s localhost:8081
 ```{{exec}}
 
-You should see the shop's page. Every flag in that command is a decision — be ready to say why each one is there.
+You should see the shop's page. Every flag in that command is a decision — be ready to say why each
+one is there.
 
 ### Hint
 
-> **Hint:** If curl fails, read the container logs (docker logs s711-web) — the app speaks when it is unhappy.
+> **Hint:** If curl fails, read the container logs (docker logs s711-web) — the app speaks when it
+> is unhappy.

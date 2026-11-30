@@ -7,8 +7,10 @@ docker run -d --name myapp11 -p 5001:5000 myapp:1.1
 curl -s http://localhost:5001
 ```{{exec}}
 
-The old image `myapp:1.0` is still there, untouched. Two versions can run side by side, each under its own tag. That is versioning — the habit that later makes rollback possible.
+The old image `myapp:1.0` is still there, untouched. Two versions can run side by side, each under
+its own tag. That is versioning — the habit that later makes rollback possible.
 
 ### Hint
 
-> **Hint:** Check both exist with docker images myapp — 1.0 and 1.1 side by side, sharing the unchanged layers.
+> **Hint:** Check both exist with docker images myapp — 1.0 and 1.1 side by side, sharing the
+> unchanged layers.

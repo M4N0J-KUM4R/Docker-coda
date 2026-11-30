@@ -6,19 +6,23 @@
 
 ## Why This Matters
 
-Logs answer "what happened?". Metrics answer "how much, how fast, is it normal?". You need both. Alerts fire on metrics long before a customer writes in.
+Logs answer "what happened?". Metrics answer "how much, how fast, is it normal?". You need both.
+Alerts fire on metrics long before a customer writes in.
 
 ## Break It
 
-Stop the container and run the scrape loop. Every read fails. That silence is what your monitoring feels when an app is down — which is why monitoring also watches the scraper itself.
+Stop the container and run the scrape loop. Every read fails. That silence is what your monitoring
+feels when an app is down — which is why monitoring also watches the scraper itself.
 
 ## Think About This
 
-Counters go up (orders_total). Gauges go up and down (memory in use). Which one would you use for "requests waiting in the queue"?
+Counters go up (orders_total). Gauges go up and down (memory in use). Which one would you use for
+"requests waiting in the queue"?
 
 ## Challenge
 
-Make orders_total actually grow: change the loop so a second container adds 1 to the number in the metrics file every few seconds, then watch your snapshots.log show the trend.
+Make orders_total actually grow: change the loop so a second container adds 1 to the number in the
+metrics file every few seconds, then watch your snapshots.log show the trend.
 
 ## Success Criteria
 

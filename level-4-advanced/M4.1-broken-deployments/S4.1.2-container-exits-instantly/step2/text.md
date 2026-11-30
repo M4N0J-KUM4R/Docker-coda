@@ -1,6 +1,7 @@
 ## Step 2 — Evidence Trick 2: Override the Command to Get a Shell
 
-You cannot exec into a stopped container. The standard move: *override* the command with a shell and poke around inside the same image:
+You cannot exec into a stopped container. The standard move: _override_ the command with a shell and
+poke around inside the same image:
 
 ```bash
 docker rm -f crasher
@@ -14,7 +15,8 @@ ls /          # inside the override shell
 cat /nonexistent-config 2>&1; exit
 ```{{exec}}
 
-Same file system the crash saw — and the missing file confirmed by your own eyes. This trick works on *any* exiting image, including ones you did not build.
+Same file system the crash saw — and the missing file confirmed by your own eyes. This trick works
+on _any_ exiting image, including ones you did not build.
 
 Try the second broken image — a different disease:
 
@@ -22,8 +24,11 @@ Try the second broken image — a different disease:
 docker run --name crasher2 crash-b; docker inspect crasher2 --format 'exit: {{.State.ExitCode}}'
 ```{{exec}}
 
-Exit `0`, logs say "done, bye": the app *succeeded and quit*. Not a crash — a design error: a container's main process must keep running (a server, a worker). An image whose CMD prints and exits is a bug in the image, not in Docker.
+Exit `0`, logs say "done, bye": the app _succeeded and quit_. Not a crash — a design error: a
+container's main process must keep running (a server, a worker). An image whose CMD prints and exits
+is a bug in the image, not in Docker.
 
 ### Hint
 
-> **Hint:** Exit 0 + instant exit = 'nothing long-running'. Exit 1 = real crash. Same symptom, opposite diagnoses.
+> **Hint:** Exit 0 + instant exit = 'nothing long-running'. Exit 1 = real crash. Same symptom,
+> opposite diagnoses.
