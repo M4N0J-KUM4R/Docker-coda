@@ -11,6 +11,7 @@ This machine is the old server. It is running an **older Python** than Ravi's la
 ```bash
 python3 app.py
 ```{{exec}}
+```
 
 ## Observe what happens
 
@@ -27,19 +28,26 @@ That is the core problem. Ravi's laptop has Python 3.11. This server has an old 
 ## When you've seen the result
 
 Click "Next" to see how Docker fixes this. There's no "Check" button on this step — the failure you just observed IS the lesson. Step 2 will verify the actual fix.
-
 ---
 
 ## Hints
 
-### Hint 1
-The file `app.py` is already in your current directory. Just run `python3 app.py`.
+<details>
+<summary><b>Hint 1</b></summary>
+<p>The file <code>app.py</code> is already in your current directory. Just run <code>python3 app.py</code>.</p>
+</details>
 
-### Hint 2
-If you got `command not found`, that's the point. Don't fix it by installing Python. Read on.
+<details>
+<summary><b>Hint 2</b></summary>
+<p>If you got <code>command not found</code>, that's the point. Don't fix it by installing Python. Read on.</p>
+</details>
 
-### Hint 3
-If you got a syntax error, the error message itself tells you the Python version is too old to understand `match`.
+<details>
+<summary><b>Hint 3</b></summary>
+<p>If you got a syntax error, the error message itself tells you the Python version is too old to understand <code>match</code>.</p>
+</details>
 
-### Hint 4
-The exact command is `python3 app.py`. If it fails, that's the lesson — click Next to see how Docker solves this.
+<details>
+<summary><b>Hint 4</b></summary>
+<p>The exact command is <code>python3 app.py</code>. If it fails, that's the lesson — click Next to see how Docker solves this.</p>
+</details>
