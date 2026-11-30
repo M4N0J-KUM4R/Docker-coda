@@ -2,6 +2,8 @@
 
 ## Curriculum Architecture (Phase 1)
 
+> **Implementation status:** this document describes the 74-scenario target. The repository currently registers 67 scenarios across all 8 levels; the seven absent planned IDs are listed in [`SCENARIO_ROADMAP.md`](./SCENARIO_ROADMAP.md).
+
 > A guided, scenario-driven learning system that takes a complete beginner to professional-grade Docker engineering — not by memorizing commands, but by solving realistic engineering problems.
 
 ---

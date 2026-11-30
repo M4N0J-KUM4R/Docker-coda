@@ -1,6 +1,6 @@
 {
   "title": "Docker — From Absolute Beginner to Master",
-  "description": "A guided, scenario-driven learning curriculum that takes a complete beginner to professional-grade Docker engineering. 8 levels, 45 modules, 74 scenarios, ~50-80 hours. Built in the KillerKoda interactive learning style.",
+  "description": "A guided, scenario-driven Docker curriculum. The 74-scenario curriculum target spans 8 levels and 45 modules; 67 scenarios are currently registered and 7 remain planned. Built in the KillerKoda interactive learning style.",
   "items": [
     {
       "path": "level-0-absolute-beginner",
