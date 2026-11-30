@@ -14,7 +14,8 @@ if ! docker info >/dev/null 2>&1; then
   exit 1
 fi
 
-# Make sure no leftover hello-world container is hanging around
+# Reset this image so the learner can observe Docker pulling it on first run.
 docker rm -f $(docker ps -aq --filter "ancestor=hello-world") 2>/dev/null || true
+docker image rm hello-world:latest >/dev/null 2>&1 || true
 
 exit 0
