@@ -14,9 +14,6 @@ if ! docker info >/dev/null 2>&1; then
   exit 1
 fi
 
-# Pre-pull hello-world so step 1 doesn't hang on download the first time
-docker pull hello-world >/dev/null 2>&1 || true
-
 # Make sure no leftover hello-world container is hanging around
 docker rm -f $(docker ps -aq --filter "ancestor=hello-world") 2>/dev/null || true
 
