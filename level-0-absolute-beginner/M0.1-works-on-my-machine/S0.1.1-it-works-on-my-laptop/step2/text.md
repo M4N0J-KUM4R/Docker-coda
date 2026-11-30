@@ -15,6 +15,7 @@ The instruction for "build me a shipping container with Python 3.11 and Ravi's a
 ```bash
 docker build -t ravis-app .
 ```{{exec}}
+```
 
 What this does, in plain English: "Docker, look at the Dockerfile in the current directory (`.`), follow its instructions, and produce a packaged-up image. Name it `ravis-app`."
 
@@ -25,6 +26,7 @@ You'll see Docker use Python 3.11 (already cached on this machine), copy `app.py
 ```bash
 docker run --rm --name ravis-app ravis-app
 ```{{exec}}
+```
 
 That says: "Docker, start a container based on the `ravis-app` image. When it exits, remove it (`--rm`). Give the running container the name `ravis-app`."
 
@@ -50,16 +52,27 @@ Click "Check" to verify the image was built correctly, then click "Next" to talk
 
 ## Hints
 
-### Hint 1
-Click each command block in order to run it: build first, then run.
+<details>
+<summary><b>Hint 1</b></summary>
+<p>Click each command block in order to run it: build first, then run.</p>
+</details>
 
-### Hint 2
-If `docker build` says "Cannot connect to the Docker daemon", Docker isn't running. On Killercoda the daemon is already up — wait a few seconds and try again.
+<details>
+<summary><b>Hint 2</b></summary>
+<p>If <code>docker build</code> says "Cannot connect to the Docker daemon", Docker isn't running. On Killercoda the daemon is already up — wait a few seconds and try again.</p>
+</details>
 
-### Hint 3
-If `docker run` says "permission denied", prefix the command with `sudo`.
+<details>
+<summary><b>Hint 3</b></summary>
+<p>If <code>docker run</code> says "permission denied", prefix the command with <code>sudo</code>.</p>
+</details>
 
-### Hint 4
-The two commands (in order):
-1. `docker build -t ravis-app .`
-2. `docker run --rm --name ravis-app ravis-app`
+<details>
+<summary><b>Hint 4</b></summary>
+<p>The two commands (in order):</p>
+<ol>
+<li><code>docker build -t ravis-app .</code></li>
+<li><code>docker run --rm --name ravis-app ravis-app</code></li>
+</ol>
+</details>
+```
