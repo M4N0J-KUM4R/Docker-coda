@@ -124,15 +124,17 @@ fi
 # the Docker image (which uses Python 3.11).
 cat > /root/app.py <<'PYEOF'
 def handle_request(route):
-    match route.split("/"):
-        case [""]:
-            return "Welcome to the home page."
-        case ["users"]:
-            return "Listing all users."
-        case ["users", user_id]:
-            return f"Showing user {user_id}."
-        case _:
-            return "404 Not Found."
+    parts = route.split("/")
+
+    if parts == [""]:
+        return "Welcome to the home page."
+    elif parts == ["users"]:
+        return "Listing all users."
+    elif len(parts) == 2 and parts[0] == "users":
+        user_id = parts[1]
+        return f"Showing user {user_id}."
+    else:
+        return "404 Not Found."
 
 if __name__ == "__main__":
     print("=== Ravi's App ===")
