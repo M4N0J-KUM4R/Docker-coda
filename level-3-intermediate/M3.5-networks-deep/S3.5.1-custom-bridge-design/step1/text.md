@@ -1,6 +1,7 @@
 ## Step 1 — Two Networks, Two Walls
 
-Create the two networks (a *bridge* is just Docker's name for a virtual switch the containers plug into):
+Create the two networks (a _bridge_ is just Docker's name for a virtual switch the containers plug
+into):
 
 ```bash
 docker network create frontend-net
@@ -16,14 +17,16 @@ Place a "database" container on the **private** network only:
 docker run -d --name db --network backend-net alpine:3.19 sleep 1000
 ```{{exec}}
 
-And prove the wall works — try the db's name from a container on the *other* wall:
+And prove the wall works — try the db's name from a container on the _other_ wall:
 
 ```bash
 docker run --rm --network frontend-net alpine:3.19 ping -c1 db
 ```{{exec}}
 
-`bad address` — different network, no shared name book, no path. That is a wall you built on purpose.
+`bad address` — different network, no shared name book, no path. That is a wall you built on
+purpose.
 
 ### Hint
 
-> **Hint:** frontend/backend are just names. The design idea is what matters: things that must not talk, never share a network.
+> **Hint:** frontend/backend are just names. The design idea is what matters: things that must not
+> talk, never share a network.

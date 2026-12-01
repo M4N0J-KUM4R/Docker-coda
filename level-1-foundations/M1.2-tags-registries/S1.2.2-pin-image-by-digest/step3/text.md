@@ -1,6 +1,6 @@
 ## Step 3 — Pin by Digest
 
-Run the image by digest. Replace the digest below with *your* digest from step 2:
+Run the image by digest. Replace the digest below with _your_ digest from step 2:
 
 ```bash
 docker run --rm alpine@sha256:YOUR_DIGEST_HERE cat /etc/os-release
@@ -22,4 +22,5 @@ Now nobody — not a publisher mistake, not an attacker, nobody — can change w
 
 ### Hint
 
-> **Hint:** Copy the digest from step 2 with your terminal's copy tool — digests are long and must be exact.
+> **Hint:** Copy the digest from step 2 with your terminal's copy tool — digests are long and must
+> be exact.

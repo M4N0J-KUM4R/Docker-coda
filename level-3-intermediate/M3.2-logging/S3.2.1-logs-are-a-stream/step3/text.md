@@ -1,12 +1,14 @@
 ## Step 3 — Logs Are Also a Disk Problem
 
-Docker keeps every stdout line in a file on the host — forever, by default. A chatty app can fill the disk. Check the default policy:
+Docker keeps every stdout line in a file on the host — forever, by default. A chatty app can fill
+the disk. Check the default policy:
 
 ```bash
 docker inspect logs-good2 --format '{{json .HostConfig.LogConfig}}'
 ```{{exec}}
 
-`"type": "json-file"` with no size cap. On a real server you cap it in the daemon config or per container:
+`"type": "json-file"` with no size cap. On a real server you cap it in the daemon config or per
+container:
 
 ```bash
 docker rm -f logs-good2
@@ -23,4 +25,5 @@ docker rm -f logs-good logs-bad logs-capped 2>/dev/null
 
 ### Hint
 
-> **Hint:** docker system df shows how much space Docker uses overall — logs included. Run it on any long-lived machine.
+> **Hint:** docker system df shows how much space Docker uses overall — logs included. Run it on any
+> long-lived machine.

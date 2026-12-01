@@ -1,6 +1,7 @@
 ## Situation
 
-The cloud bill went up 40% this quarter. Nobody added anything. Storage is the suspect: old images, dead containers and forgotten volumes pile up quietly, and every gigabyte is billed.
+The cloud bill went up 40% this quarter. Nobody added anything. Storage is the suspect: old images,
+dead containers and forgotten volumes pile up quietly, and every gigabyte is billed.
 
 ## Your Task
 
@@ -14,7 +15,6 @@ From S5.7.2 — Pin Your Image by Digest — you already know:
 
 - `docker images --digests localhost:5000/s572-app`
 - `docker run -d --name s572-app "$IMAGE"`
-
 
 ## The Big Idea
 

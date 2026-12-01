@@ -6,14 +6,15 @@ Try the connection the way the app would:
 docker exec web-1 ping -c1 -W2 db-1
 ```{{exec}}
 
-`bad address` — the name does not even resolve. Check the *networks*, not the containers:
+`bad address` — the name does not even resolve. Check the _networks_, not the containers:
 
 ```bash
 docker inspect web-1 --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}'
 docker inspect db-1  --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}'
 ```{{exec}}
 
-Different networks. In simple words: **containers can only talk through networks they share.** The web app is on `shop-frontend`, the database on the default bridge — no shared wall, no path. Fix:
+Different networks. In simple words: **containers can only talk through networks they share.** The
+web app is on `shop-frontend`, the database on the default bridge — no shared wall, no path. Fix:
 
 ```bash
 docker network create shop-backend
@@ -26,4 +27,5 @@ First cause found and fixed in one minute. Keep the flow — three more causes t
 
 ### Hint
 
-> **Hint:** 'bad address' = name not found = network/DNS problem. 'connection refused' = found the host, nobody listening. Different words, different causes.
+> **Hint:** 'bad address' = name not found = network/DNS problem. 'connection refused' = found the
+> host, nobody listening. Different words, different causes.

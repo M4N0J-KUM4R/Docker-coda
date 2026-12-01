@@ -1,4 +1,5 @@
-Now deploy with the gate: start the new container, wait until it is healthy, and only then move traffic.
+Now deploy with the gate: start the new container, wait until it is healthy, and only then move
+traffic.
 
 ```bash
 docker rm -f s552-cand 2>/dev/null
@@ -8,8 +9,10 @@ echo "gate open — new container is healthy, safe to switch traffic"
 docker ps --filter health=healthy
 ```{{exec}}
 
-The `until` loop IS the health gate. Real pipelines use the same idea with better tooling: wait for healthy, switch, then remove the old container.
+The `until` loop IS the health gate. Real pipelines use the same idea with better tooling: wait for
+healthy, switch, then remove the old container.
 
 ### Hint
 
-> **Hint:** Never trust "it started". Trust "it says healthy". That one habit prevents most bad deploys.
+> **Hint:** Never trust "it started". Trust "it says healthy". That one habit prevents most bad
+> deploys.

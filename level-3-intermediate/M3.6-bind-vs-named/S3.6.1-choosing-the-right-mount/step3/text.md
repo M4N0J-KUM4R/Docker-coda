@@ -30,8 +30,10 @@ docker inspect with-vol --format '{{json .Mounts}}'
 docker rm -f with-vol
 ```{{exec}}
 
-**The rule in one sentence:** *bind what you edit, volume what accumulates, `:ro` anything the container should not change.*
+**The rule in one sentence:** _bind what you edit, volume what accumulates, `:ro` anything the
+container should not change._
 
 ### Hint
 
-> **Hint:** The Mounts JSON shows Type (bind/volume), Source and Destination — the audit view of storage.
+> **Hint:** The Mounts JSON shows Type (bind/volume), Source and Destination — the audit view of
+> storage.

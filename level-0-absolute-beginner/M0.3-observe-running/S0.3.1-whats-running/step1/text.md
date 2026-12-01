@@ -22,19 +22,25 @@ d4e5f6a1b2c3   alpine:3.19     "sleep 600"              1 minute ago    Up 1 min
 
 ## Let's read the columns
 
-- **CONTAINER ID** — short version of the full ID. You can use this in most commands instead of the name.
+- **CONTAINER ID** — short version of the full ID. You can use this in most commands instead of the
+  name.
 - **IMAGE** — what image this container was created from.
-- **COMMAND** — what command the container is running. Notice `nginx` and `redis` show their entrypoint scripts, while `alpine` shows `sleep 600` — the command we passed in setup.
+- **COMMAND** — what command the container is running. Notice `nginx` and `redis` show their
+  entrypoint scripts, while `alpine` shows `sleep 600` — the command we passed in setup.
 - **CREATED** — when the container was created.
-- **STATUS** — `Up X minutes` means it's running. `Exited (0) X minutes ago` would mean it stopped cleanly.
+- **STATUS** — `Up X minutes` means it's running. `Exited (0) X minutes ago` would mean it stopped
+  cleanly.
 - **PORTS** — empty for now. We'll cover this in Level 1.
-- **NAMES** — the friendly name we gave via `--name`. If you don't specify one, Docker generates a random one like `clever_einstein`.
+- **NAMES** — the friendly name we gave via `--name`. If you don't specify one, Docker generates a
+  random one like `clever_einstein`.
 
 ## Notice something
 
-You should see FOUR running containers (nginx, redis, alpine-1, alpine-2). But you started a `hello-world` container too, didn't you? It's not in the list.
+You should see FOUR running containers (nginx, redis, alpine-1, alpine-2). But you started a
+`hello-world` container too, didn't you? It's not in the list.
 
-Why? Because `hello-world` prints a message and exits. It's not running anymore. But it's not gone either — `docker ps` just hides stopped containers by default.
+Why? Because `hello-world` prints a message and exits. It's not running anymore. But it's not gone
+either — `docker ps` just hides stopped containers by default.
 
 That's what Step 2 is for.
 
@@ -47,13 +53,18 @@ Click "Next".
 ## Hints
 
 ### Hint 1
+
 The command is just `docker ps`. No flags needed.
 
 ### Hint 2
-If you see no containers listed, the setup might not have run. Try running `setup.sh` again, or run `docker run -d --name observer-nginx nginx:alpine` yourself.
+
+If you see no containers listed, the setup might not have run. Try running `setup.sh` again, or run
+`docker run -d --name observer-nginx nginx:alpine` yourself.
 
 ### Hint 3
+
 The columns are: CONTAINER ID, IMAGE, COMMAND, CREATED, STATUS, PORTS, NAMES.
 
 ### Hint 4
+
 Just run: `docker ps`

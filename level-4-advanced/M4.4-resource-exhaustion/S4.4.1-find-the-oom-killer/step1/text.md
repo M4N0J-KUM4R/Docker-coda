@@ -6,7 +6,8 @@ Rank every container by memory use:
 docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}\t{{.MemPerc}}' | sort -k3 -rh | head -5
 ```{{exec}}
 
-One name towers: `tenant-leak`. Note what the numbers also say — the two caged tenants sit at their limits; the leaker has no ceiling at all.
+One name towers: `tenant-leak`. Note what the numbers also say — the two caged tenants sit at their
+limits; the leaker has no ceiling at all.
 
 Corroborate with a second source (never trust one witness):
 
@@ -19,4 +20,5 @@ free -m | head -2
 
 ### Hint
 
-> **Hint:** sort -k3 -rh sorts by the MEM % column, biggest first. One line of shell turns stats into a leaderboard.
+> **Hint:** sort -k3 -rh sorts by the MEM % column, biggest first. One line of shell turns stats
+> into a leaderboard.

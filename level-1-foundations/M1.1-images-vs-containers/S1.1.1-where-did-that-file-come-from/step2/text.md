@@ -1,6 +1,7 @@
 ## Step 2 — List the Images on This Machine
 
-The image was downloaded (or *pulled*) to this machine the first time you used it. Docker keeps images in a local store.
+The image was downloaded (or _pulled_) to this machine the first time you used it. Docker keeps
+images in a local store.
 
 Look at what you have stored:
 
@@ -20,8 +21,10 @@ alpine    3.19    xxxxxx    ...
 - `TAG` — which version of it (3.19)
 - `IMAGE ID` — a short fingerprint of the exact files
 
-So when you ran `docker run alpine:3.19`, Docker said: "Do I have *alpine, version 3.19* in my store? Yes → run it. No → download it first."
+So when you ran `docker run alpine:3.19`, Docker said: "Do I have _alpine, version 3.19_ in my
+store? Yes → run it. No → download it first."
 
 ### Hint
 
-> **Hint:** If the image was already pulled (setup did it for you), `docker run` did not download anything. That is why it started so fast.
+> **Hint:** If the image was already pulled (setup did it for you), `docker run` did not download
+> anything. That is why it started so fast.

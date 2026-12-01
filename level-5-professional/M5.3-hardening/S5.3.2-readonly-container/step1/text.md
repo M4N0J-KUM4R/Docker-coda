@@ -6,8 +6,10 @@ docker exec s532-rw sh -c 'echo attacker-was-here > /etc/important-file'
 docker exec s532-rw cat /etc/important-file
 ```{{exec}}
 
-The write worked. Anyone inside the container can change anything, including system files next to your app.
+The write worked. Anyone inside the container can change anything, including system files next to
+your app.
 
 ### Hint
 
-> **Hint:** This is the default. Nobody chose it — it is just what Docker does unless you say otherwise.
+> **Hint:** This is the default. Nobody chose it — it is just what Docker does unless you say
+> otherwise.

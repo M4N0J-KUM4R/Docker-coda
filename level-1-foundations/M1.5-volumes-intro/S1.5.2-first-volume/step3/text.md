@@ -10,7 +10,7 @@ docker exec notes-app cat /data/notes.txt
 
 `milk, eggs`. Still there. New container, old data — because the data never lived in the container.
 
-It only dies if *you* delete the volume itself:
+It only dies if _you_ delete the volume itself:
 
 ```bash
 docker volume rm notes-data   # only when nothing uses it

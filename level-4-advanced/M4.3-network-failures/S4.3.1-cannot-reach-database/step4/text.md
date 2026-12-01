@@ -1,6 +1,6 @@
 ## Step 4 — The Checklist, Distilled
 
-Write it into your runbook (this *is* the runbook):
+Write it into your runbook (this _is_ the runbook):
 
 ```
 APP CANNOT REACH DB — CHECK IN ORDER
@@ -18,8 +18,10 @@ docker rm -f web-1 db-1
 docker network rm shop-frontend shop-backend
 ```{{exec}}
 
-Five checks, one minute each, in order — that discipline is what "senior" means in an outage channel.
+Five checks, one minute each, in order — that discipline is what "senior" means in an outage
+channel.
 
 ### Hint
 
-> **Hint:** Compress the whole list into one probe: the app's own healthcheck hitting the db through its service name.
+> **Hint:** Compress the whole list into one probe: the app's own healthcheck hitting the db through
+> its service name.

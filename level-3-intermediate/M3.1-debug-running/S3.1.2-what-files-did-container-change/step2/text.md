@@ -22,4 +22,5 @@ cat /tmp/hotfix-index.html
 
 ### Hint
 
-> **Hint:** docker cp works both ways: host→container and container→host. It is how you pull evidence out of a dying container.
+> **Hint:** docker cp works both ways: host→container and container→host. It is how you pull
+> evidence out of a dying container.

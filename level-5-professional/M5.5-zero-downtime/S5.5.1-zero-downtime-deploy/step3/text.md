@@ -1,4 +1,6 @@
-Now the switch. A tiny nginx proxy sits in front and sends traffic to the containers. While it points at v1, you change its config to point at v2 and reload it — a reload takes milliseconds and drops nothing.
+Now the switch. A tiny nginx proxy sits in front and sends traffic to the containers. While it
+points at v1, you change its config to point at v2 and reload it — a reload takes milliseconds and
+drops nothing.
 
 ```bash
 docker run -d --name s551-proxy --network s551-net -p 8080:80 \
@@ -10,8 +12,10 @@ docker exec s551-proxy nginx -s reload
 curl -s localhost:8080   # Version 2 — no request was lost
 ```{{exec}}
 
-The reload moves traffic without a single dropped request. After that, stop the old v1 whenever you like.
+The reload moves traffic without a single dropped request. After that, stop the old v1 whenever you
+like.
 
 ### Hint
 
-> **Hint:** Real platforms (load balancers, Kubernetes Services) do exactly this: run the new, check it, then switch traffic.
+> **Hint:** Real platforms (load balancers, Kubernetes Services) do exactly this: run the new, check
+> it, then switch traffic.

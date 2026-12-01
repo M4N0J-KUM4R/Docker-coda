@@ -6,20 +6,28 @@
 
 ## Why This Matters
 
-Network topology is the skeleton of container security. "Can the database be reached from the internet?" must be answerable by design, not by hope — and with separate networks it is *no* by construction. The same shape scales up: DMZ, private subnets, zero-trust all build on this picture.
+Network topology is the skeleton of container security. "Can the database be reached from the
+internet?" must be answerable by design, not by hope — and with separate networks it is _no_ by
+construction. The same shape scales up: DMZ, private subnets, zero-trust all build on this picture.
 
 ## Break It
 
-Connect the db to frontend-net "just to test" — the wall now has a hole, and the stranger's ping succeeds. Walls only work when nobody makes exceptions. `docker network disconnect frontend-net db` repairs it.
+Connect the db to frontend-net "just to test" — the wall now has a hole, and the stranger's ping
+succeeds. Walls only work when nobody makes exceptions. `docker network disconnect frontend-net db`
+repairs it.
 
 ## Think About This
 
-- Compose expresses this design with a `networks:` block — one service can list two networks. Which of your past projects deserved this treatment?
-- Why is `--network container:X` (the sidecar trick) *not* the same as a shared bridge? (Shared namespace: they become one network identity — powerful, and easy to abuse.)
+- Compose expresses this design with a `networks:` block — one service can list two networks. Which
+  of your past projects deserved this treatment?
+- Why is `--network container:X` (the sidecar trick) _not_ the same as a shared bridge? (Shared
+  namespace: they become one network identity — powerful, and easy to abuse.)
 
 ## Challenge
 
-Rebuild this exact topology in compose: services `api` (networks: frontend-net, backend-net), `db` (backend-net only), `frontend` (frontend-net, ports 8082:80). Verify with `docker-compose exec api ping db` and a failed ping from a scratch container. Then `down`.
+Rebuild this exact topology in compose: services `api` (networks: frontend-net, backend-net), `db`
+(backend-net only), `frontend` (frontend-net, ports 8082:80). Verify with
+`docker-compose exec api ping db` and a failed ping from a scratch container. Then `down`.
 
 ## Success Criteria
 

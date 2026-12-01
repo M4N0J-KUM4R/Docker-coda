@@ -1,6 +1,9 @@
 ## Situation
 
-Your team runs two kinds of programs in Docker. A web server that must always come back when it dies. And a worker that should stop quietly when the job is done. Last week someone put the wrong restart policy on both. The web server stayed down for an hour. The worker restarted itself all night and made a mess.
+Your team runs two kinds of programs in Docker. A web server that must always come back when it
+dies. And a worker that should stop quietly when the job is done. Last week someone put the wrong
+restart policy on both. The web server stayed down for an hour. The worker restarted itself all
+night and made a mess.
 
 ## Your Task
 
@@ -15,5 +18,3 @@ From S5.1.1 — The Process Is Running but the App Is Hung — Add a Health Chec
 - `docker run -d --name s511-app -v /tmp/s511/start.sh:/start.sh busybox:latest sh /start.sh`
 - `docker ps --filter name=s511-app`
 - `docker rm -f s511-app`
-
-

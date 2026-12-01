@@ -9,8 +9,11 @@ docker build -t slow:1.1 .
 
 Everything rebuilt — including the slow "install dependencies" layer. Why?
 
-**The cache rule, simply:** if one layer changes, every layer *after* it is rebuilt too. Your `COPY . /app` copies *everything*, so any code change makes that layer new — and the dependency install after it loses its cache every single time.
+**The cache rule, simply:** if one layer changes, every layer _after_ it is rebuilt too. Your
+`COPY . /app` copies _everything_, so any code change makes that layer new — and the dependency
+install after it loses its cache every single time.
 
 ### Hint
 
-> **Hint:** It is like an queue: once one person cuts in line, everyone behind them must shuffle forward again.
+> **Hint:** It is like an queue: once one person cuts in line, everyone behind them must shuffle
+> forward again.

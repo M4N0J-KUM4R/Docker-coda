@@ -1,4 +1,5 @@
-Build the image. Write a Dockerfile (start FROM busybox or a small nginx — you choose, you defend). One working example:
+Build the image. Write a Dockerfile (start FROM busybox or a small nginx — you choose, you defend).
+One working example:
 
 ```bash
 cat > /tmp/s711-app/Dockerfile <<'INNEREOF'

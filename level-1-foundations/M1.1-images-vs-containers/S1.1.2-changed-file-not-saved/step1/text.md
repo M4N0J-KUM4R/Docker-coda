@@ -6,7 +6,7 @@ Start a container that stays alive, walk into it, and write a file.
 docker run -dit --name writer alpine:3.19 sh
 ```{{exec}}
 
-Now go *inside* the running container:
+Now go _inside_ the running container:
 
 ```bash
 docker exec -it writer sh
@@ -23,4 +23,5 @@ Leave the container with `exit` — the container keeps running.
 
 ### Hint
 
-> **Hint:** `docker exec -it writer sh` means: open a shell inside the running container named "writer". Your prompt changes — you are inside now.
+> **Hint:** `docker exec -it writer sh` means: open a shell inside the running container named
+> "writer". Your prompt changes — you are inside now.

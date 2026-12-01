@@ -1,4 +1,5 @@
-Run the two "apps". Each one prints a line every 2 seconds to stdout. That is the key: logs to stdout go straight to Docker.
+Run the two "apps". Each one prints a line every 2 seconds to stdout. That is the key: logs to
+stdout go straight to Docker.
 
 ```bash
 docker run -d --name s521-app1 busybox:latest sh -c 'while true; do echo "app1: order created"; sleep 2; done'
@@ -11,8 +12,10 @@ Check that both are running:
 docker ps --filter name=s521-
 ```{{exec}}
 
-Read one app's logs with `docker logs s521-app1`. That works, but you have to look at each container one by one. With 20 containers that is 20 terminal windows.
+Read one app's logs with `docker logs s521-app1`. That works, but you have to look at each container
+one by one. With 20 containers that is 20 terminal windows.
 
 ### Hint
 
-> **Hint:** A good app logs to stdout, not to a file inside the container. Files inside the container die with the container. docker logs works because the app writes to stdout.
+> **Hint:** A good app logs to stdout, not to a file inside the container. Files inside the
+> container die with the container. docker logs works because the app writes to stdout.

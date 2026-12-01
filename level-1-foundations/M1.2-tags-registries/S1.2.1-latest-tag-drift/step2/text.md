@@ -6,7 +6,9 @@ Compare the fingerprints:
 docker images
 ```{{exec}}
 
-If `alpine:latest` and `alpine:3.19` show the **same IMAGE ID**, they are the *same files* with two name tags. Today the publisher pointed `latest` at 3.19. Next month they will point it at 3.20 — same tag name, different IMAGE ID, different software.
+If `alpine:latest` and `alpine:3.19` show the **same IMAGE ID**, they are the _same files_ with two
+name tags. Today the publisher pointed `latest` at 3.19. Next month they will point it at 3.20 —
+same tag name, different IMAGE ID, different software.
 
 That is the drift. The tag did not change. The files behind it did.
 
@@ -19,4 +21,5 @@ docker image inspect alpine:3.19   --format '{{.Id}}'
 
 ### Hint
 
-> **Hint:** IMAGE ID is the fingerprint of the files. Same ID = same files, no matter what the tags say.
+> **Hint:** IMAGE ID is the fingerprint of the files. Same ID = same files, no matter what the tags
+> say.

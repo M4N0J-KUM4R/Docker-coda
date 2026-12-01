@@ -7,20 +7,28 @@
 
 ## Why This Matters
 
-This one flag is the difference between a demo and a real system. Every database container you will ever run uses this pattern (`-v db-data:/var/lib/postgresql/data`). It also makes backups simple: back up one folder, not containers.
+This one flag is the difference between a demo and a real system. Every database container you will
+ever run uses this pattern (`-v db-data:/var/lib/postgresql/data`). It also makes backups simple:
+back up one folder, not containers.
 
 ## Break It
 
-Run a second container on the *same* volume: `docker run --rm -v notes-data:/data alpine:3.19 cat /data/notes.txt` — it reads the same note. Two containers, one storage. Useful (backups, sidecar jobs), and also a way to corrupt data if two apps write carelessly.
+Run a second container on the _same_ volume:
+`docker run --rm -v notes-data:/data alpine:3.19 cat /data/notes.txt` — it reads the same note. Two
+containers, one storage. Useful (backups, sidecar jobs), and also a way to corrupt data if two apps
+write carelessly.
 
 ## Think About This
 
-- What happens to the data if you *update the image* to a new version and redeploy? (Survives — that is exactly why volumes matter for upgrades.)
+- What happens to the data if you _update the image_ to a new version and redeploy? (Survives — that
+  is exactly why volumes matter for upgrades.)
 - When would you deliberately `docker volume rm`? (Carefully, and after a backup.)
 
 ## Challenge
 
-Add a second note from a *different* container, then read both notes from a third container. All three shared one volume. Bonus: run `docker volume prune` in your head — what would it delete, and would you let it?
+Add a second note from a _different_ container, then read both notes from a third container. All
+three shared one volume. Bonus: run `docker volume prune` in your head — what would it delete, and
+would you let it?
 
 ## Success Criteria
 

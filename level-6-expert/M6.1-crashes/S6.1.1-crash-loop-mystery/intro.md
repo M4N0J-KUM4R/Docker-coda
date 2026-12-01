@@ -1,6 +1,8 @@
 ## Situation
 
-Pager at 09:14. The payments service has crashed three times in the last hour. Nobody changed anything — "it was working yesterday". There is no step-by-step guide this time. You have a dead container and your head.
+Pager at 09:14. The payments service has crashed three times in the last hour. Nobody changed
+anything — "it was working yesterday". There is no step-by-step guide this time. You have a dead
+container and your head.
 
 ## Your Task
 
@@ -15,7 +17,6 @@ From S5.8.1 — Your Docker Bill Is Too High — Find the Waste — you already 
 - `docker system df`
 - `docker ps -a --filter status=exited --format '{{.Names}} {{.Status}}'`
 - `docker rm s581-dead1 s581-dead2`
-
 
 ## How Experts Think
 

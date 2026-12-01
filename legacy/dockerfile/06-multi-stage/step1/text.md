@@ -3,7 +3,9 @@
 First, let's see the problem. We want to compile a C program. We need `gcc`.
 
 ### Your Mission
+
 1.  Create a "Fat" Dockerfile:
+
     ```dockerfile
     FROM ubuntu
     RUN apt-get update && apt-get install -y gcc
@@ -14,6 +16,7 @@ First, let's see the problem. We want to compile a C program. We need `gcc`.
     ```{{exec}}
 
 2.  Build it:
+
     ```bash
     docker build -t fat-app .
     ```{{exec}}
@@ -22,4 +25,4 @@ First, let's see the problem. We want to compile a C program. We need `gcc`.
     ```bash
     docker images fat-app
     ```{{exec}}
-    *It's huge! (>100MB). Just for a tiny C binary?*
+    _It's huge! (>100MB). Just for a tiny C binary?_

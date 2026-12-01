@@ -1,22 +1,26 @@
 ## What Actually Happened
 
 - Docker said "Up" because the process was alive. That is all "Up" means.
-- A health check is a small command Docker runs inside the container. If it passes, the app is "healthy". If it keeps failing, the app is "unhealthy".
+- A health check is a small command Docker runs inside the container. If it passes, the app is
+  "healthy". If it keeps failing, the app is "unhealthy".
 - When the app froze, only the health check noticed.
 
 ## Why This Matters
 
-In real work, "the container is running" and "the app works" are different things. Load balancers, restarts and rollbacks all listen to health checks. Without one, a frozen app gets customer traffic forever.
+In real work, "the container is running" and "the app works" are different things. Load balancers,
+restarts and rollbacks all listen to health checks. Without one, a frozen app gets customer traffic
+forever.
 
 ## Break It
 
 Run a container with a health check that always fails:
-`docker run -d --name s511-bad --health-cmd="false" busybox:latest sleep infinity`
-Check its status after a few seconds.
+`docker run -d --name s511-bad --health-cmd="false" busybox:latest sleep infinity` Check its status
+after a few seconds.
 
 ## Think About This
 
-What should a health check test? A good one tests something the customer cares about (the app answers), not just "the process is alive".
+What should a health check test? A good one tests something the customer cares about (the app
+answers), not just "the process is alive".
 
 ## Challenge
 

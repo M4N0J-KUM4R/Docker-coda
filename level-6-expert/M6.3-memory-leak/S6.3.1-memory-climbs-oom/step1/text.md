@@ -6,7 +6,8 @@ sleep 60
 docker stats --no-stream --format '{{.Name}} mem={{.MemUsage}}' s631-worker
 ```{{exec}}
 
-The number grew — that is the leak, happening in front of you. In production this same shape appears over hours; here it is compressed.
+The number grew — that is the leak, happening in front of you. In production this same shape appears
+over hours; here it is compressed.
 
 ### Hint
 

@@ -1,4 +1,5 @@
-Prove the slim app still works, and check one more good habit — the new Dockerfile installs nothing and copies only one file:
+Prove the slim app still works, and check one more good habit — the new Dockerfile installs nothing
+and copies only one file:
 
 ```bash
 docker run --rm s531-slim
@@ -16,4 +17,5 @@ Two lines of build logic. Nothing to scan, nothing to patch, fast to pull on eve
 
 ### Hint
 
-> **Hint:** Small is not just about disk. Smaller images mean faster deploys, fewer CVEs to fix, and less to attack.
+> **Hint:** Small is not just about disk. Smaller images mean faster deploys, fewer CVEs to fix, and
+> less to attack.

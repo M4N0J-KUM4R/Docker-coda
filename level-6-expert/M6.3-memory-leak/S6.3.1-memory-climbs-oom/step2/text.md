@@ -7,8 +7,11 @@ for i in 1 2 3 4 5; do
 done
 ```{{exec}}
 
-Five increases in a row is a leak. A memory graph that looks like a staircase ends in an OOM — the only question is which night. Also look WHO holds the memory: `docker top s631-worker` shows the process inside the container.
+Five increases in a row is a leak. A memory graph that looks like a staircase ends in an OOM — the
+only question is which night. Also look WHO holds the memory: `docker top s631-worker` shows the
+process inside the container.
 
 ### Hint
 
-> **Hint:** docker top answers "which process", docker stats answers "how much". Together they name the suspect.
+> **Hint:** docker top answers "which process", docker stats answers "how much". Together they name
+> the suspect.

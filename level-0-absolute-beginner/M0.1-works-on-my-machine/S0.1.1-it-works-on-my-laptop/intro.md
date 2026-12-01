@@ -1,8 +1,10 @@
 ## Situation
 
-You just joined the platform team at a small company. Your teammate Ravi hands you a Python script and says, "This works on my laptop, but it crashes on the server. Fix it."
+You just joined the platform team at a small company. Your teammate Ravi hands you a Python script
+and says, "This works on my laptop, but it crashes on the server. Fix it."
 
-The script `app.py` is already in your working directory. It uses Python 3.10 syntax — the `match` statement, which doesn't exist in older Python versions.
+The setup script provisions the file at `/root/app.py`. It uses Python 3.10 syntax — the `match`
+statement, which doesn't exist in older Python versions.
 
 ## Your Mission
 
@@ -12,10 +14,13 @@ The script `app.py` is already in your working directory. It uses Python 3.10 sy
 
 ## What You Already Know
 
-Nothing. This is your first scenario. You do not need to know Docker yet. You just need to be willing to try things and observe what happens.
+Nothing. This is your first scenario. You do not need to know Docker yet. You just need to be
+willing to try things and observe what happens.
 
 ## What You Need to Figure Out
 
-Why did the same file produce two different results in two different places? What is Docker actually doing that makes the second run work?
+Why did the same file produce two different results in two different places? What is Docker actually
+doing that makes the second run work?
 
-You won't fully answer that question in this scenario. You'll just feel the problem Docker solves. The full answer comes over the next few scenarios.
+You won't fully answer that question in this scenario. You'll just feel the problem Docker solves.
+The full answer comes over the next few scenarios.

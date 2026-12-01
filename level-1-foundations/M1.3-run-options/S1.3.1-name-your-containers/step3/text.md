@@ -18,8 +18,10 @@ docker start demo-db
 docker rm -f demo-web demo-db
 ```{{exec}}
 
-**The habit:** anything you will touch more than once gets a `--name` (or later, a compose service name, which does the same job automatically).
+**The habit:** anything you will touch more than once gets a `--name` (or later, a compose service
+name, which does the same job automatically).
 
 ### Hint
 
-> **Hint:** `docker stop` is gentle (asks the app to exit); `docker rm -f` is forceful (removes even if running).
+> **Hint:** `docker stop` is gentle (asks the app to exit); `docker rm -f` is forceful (removes even
+> if running).

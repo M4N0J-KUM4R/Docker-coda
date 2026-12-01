@@ -1,6 +1,7 @@
 ## Step 2 — Save Data Through the Name Door
 
-From the app container, reach the database **by name** (Module M2.5.1 in action) and leave a message in it:
+From the app container, reach the database **by name** (Module M2.5.1 in action) and leave a message
+in it:
 
 ```bash
 docker-compose exec app sh -c \
@@ -16,7 +17,8 @@ If the client install is unavailable offline, verify from the db container inste
 docker-compose exec db psql -U postgres -c "SELECT * FROM notes;"
 ```{{exec}}
 
-One row: `milk, eggs`. Note what just happened: the app reached `db` — a *name*, resolved by Docker's DNS — and wrote through it. Real apps do exactly this with `db:5432`.
+One row: `milk, eggs`. Note what just happened: the app reached `db` — a _name_, resolved by
+Docker's DNS — and wrote through it. Real apps do exactly this with `db:5432`.
 
 ### Hint
 

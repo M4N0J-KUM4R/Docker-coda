@@ -19,8 +19,10 @@ docker-compose down
 docker rm -f s461-squatter
 ```{{exec}}
 
-Three bugs, three error classes — ports, images, health gates — each announcing itself if you read in order instead of guessing.
+Three bugs, three error classes — ports, images, health gates — each announcing itself if you read
+in order instead of guessing.
 
 ### Hint
 
-> **Hint:** compose validates more than it looks like: with --lint (newer versions) it also warns on unused/odd keys. Run it in CI to catch typos before deploy.
+> **Hint:** compose validates more than it looks like: with --lint (newer versions) it also warns on
+> unused/odd keys. Run it in CI to catch typos before deploy.

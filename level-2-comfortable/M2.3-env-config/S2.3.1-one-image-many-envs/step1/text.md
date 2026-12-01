@@ -7,15 +7,18 @@ cd /tmp/s231
 cat Dockerfile
 ```{{exec}}
 
-`ENV KEY=value` sets variables **inside the image itself**. They are stored with the image and every container gets them. Build and run with no `-e` at all:
+`ENV KEY=value` sets variables **inside the image itself**. They are stored with the image and every
+container gets them. Build and run with no `-e` at all:
 
 ```bash
 docker build -t env-app:1.0 .
 docker run --rm env-app:1.0
 ```{{exec}}
 
-`mode=development greeting=hello` — defaults straight from the image. `ENV` is for *sensible defaults*; `-e` is for *per-run overrides*.
+`mode=development greeting=hello` — defaults straight from the image. `ENV` is for _sensible
+defaults_; `-e` is for _per-run overrides_.
 
 ### Hint
 
-> **Hint:** ENV values are visible to anyone with the image (docker inspect). That is why ENV must never carry passwords.
+> **Hint:** ENV values are visible to anyone with the image (docker inspect). That is why ENV must
+> never carry passwords.

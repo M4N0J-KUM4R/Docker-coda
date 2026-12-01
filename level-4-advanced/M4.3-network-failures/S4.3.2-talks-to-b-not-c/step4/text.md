@@ -15,8 +15,11 @@ for n in $(docker network ls --format '{{.Name}}' | grep -v bridge); do
 done
 ```{{exec}}
 
-**The lesson of this incident:** "same machine" was never the relevant fact — *same network* is. Containers are isolated by default; every allowed path is a design decision someone made (or forgot to make).
+**The lesson of this incident:** "same machine" was never the relevant fact — _same network_ is.
+Containers are isolated by default; every allowed path is a design decision someone made (or forgot
+to make).
 
 ### Hint
 
-> **Hint:** Compose users: the same map lives in docker-compose ps and docker network inspect <project>_default — service names are the names.
+> **Hint:** Compose users: the same map lives in docker-compose ps and docker network inspect
+> <project>\_default — service names are the names.

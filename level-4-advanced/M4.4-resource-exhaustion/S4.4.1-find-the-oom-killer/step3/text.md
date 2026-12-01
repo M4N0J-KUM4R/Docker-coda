@@ -26,4 +26,5 @@ docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}' | head -4
 
 ### Hint
 
-> **Hint:** Contain (limit) buys hours; cure (app fix) buys years. Ship both, in that order, and say which is which.
+> **Hint:** Contain (limit) buys hours; cure (app fix) buys years. Ship both, in that order, and say
+> which is which.

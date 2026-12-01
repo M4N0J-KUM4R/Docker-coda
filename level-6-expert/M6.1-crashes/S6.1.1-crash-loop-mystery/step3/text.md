@@ -5,7 +5,8 @@ cat /tmp/s611-app/config.env
 cat /tmp/s611-app/app.sh
 ```
 
-Compare, letter by letter: the config says `PAYMENTS_RETYR`, the app needs `PAYMENTS_RETRY`. A typo, made by a human, days ago, sleeping until today. Fix it and restart:
+Compare, letter by letter: the config says `PAYMENTS_RETYR`, the app needs `PAYMENTS_RETRY`. A typo,
+made by a human, days ago, sleeping until today. Fix it and restart:
 
 ```bash
 sed -i 's/PAYMENTS_RETYR=/PAYMENTS_RETRY=/' /tmp/s611-app/config.env
@@ -18,4 +19,5 @@ Still running after a few seconds is your proof.
 
 ### Hint
 
-> **Hint:** The fix is done when the service stays up past the point where it used to die — not when the typo is gone.
+> **Hint:** The fix is done when the service stays up past the point where it used to die — not when
+> the typo is gone.

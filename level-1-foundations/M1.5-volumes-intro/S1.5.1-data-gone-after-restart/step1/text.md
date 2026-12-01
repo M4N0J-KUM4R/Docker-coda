@@ -12,4 +12,5 @@ Saved. The app is happy. So far so good.
 
 ### Hint
 
-> **Hint:** /data is just a folder the "app" chose for its files — inside the container, like always.
+> **Hint:** /data is just a folder the "app" chose for its files — inside the container, like
+> always.

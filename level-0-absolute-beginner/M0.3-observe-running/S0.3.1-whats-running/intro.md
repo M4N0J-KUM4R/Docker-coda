@@ -1,8 +1,10 @@
 ## Situation
 
-You've run several containers by now — `hello-world`, `nginx` in foreground, `nginx` in background. Some of them are still around. Some have been removed. You've lost track.
+You've run several containers by now — `hello-world`, `nginx` in foreground, `nginx` in background.
+Some of them are still around. Some have been removed. You've lost track.
 
-This is a normal situation. Real engineers have dozens of containers running and stopped on their machines. The first thing you do when you sit down at a Docker host is ask: "What's here?"
+This is a normal situation. Real engineers have dozens of containers running and stopped on their
+machines. The first thing you do when you sit down at a Docker host is ask: "What's here?"
 
 ## Your Mission
 
@@ -19,7 +21,7 @@ From S0.2.2 — Run a Container in the Background — you already know:
 - `docker rm -f my-nginx-foreground`
 - `docker run -d --name my-nginx-background nginx:alpine`
 
-
 ## What You Need to Figure Out
 
-How do you actually read the `docker ps` output? What do all those columns mean? How do you find the one container you care about when there are ten on the machine?
+How do you actually read the `docker ps` output? What do all those columns mean? How do you find the
+one container you care about when there are ten on the machine?

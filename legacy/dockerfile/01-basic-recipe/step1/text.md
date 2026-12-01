@@ -3,7 +3,9 @@
 Every Dockerfile starts with `FROM`.
 
 ### Your Mission
+
 1.  Create a file named `Dockerfile`:
+
     ```bash
     echo "FROM alpine" > Dockerfile
     echo "WORKDIR /app" >> Dockerfile
@@ -11,6 +13,7 @@ Every Dockerfile starts with `FROM`.
     ```{{exec}}
 
 2.  Build the image and tag it `my-first-image`:
+
     ```bash
     docker build -t my-first-image .
     ```{{exec}}
@@ -19,7 +22,6 @@ Every Dockerfile starts with `FROM`.
     ```bash
     docker images | grep my-first-image
     ```{{exec}}
-    
 4.  Run it:
     ```bash
     docker run my-first-image echo "It works!"

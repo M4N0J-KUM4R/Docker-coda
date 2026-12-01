@@ -1,8 +1,11 @@
 ## Situation
 
-A security review found a hole in your deploy: production pulls `myapp:latest`. Anyone who can push a new `latest` to the registry controls your production. The reviewer asks: "how do you KNOW the image you deployed is the one that passed tests?"
+A security review found a hole in your deploy: production pulls `myapp:latest`. Anyone who can push
+a new `latest` to the registry controls your production. The reviewer asks: "how do you KNOW the
+image you deployed is the one that passed tests?"
 
-You cannot answer — yet. The fix is pinning by digest: deploy an exact image, named by its content, not by a mutable name.
+You cannot answer — yet. The fix is pinning by digest: deploy an exact image, named by its content,
+not by a mutable name.
 
 ## Your Task
 
@@ -17,7 +20,6 @@ From S5.7.1 — Build and Push on Every Commit to dev — you already know:
 - `docker run -d --name s571-registry -p 5000:5000 registry:2`
 - `docker tag s571-app localhost:5000/s571-app:v1`
 - `docker rm -f s571-pull 2>/dev/null`
-
 
 ## The Big Idea
 

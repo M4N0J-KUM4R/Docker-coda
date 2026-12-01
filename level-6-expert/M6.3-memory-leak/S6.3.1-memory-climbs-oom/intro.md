@@ -1,6 +1,8 @@
 ## Situation
 
-A graph in the on-call channel: the worker container's memory climbs a little every hour. Six hours in, the host runs out of memory and the kernel starts killing things. Last month this "fixed itself" after a restart. It is not fixed. It is a leak, and leaks have owners.
+A graph in the on-call channel: the worker container's memory climbs a little every hour. Six hours
+in, the host runs out of memory and the kernel starts killing things. Last month this "fixed itself"
+after a restart. It is not fixed. It is a leak, and leaks have owners.
 
 ## Your Task
 
@@ -16,7 +18,7 @@ From S6.2.1 â€” Container-to-Container Latency Doubled Overnight. Diagnose It. â
 - `docker run -d --name s621-neighbour busybox:latest sh -c 'while :; do :; done'`
 - `docker rm -f s621-neighbour`
 
-
 ## How Experts Think
 
-A leak that ends in an OOM is two problems: the app bug (slow to fix) and the unbounded container (fast to fix). Fix the fast one first.
+A leak that ends in an OOM is two problems: the app bug (slow to fix) and the unbounded container
+(fast to fix). Fix the fast one first.

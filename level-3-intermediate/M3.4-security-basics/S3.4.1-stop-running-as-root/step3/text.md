@@ -4,11 +4,13 @@ Try the things root never notices:
 
 ```bash
 docker exec userapp sh -c 'apk add curl'
-docker run --rm -v /tmp/s341-data:/data userapp:1.0 sh -c 'echo hi > /data/x' 
+docker run --rm -v /tmp/s341-data:/data userapp:1.0 sh -c 'echo hi > /data/x'
 ls -ln /tmp/s341-data 2>/dev/null
 ```{{exec}}
 
-Two bites: cannot install packages (fine — installs belong in the *build*, not runtime), and files written to bind mounts are owned by `1000` (your host user may differ — the classic "permission denied" dance).
+Two bites: cannot install packages (fine — installs belong in the _build_, not runtime), and files
+written to bind mounts are owned by `1000` (your host user may differ — the classic "permission
+denied" dance).
 
 The professional pattern, all together in a Dockerfile:
 
@@ -19,7 +21,7 @@ RUN mkdir /data && chown appuser /data
 USER appuser
 ```
 
-Own the folders you need *before* switching users. Clean up:
+Own the folders you need _before_ switching users. Clean up:
 
 ```bash
 docker rm -f userapp
@@ -27,4 +29,5 @@ docker rm -f userapp
 
 ### Hint
 
-> **Hint:** Named volumes dodge the uid dance — Docker copies the permissions on first use. That is another quiet reason pros prefer them.
+> **Hint:** Named volumes dodge the uid dance — Docker copies the permissions on first use. That is
+> another quiet reason pros prefer them.

@@ -7,8 +7,10 @@ docker exec s532-ro sh -c 'echo attacker-was-here > /etc/important-file'
 
 The write fails with "Read-only file system". The container runs fine — it just cannot be changed.
 
-Try writing to /tmp. It fails too, because even /tmp is read-only now. That is the problem the next step fixes.
+Try writing to /tmp. It fails too, because even /tmp is read-only now. That is the problem the next
+step fixes.
 
 ### Hint
 
-> **Hint:** --read-only flips the whole container file system to read-only. Anything the app must write needs its own place.
+> **Hint:** --read-only flips the whole container file system to read-only. Anything the app must
+> write needs its own place.

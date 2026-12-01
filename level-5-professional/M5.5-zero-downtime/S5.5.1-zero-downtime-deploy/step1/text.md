@@ -1,4 +1,6 @@
-Feel the pain of the old way first. Run a loop that asks the site for a page twice a second, then restart the container while the loop is running. The loop runs in the background (`&`) so one terminal is enough:
+Feel the pain of the old way first. Run a loop that asks the site for a page twice a second, then
+restart the container while the loop is running. The loop runs in the background (`&`) so one
+terminal is enough:
 
 ```bash
 docker rm -f s551-loop 2>/dev/null
@@ -8,8 +10,10 @@ sleep 2 && docker restart s551-v1
 sleep 12 && docker logs s551-loop | sort | uniq -c
 ```{{exec}}
 
-You will see mostly `200`s and a few `000` or `DOWN`. Every stop-then-start deploy drops requests exactly like this.
+You will see mostly `200`s and a few `000` or `DOWN`. Every stop-then-start deploy drops requests
+exactly like this.
 
 ### Hint
 
-> **Hint:** If the log shows only 200s, the restart landed after the loop ended — remove s551-loop and run the three commands again.
+> **Hint:** If the log shows only 200s, the restart landed after the loop ended — remove s551-loop
+> and run the three commands again.

@@ -1,6 +1,7 @@
 # You're a Distributor!
 
 You've successfully:
+
 1.  Started a Registry.
 2.  Tagged an image for that Registry.
 3.  Pushed it (Uploaded).

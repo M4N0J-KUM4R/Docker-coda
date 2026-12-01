@@ -2,7 +2,8 @@
 
 You ran `hello-world` and it printed a message, then exited. Easy.
 
-But most real services don't exit. A web server, a database, a queue — these are long-running processes. They start up and just keep running until you tell them to stop.
+But most real services don't exit. A web server, a database, a queue — these are long-running
+processes. They start up and just keep running until you tell them to stop.
 
 What happens if you `docker run` one of those?
 
@@ -21,7 +22,7 @@ From S0.2.1 — Run Hello World — you already know:
 - `docker images`
 - `docker ps -a`
 
-
 ## What You Need to Figure Out
 
-What happens when the container's command never finishes? How do you get your shell back? How do you check whether the container is still running later?
+What happens when the container's command never finishes? How do you get your shell back? How do you
+check whether the container is still running later?

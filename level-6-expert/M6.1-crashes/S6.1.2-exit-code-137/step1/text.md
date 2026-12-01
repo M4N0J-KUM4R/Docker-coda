@@ -1,4 +1,5 @@
-Reproduce the incident on your terms, in a small, safe way: give a container a tiny memory limit and let it try to use more.
+Reproduce the incident on your terms, in a small, safe way: give a container a tiny memory limit and
+let it try to use more.
 
 ```bash
 docker rm -f s612-victim 2>/dev/null

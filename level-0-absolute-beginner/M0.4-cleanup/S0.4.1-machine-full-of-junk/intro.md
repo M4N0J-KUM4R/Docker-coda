@@ -1,8 +1,11 @@
 ## Situation
 
-You just inherited a Docker host from a colleague who left the company last week. They were running experiments — trying out different containers, building images, abandoning them halfway through. The machine is a mess.
+You just inherited a Docker host from a colleague who left the company last week. They were running
+experiments — trying out different containers, building images, abandoning them halfway through. The
+machine is a mess.
 
-Your team lead says: "Clean it up. I want it as if Docker was just installed. But don't delete anything we actually need — we still need `nginx:alpine` and `python:3.11-slim` as base images."
+Your team lead says: "Clean it up. I want it as if Docker was just installed. But don't delete
+anything we actually need — we still need `nginx:alpine` and `python:3.11-slim` as base images."
 
 ## Your Mission
 
@@ -21,9 +24,10 @@ From S0.3.2 — What Did That Container Just Do? (logs) — you already know:
 - `docker logs logs-hello`
 - `docker logs --follow logs-noisy`
 
-
 ## What You Need to Figure Out
 
-How do you remove images? How do you clean up "dangling" stuff that isn't a container or a tagged image? How do you do all this without spending 20 minutes typing each name individually?
+How do you remove images? How do you clean up "dangling" stuff that isn't a container or a tagged
+image? How do you do all this without spending 20 minutes typing each name individually?
 
-This is the capstone. I'll give you fewer hints than before. You should be able to figure most of this out from what you already know, plus the `docker --help` output.
+This is the capstone. I'll give you fewer hints than before. You should be able to figure most of
+this out from what you already know, plus the `docker --help` output.

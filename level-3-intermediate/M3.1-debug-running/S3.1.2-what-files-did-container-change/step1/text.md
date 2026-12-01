@@ -12,8 +12,10 @@ Read the little letters — they are the whole story:
 - `A` = Added (new file)
 - `D` = Deleted
 
-You should find three entries: the edited `index.html`, an added `/root/hotfix.txt`, and a deleted log. Now you know *exactly* what the "quick fix" touched — without opening the container.
+You should find three entries: the edited `index.html`, an added `/root/hotfix.txt`, and a deleted
+log. Now you know _exactly_ what the "quick fix" touched — without opening the container.
 
 ### Hint
 
-> **Hint:** docker diff here means "difference from the image", not the source-code diff tool with the same name.
+> **Hint:** docker diff here means "difference from the image", not the source-code diff tool with
+> the same name.

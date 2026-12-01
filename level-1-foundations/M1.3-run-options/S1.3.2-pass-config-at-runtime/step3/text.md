@@ -1,6 +1,8 @@
 ## Step 3 — Keep Settings Out of the Image
 
-Why bother? Imagine baking settings *into* the image instead: you would need one image per environment — `myapp-dev`, `myapp-test`, `myapp-prod` — and rebuilding all of them for every small change.
+Why bother? Imagine baking settings _into_ the image instead: you would need one image per
+environment — `myapp-dev`, `myapp-test`, `myapp-prod` — and rebuilding all of them for every small
+change.
 
 With environment variables you need **one image**, and the run command carries the differences:
 
@@ -18,9 +20,10 @@ Clean up:
 docker rm -f greeter
 ```{{exec}}
 
-**The rule:** an image holds *code and files*; the environment holds *settings*. Never mix them.
+**The rule:** an image holds _code and files_; the environment holds _settings_. Never mix them.
 
-(One warning for later: secrets like passwords in `-e` are visible in `docker inspect` — in Level 3 you will learn the safer ways.)
+(One warning for later: secrets like passwords in `-e` are visible in `docker inspect` — in Level 3
+you will learn the safer ways.)
 
 ### Hint
 

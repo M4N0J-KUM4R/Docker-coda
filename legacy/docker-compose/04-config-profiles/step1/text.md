@@ -3,12 +3,15 @@
 We will create a config that behaves differently based on how you run it.
 
 ### Your Mission
+
 1.  Create a `.env` file with secrets:
+
     ```bash
     echo "DB_PASS=supersecret" > .env
     ```{{exec}}
 
 2.  Create `docker-compose.yml`:
+
     ```bash
     cat <<EOF > docker-compose.yml
     version: '3.9'
@@ -18,7 +21,7 @@ We will create a config that behaves differently based on how you run it.
         command: sleep infinity
         environment:
           - PASSWORD=\${DB_PASS}
-    
+
       debug-tool:
         image: alpine
         command: echo "I am a debug tool"
@@ -26,23 +29,28 @@ We will create a config that behaves differently based on how you run it.
           - debug
     EOF
     ```{{exec}}
-    *Note: `debug-tool` has a `debug` profile.*
+
+    _Note: `debug-tool` has a `debug` profile._
 
 3.  Run normally:
+
     ```bash
     docker-compose up -d
     docker-compose ps
     ```{{exec}}
-    *Only `app` starts.*
+
+    _Only `app` starts._
 
 4.  Verify `.env` interpolation:
+
     ```bash
     docker-compose exec app env | grep PASSWORD
     ```{{exec}}
-    *Output: `PASSWORD=supersecret`.*
+
+    _Output: `PASSWORD=supersecret`._
 
 5.  Run with **Profiles**:
     ```bash
     docker-compose --profile debug up
     ```{{exec}}
-    *Now `debug-tool` runs too!*
+    _Now `debug-tool` runs too!_

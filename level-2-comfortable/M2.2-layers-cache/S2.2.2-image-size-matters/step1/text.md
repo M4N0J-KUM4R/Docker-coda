@@ -13,8 +13,10 @@ docker images
 **Two reasons, simply:**
 
 1. **Base choice** — `debian` carries hundreds of files alpine does not.
-2. **Leftovers** — `apt-get install` downloaded package lists and installer files, and they stay baked in the image. Your app needed the *installed programs*, not the download junk.
+2. **Leftovers** — `apt-get install` downloaded package lists and installer files, and they stay
+   baked in the image. Your app needed the _installed programs_, not the download junk.
 
 ### Hint
 
-> **Hint:** docker images sorts by nothing useful — pipe to sort -k7 -h to compare the SIZE column nicely.
+> **Hint:** docker images sorts by nothing useful — pipe to sort -k7 -h to compare the SIZE column
+> nicely.

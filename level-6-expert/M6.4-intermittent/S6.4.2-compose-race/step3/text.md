@@ -28,8 +28,10 @@ for i in 1 2 3; do
 done
 ```{{exec}}
 
-Three runs, three healthy stacks. The ghost is dead — not by luck, by a `condition: service_healthy`.
+Three runs, three healthy stacks. The ghost is dead — not by luck, by a
+`condition: service_healthy`.
 
 ### Hint
 
-> **Hint:** This exact fix pattern (healthcheck + condition) works for every "wait for the dependency" problem in every stack.
+> **Hint:** This exact fix pattern (healthcheck + condition) works for every "wait for the
+> dependency" problem in every stack.

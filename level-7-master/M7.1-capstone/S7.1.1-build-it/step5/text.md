@@ -1,4 +1,5 @@
-Secure. Two habits from Level 5: a read-only file system (with a small tmpfs for /tmp) and no secrets in the environment:
+Secure. Two habits from Level 5: a read-only file system (with a small tmpfs for /tmp) and no
+secrets in the environment:
 
 ```bash
 docker rm -f s711-web
@@ -13,8 +14,10 @@ docker inspect -f 'ro={{.HostConfig.ReadonlyRootfs}} healthy={{.State.Health.Sta
 curl -s localhost:8081
 ```{{exec}}
 
-If an attacker gets in, they cannot write anywhere that matters. And `docker inspect` env shows no password — because there is none to find.
+If an attacker gets in, they cannot write anywhere that matters. And `docker inspect` env shows no
+password — because there is none to find.
 
 ### Hint
 
-> **Hint:** Read-only containers break loudly, not silently — if the app fails now, it is telling you where it writes. Give that path a tmpfs.
+> **Hint:** Read-only containers break loudly, not silently — if the app fails now, it is telling
+> you where it writes. Give that path a tmpfs.

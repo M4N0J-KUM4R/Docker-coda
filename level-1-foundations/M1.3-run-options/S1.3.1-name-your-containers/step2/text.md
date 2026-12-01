@@ -19,7 +19,8 @@ List again:
 docker ps
 ```{{exec}}
 
-Now every container announces what it is. One rule: names must be unique — two containers cannot share a name (you will meet `docker: Error: name already in use` one day; now you know why).
+Now every container announces what it is. One rule: names must be unique — two containers cannot
+share a name (you will meet `docker: Error: name already in use` one day; now you know why).
 
 ### Hint
 

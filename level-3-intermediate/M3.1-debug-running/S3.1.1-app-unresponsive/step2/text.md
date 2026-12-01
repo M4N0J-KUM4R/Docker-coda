@@ -1,12 +1,14 @@
 ## Step 2 — Second Check: Is the Process Really Alive?
 
-Trust, but verify. Look *inside* the container at its process list:
+Trust, but verify. Look _inside_ the container at its process list:
 
 ```bash
 docker top shop-api
 ```{{exec}}
 
-One `sh` process, spinning at 100% CPU — busy, but doing nothing useful. A *healthy* app would show its real program (python, node, java…) possibly with workers. What you want to notice: **"running" in docker ps only means the main process exists** — a deadlocked process is also "running".
+One `sh` process, spinning at 100% CPU — busy, but doing nothing useful. A _healthy_ app would show
+its real program (python, node, java…) possibly with workers. What you want to notice: **"running"
+in docker ps only means the main process exists** — a deadlocked process is also "running".
 
 Two more quick probes for your toolkit:
 

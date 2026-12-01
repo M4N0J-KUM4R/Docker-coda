@@ -1,6 +1,7 @@
 ## Step 2 — The Right Habit: Log to the Console
 
-Fix the bad app *without rebuilding* by making it print to stdout too. Recreate it with the stream habit:
+Fix the bad app _without rebuilding_ by making it print to stdout too. Recreate it with the stream
+habit:
 
 ```bash
 docker rm -f logs-bad
@@ -17,8 +18,11 @@ docker logs -f --tail 3 logs-good2
 
 (Ctrl-C to leave; the app keeps running.)
 
-**In simple words:** in containers, the log file is a lie. The console *is* the log. Docker collects it, timestamps it, and any log system (Loki, CloudWatch, an ELK stack) reads it from there.
+**In simple words:** in containers, the log file is a lie. The console _is_ the log. Docker collects
+it, timestamps it, and any log system (Loki, CloudWatch, an ELK stack) reads it from there.
 
 ### Hint
 
-> **Hint:** Most frameworks have one switch for this: log to stdout. Docker's own nginx image even symlinks its access log to /dev/stdout — look: docker exec logs-good2 sh -c "ls -l /proc/1/fd/1" 2>/dev/null.
+> **Hint:** Most frameworks have one switch for this: log to stdout. Docker's own nginx image even
+> symlinks its access log to /dev/stdout — look: docker exec logs-good2 sh -c "ls -l /proc/1/fd/1"
+> 2>/dev/null.

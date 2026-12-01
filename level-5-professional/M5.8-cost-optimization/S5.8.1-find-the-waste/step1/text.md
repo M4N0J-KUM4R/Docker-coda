@@ -5,7 +5,8 @@ docker system df
 docker ps -a --format 'table {{.Names}}\t{{.Status}}\t{{.Size}}'
 ```{{exec}}
 
-`docker system df` is like `df` for Docker: images, containers, volumes, cache. The `-a` list shows containers that are NOT running — those are dead weight that still holds their writable layer.
+`docker system df` is like `df` for Docker: images, containers, volumes, cache. The `-a` list shows
+containers that are NOT running — those are dead weight that still holds their writable layer.
 
 ### Hint
 

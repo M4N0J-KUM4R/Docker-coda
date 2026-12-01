@@ -11,7 +11,8 @@ EOF
 cat /tmp/s212/Dockerfile.entrypoint
 ```{{exec}}
 
-One click writes the file and prints it back, so you can check it. To change a line, open the **Editor** tab at the top of the page.
+One click writes the file and prints it back, so you can check it. To change a line, open the
+**Editor** tab at the top of the page.
 
 Build and run it plain:
 
@@ -20,16 +21,19 @@ docker build -t ep-img -f Dockerfile.entrypoint .
 docker run --rm ep-img
 ```{{exec}}
 
-`hello from ENTRYPOINT to you` — ENTRYPOINT ran, and CMD filled the empty slot at the end. Now add a word:
+`hello from ENTRYPOINT to you` — ENTRYPOINT ran, and CMD filled the empty slot at the end. Now add a
+word:
 
 ```bash
 docker run --rm ep-img teammate
 ```{{exec}}
 
-`hello from ENTRYPOINT to teammate`. The ENTRYPOINT **stayed**; your word replaced only CMD. Now the two-word rule is complete:
+`hello from ENTRYPOINT to teammate`. The ENTRYPOINT **stayed**; your word replaced only CMD. Now the
+two-word rule is complete:
 
 > `ENTRYPOINT` = the fixed command. `CMD` = its changeable last part (the arguments).
 
 ### Hint
 
-> **Hint:** Try running ep-img with a full name: docker run --rm ep-img Sam — see how only the last word changes.
+> **Hint:** Try running ep-img with a full name: docker run --rm ep-img Sam — see how only the last
+> word changes.

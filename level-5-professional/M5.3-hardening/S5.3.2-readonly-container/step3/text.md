@@ -1,4 +1,5 @@
-Most apps need to write somewhere: a temp folder, a cache. Give the app a small writable place with a tmpfs — memory-backed, wiped when the container stops:
+Most apps need to write somewhere: a temp folder, a cache. Give the app a small writable place with
+a tmpfs — memory-backed, wiped when the container stops:
 
 ```bash
 docker rm -f s532-ro
@@ -23,4 +24,5 @@ That is the professional shape: locked file system, one small writable door.
 
 ### Hint
 
-> **Hint:** tmpfs lives in memory, not on disk. It disappears when the container stops — perfect for temp files, wrong for data you want to keep.
+> **Hint:** tmpfs lives in memory, not on disk. It disappears when the container stops — perfect for
+> temp files, wrong for data you want to keep.

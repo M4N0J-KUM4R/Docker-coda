@@ -13,4 +13,5 @@ Some runs: web exited. Some runs: web fine. Same commands, different results —
 
 ### Hint
 
-> **Hint:** "Same commands, different results" is the definition of a timing bug. The cause is a clock, not a ghost.
+> **Hint:** "Same commands, different results" is the definition of a timing bug. The cause is a
+> clock, not a ghost.

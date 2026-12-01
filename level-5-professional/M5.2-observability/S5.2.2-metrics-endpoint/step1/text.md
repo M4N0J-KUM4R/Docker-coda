@@ -22,4 +22,5 @@ Both show the same page. Your app just became readable by machines.
 
 ### Hint
 
-> **Hint:** httpd -f stays in the foreground so the container keeps running. -h sets the folder it serves.
+> **Hint:** httpd -f stays in the foreground so the container keeps running. -h sets the folder it
+> serves.

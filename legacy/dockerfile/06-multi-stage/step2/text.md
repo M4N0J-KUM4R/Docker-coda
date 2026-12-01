@@ -1,11 +1,11 @@
 # Step 2: The Slim Image (Multi-Stage)
 
-Now, let's do it right.
-Stage 1: Build (Ubuntu + GCC)
-Stage 2: Run (Alpine + Binary)
+Now, let's do it right. Stage 1: Build (Ubuntu + GCC) Stage 2: Run (Alpine + Binary)
 
 ### Your Mission
+
 1.  Update the `Dockerfile` to use stages:
+
     ```dockerfile
     # Stage 1: Builder
     FROM ubuntu AS builder
@@ -20,9 +20,12 @@ Stage 2: Run (Alpine + Binary)
     COPY --from=builder /app/myapp .
     CMD ["./myapp"]
     ```{{exec}}
-    *Note: We used `AS builder` to name the first stage, and `COPY --from=builder` to extract the file.*
+
+    _Note: We used `AS builder` to name the first stage, and `COPY --from=builder` to extract the
+    file._
 
 2.  Build it:
+
     ```bash
     docker build -t slim-app .
     ```{{exec}}
@@ -31,4 +34,4 @@ Stage 2: Run (Alpine + Binary)
     ```bash
     docker images | grep -E "fat-app|slim-app"
     ```{{exec}}
-    *The slim app is ~5MB (Base Alpine + Tiny binary). A 95% reduction!*
+    _The slim app is ~5MB (Base Alpine + Tiny binary). A 95% reduction!_

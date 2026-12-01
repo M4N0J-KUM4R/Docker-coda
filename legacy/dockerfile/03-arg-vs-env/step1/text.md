@@ -1,9 +1,11 @@
 # Step 1: The Ghost Variable (ARG)
 
-`ARG` variables are available *only* while Docker is building the image.
+`ARG` variables are available _only_ while Docker is building the image.
 
 ### Your Mission
+
 1.  Create a Dockerfile that uses an ARG:
+
     ```dockerfile
     FROM alpine
     ARG BUILD_VERSION
@@ -11,15 +13,18 @@
     ```{{exec}}
 
 2.  Build it, passing the argument:
+
     ```bash
     docker build -t app-arg --build-arg BUILD_VERSION=2.0 .
     ```{{exec}}
 
 3.  Run the container and try to find the variable:
+
     ```bash
     docker run --rm app-arg sh -c "echo $BUILD_VERSION"
     ```{{exec}}
-    *Output is empty! The variable is gone.*
+
+    _Output is empty! The variable is gone._
 
 4.  But check the file we created during build:
     ```bash

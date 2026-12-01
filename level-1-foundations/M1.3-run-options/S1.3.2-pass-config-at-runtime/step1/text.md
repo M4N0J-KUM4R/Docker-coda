@@ -6,13 +6,14 @@ Run a container that shows the settings it received:
 docker run --rm alpine:3.19 env
 ```{{exec}}
 
-`env` prints environment variables — small `KEY=value` notes the app can read. Some are Docker's own (`HOSTNAME`, `PATH`). Now hand it one of your own with `-e`:
+`env` prints environment variables — small `KEY=value` notes the app can read. Some are Docker's own
+(`HOSTNAME`, `PATH`). Now hand it one of your own with `-e`:
 
 ```bash
 docker run --rm -e GREETING="hello from dev" alpine:3.19 env
 ```{{exec}}
 
-There it is, in the list. The image is the same. The *setting* changed.
+There it is, in the list. The image is the same. The _setting_ changed.
 
 ### Hint
 

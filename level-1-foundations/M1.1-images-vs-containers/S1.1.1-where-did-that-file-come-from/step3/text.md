@@ -14,12 +14,15 @@ Now look at what programs the image carries:
 docker run alpine:3.19 ls /bin
 ```{{exec}}
 
-A short list — Alpine is tiny (about 5 MB). A `ubuntu` image would have hundreds of files here. Same idea, more files.
+A short list — Alpine is tiny (about 5 MB). A `ubuntu` image would have hundreds of files here. Same
+idea, more files.
 
 **The mental model, in one sentence:**
 
-> `docker run image command` = "take this packed folder of files, start it, run this command from *inside it*."
+> `docker run image command` = "take this packed folder of files, start it, run this command from
+> _inside it_."
 
 ### Hint
 
-> **Hint:** `cat` prints a file. `/etc/os-release` is a small text file where Linux distros describe themselves.
+> **Hint:** `cat` prints a file. `/etc/os-release` is a small text file where Linux distros describe
+> themselves.

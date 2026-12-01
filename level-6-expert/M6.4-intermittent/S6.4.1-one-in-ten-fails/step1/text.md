@@ -6,7 +6,8 @@ for i in $(seq 1 100); do
 done | sort | uniq -c
 ```{{exec}}
 
-Roughly 90 successes and 10 failures. The customer was right and the load test was blind — it averaged instead of counted. Failures that hide from averages show up in counts.
+Roughly 90 successes and 10 failures. The customer was right and the load test was blind — it
+averaged instead of counted. Failures that hide from averages show up in counts.
 
 ### Hint
 
