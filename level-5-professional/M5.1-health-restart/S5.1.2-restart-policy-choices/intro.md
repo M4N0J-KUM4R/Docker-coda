@@ -10,3 +10,11 @@ night and made a mess.
 1. Run a web server with `--restart always` and kill it. Watch Docker bring it back.
 2. Run a failing worker with `--restart on-failure` and watch it retry.
 3. Run a job that exits with code 0 and see that `on-failure` leaves it alone.
+
+## What You Already Know
+
+From S5.1.1 — The Process Is Running but the App Is Hung — Add a Health Check — you already know:
+
+- `docker run -d --name s511-app -v /tmp/s511/start.sh:/start.sh busybox:latest sh /start.sh`
+- `docker ps --filter name=s511-app`
+- `docker rm -f s511-app`

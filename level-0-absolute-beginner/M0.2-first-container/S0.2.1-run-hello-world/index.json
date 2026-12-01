@@ -1,6 +1,6 @@
 {
   "title": "S0.2.1 — Run Hello World",
-  "description": "Run your first pre-built container from Docker Hub. No Dockerfile, no build — just 'docker run' and a public image. This is how most people's Docker journey actually begins.",
+  "description": "You just saw how Docker solved the works-on-my-machine problem by packaging Python with the script.",
   "details": {
     "intro": {
       "text": "intro.md",

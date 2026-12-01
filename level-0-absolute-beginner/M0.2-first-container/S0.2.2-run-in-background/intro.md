@@ -16,11 +16,11 @@ What happens if you `docker run` one of those?
 
 ## What You Already Know
 
-From S0.2.1, you know:
+From S0.2.1 — Run Hello World — you already know:
 
-- `docker run <image>` pulls the image if needed, creates a container, runs the command
-- A container exits when its command finishes
-- `docker images` lists images, `docker ps -a` lists containers (including stopped)
+- `docker run hello-world`
+- `docker images`
+- `docker ps -a`
 
 ## What You Need to Figure Out
 

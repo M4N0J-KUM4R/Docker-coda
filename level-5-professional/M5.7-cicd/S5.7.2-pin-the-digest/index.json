@@ -1,6 +1,6 @@
 {
   "title": "S5.7.2 — Pin Your Image by Digest",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "A security review found a hole in your deploy: production pulls myapp:latest.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

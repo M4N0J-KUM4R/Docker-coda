@@ -8,3 +8,11 @@ the culprit _first_.
 
 Use `docker stats`, `docker inspect` and kernel evidence to find the memory eater, then cage it and
 prove the fix.
+
+## What You Already Know
+
+From S4.3.2 — Container A Can Talk to B but Not to C — Why? — you already know:
+
+- `docker exec ct-a ping -c1 -W2 ct-b; echo "A->B: $?"`
+- `docker network inspect net-x --format 'net-x: {{range .Containers}}{{.Name}} {{end}}'`
+- `docker network inspect $n --format '{{.Name}}: {{range .Containers}}{{.Name}} {{end}}'`

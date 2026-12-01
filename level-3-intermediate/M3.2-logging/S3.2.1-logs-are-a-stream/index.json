@@ -1,6 +1,6 @@
 {
   "title": "S3.2.1 \u2014 Logs Are a Stream, Not a File",
-  "description": "Level 3 scenario. Read intro.md for the situation and your task.",
+  "description": "Your app crashed last night. You ran docker logs app and found… nothing.",
   "details": {
     "intro": {
       "text": "intro.md",

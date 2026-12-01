@@ -1,6 +1,6 @@
 {
   "title": "S2.5.2 \u2014 Capstone: Full Stack in Compose",
-  "description": "Level 2 scenario. Read intro.md for the situation and your task.",
+  "description": "Time to put Level 2 together. A real product is: an app container that stores data in a database container, with the data safe in a volume, the whole thing described in one...",
   "details": {
     "intro": {
       "text": "intro.md",

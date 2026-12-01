@@ -1,6 +1,6 @@
 {
   "title": "S2.3.1 \u2014 One Image, Every Environment",
-  "description": "Level 2 scenario. Read intro.md for the situation and your task.",
+  "description": "Build an image with sensible defaults, then override everything per environment without ever rebuilding.",
   "details": {
     "intro": {
       "text": "intro.md",

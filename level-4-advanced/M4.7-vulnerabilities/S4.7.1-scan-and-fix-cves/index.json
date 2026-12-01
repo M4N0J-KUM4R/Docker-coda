@@ -1,6 +1,6 @@
 {
   "title": "S4.7.1 \u2014 Scan and Fix CVEs",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "Security asks: \"Which CVEs ship inside your images?\" You have no idea — and neither does anyone else.",
   "details": {
     "intro": {
       "text": "intro.md",

@@ -18,13 +18,11 @@ anything we actually need — we still need `nginx:alpine` and `python:3.11-slim
 
 ## What You Already Know
 
-From S0.1, S0.2, S0.3, you know:
+From S0.3.2 — What Did That Container Just Do? (logs) — you already know:
 
-- `docker run`, `docker run -d`
-- `docker ps`, `docker ps -a` (with filters and formats)
-- `docker logs`
-- `docker stop`, `docker rm`
-- The difference between images (the photograph) and containers (the prints)
+- `docker logs logs-nginx`
+- `docker logs logs-hello`
+- `docker logs --follow logs-noisy`
 
 ## What You Need to Figure Out
 

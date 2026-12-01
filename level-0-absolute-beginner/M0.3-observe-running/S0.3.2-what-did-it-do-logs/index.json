@@ -1,6 +1,6 @@
 {
   "title": "S0.3.2 — What Did That Container Just Do? (logs)",
-  "description": "Your container is running in the background. You can't see what it's doing. The `docker logs` command is how you peek inside without disturbing the container. You'll also learn to follow logs in real time.",
+  "description": "You ran nginx in the background with -d. It's been running for ten minutes.",
   "details": {
     "intro": {
       "text": "intro.md",

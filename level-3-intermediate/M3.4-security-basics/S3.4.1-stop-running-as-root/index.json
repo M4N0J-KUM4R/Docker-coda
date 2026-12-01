@@ -1,6 +1,6 @@
 {
   "title": "S3.4.1 \u2014 Stop Running as Root",
-  "description": "Level 3 scenario. Read intro.md for the situation and your task.",
+  "description": "Quick audit question: which user is running your containers?",
   "details": {
     "intro": {
       "text": "intro.md",

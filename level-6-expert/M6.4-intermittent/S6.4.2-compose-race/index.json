@@ -1,6 +1,6 @@
 {
   "title": "S6.4.2 — The Compose Stack Comes Up Fine 80% of the Time. Find the Race.",
-  "description": "Level 6 expert scenario. Read intro.md for the situation and your task.",
+  "description": "Every morning someone runs docker-compose up for the staging stack.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

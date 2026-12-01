@@ -1,6 +1,6 @@
 {
   "title": "S5.6.1 — The New Version Is Broken — Roll Back in Under 60 Seconds",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "A new build just went out. Five minutes later the phones start: the app is broken.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

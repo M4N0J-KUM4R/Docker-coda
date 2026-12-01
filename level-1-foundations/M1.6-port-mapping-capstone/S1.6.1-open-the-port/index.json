@@ -1,6 +1,6 @@
 {
   "title": "S1.6.1 \u2014 I Can Reach It From Inside but Not From My Browser",
-  "description": "Level 1 scenario. Read intro.md for the situation and your task.",
+  "description": "You start the nginx web server in a container. It says \"running\".",
   "details": {
     "intro": {
       "text": "intro.md",

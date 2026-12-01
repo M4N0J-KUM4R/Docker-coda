@@ -1,6 +1,6 @@
 {
   "title": "S5.4.1 — Stop Putting Passwords in the Dockerfile",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "The scanner found something ugly. Your app's Dockerfile has a database password written right inside it: ENV DB_PASSWORD=<old-leaked-password> Worse: the image is on the...",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

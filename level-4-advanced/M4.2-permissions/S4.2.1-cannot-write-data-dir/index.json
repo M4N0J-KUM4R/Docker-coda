@@ -1,6 +1,6 @@
 {
   "title": "S4.2.1 \u2014 Permission Denied on the Data Directory",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "The app container starts, runs… and every save fails: \"Permission denied\" on its own data folder.",
   "details": {
     "intro": {
       "text": "intro.md",

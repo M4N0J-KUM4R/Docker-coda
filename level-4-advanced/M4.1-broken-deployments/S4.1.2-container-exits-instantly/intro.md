@@ -8,3 +8,11 @@ crime scene deletes itself_.
 
 Catch an exiting container's last words using three evidence tricks, then fix each of the three
 classic causes.
+
+## What You Already Know
+
+From S4.1.1 — The Deployment Worked Yesterday and Fails Today — you already know:
+
+- `docker image inspect shop-api:latest --format '{{.Id}}'`
+- `docker tag busybox:latest shop-api:latest 2>/dev/null || docker pull -q busybox:latest && docker tag busybox:latest shop-api:latest`
+- `docker image inspect shop-api:latest --format '{{.Created}} {{json .RepoDigests}}'`

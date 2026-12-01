@@ -1,6 +1,6 @@
 {
   "title": "S4.3.1 \u2014 The Web App Can't Reach the Database",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "Alert: checkout is failing. The web app cannot reach its database.",
   "details": {
     "intro": {
       "text": "intro.md",

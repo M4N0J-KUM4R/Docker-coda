@@ -20,11 +20,11 @@ Docker doesn't have the image locally.
 
 ## What You Already Know
 
-From S0.1.1, you know:
+From S0.1.1 — It Works on My Laptop, Not on the Server — you already know:
 
-- Docker packages apps with their dependencies into images
-- `docker build` creates an image from a Dockerfile
-- `docker run` starts a container from an image
+- `docker build -t ravis-app .`
+- `docker run --rm --name ravis-app ravis-app`
+- `docker run --rm ravis-app python --version`
 
 ## What You Need to Figure Out
 

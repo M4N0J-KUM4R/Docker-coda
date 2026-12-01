@@ -1,6 +1,6 @@
 {
   "title": "S1.2.1 \u2014 Why Did `docker pull nginx` Pull a Different Image Than Last Month?",
-  "description": "Level 1 scenario. Read intro.md for the situation and your task.",
+  "description": "See exactly how the latest tag drifts, and pin your images so this can never happen to you.",
   "details": {
     "intro": {
       "text": "intro.md",

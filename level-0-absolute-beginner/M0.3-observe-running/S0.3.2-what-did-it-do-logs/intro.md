@@ -15,11 +15,11 @@ This is the second-most-common question after "what's running?" — and the answ
 
 ## What You Already Know
 
-From S0.3.1, you know:
+From S0.3.1 — What's Running on This Machine? — you already know:
 
-- `docker ps` lists running containers
-- `docker ps -a` lists all containers including stopped
-- Filters and formats help narrow down
+- `docker ps`
+- `docker ps -a`
+- `docker start observer-hello`
 
 ## What You Need to Figure Out
 

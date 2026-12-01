@@ -2,7 +2,8 @@
 
 Create `/tmp/s252/compose.yaml`:
 
-```yaml
+```bash
+cat > /tmp/s252/compose.yaml <<'EOF'
 services:
   db:
     image: postgres:16-alpine
@@ -18,7 +19,12 @@ services:
 
 volumes:
   db-data:
+EOF
+cat /tmp/s252/compose.yaml
 ```{{exec}}
+
+One click writes the file and prints it back, so you can check it. To change a line, open the
+**Editor** tab at the top of the page.
 
 **Read it simply:** `db` runs postgres with a password (fine for a student lab — not for prod), and
 its data folder is a named volume from the bottom of the file. `app` waits for `db` (`depends_on`)

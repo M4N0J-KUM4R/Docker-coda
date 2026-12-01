@@ -12,3 +12,11 @@ ready to run. Nothing magic.
 By the end you will be able to answer this question yourself:
 
 > "An image is a snapshot of files. A container is that snapshot, running."
+
+## What You Already Know
+
+From S0.4.1 — The Machine is Full of Junk, Clean It Up (Level 0 Capstone) — you already know:
+
+- `docker ps -a`
+- `docker images`
+- `docker stop $(docker ps -q)`

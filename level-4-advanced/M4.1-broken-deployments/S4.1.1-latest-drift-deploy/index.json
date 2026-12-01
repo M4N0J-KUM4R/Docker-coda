@@ -1,6 +1,6 @@
 {
   "title": "S4.1.1 \u2014 The Deployment Worked Yesterday and Fails Today",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "Friday's deploy worked. Monday's deploy — same command, same file — broke the shop.",
   "details": {
     "intro": {
       "text": "intro.md",

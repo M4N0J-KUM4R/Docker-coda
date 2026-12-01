@@ -1,6 +1,6 @@
 {
   "title": "S3.5.1 \u2014 Design Your Own Network Topology",
-  "description": "Level 3 scenario. Read intro.md for the situation and your task.",
+  "description": "Your stack has grown: a frontend, an API, and a database that must never face the internet.",
   "details": {
     "intro": {
       "text": "intro.md",

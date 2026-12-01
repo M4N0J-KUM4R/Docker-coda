@@ -8,3 +8,11 @@ environment configuration like a professional.
 
 Build an image with sensible defaults, then override everything per environment without ever
 rebuilding.
+
+## What You Already Know
+
+From S2.2.2 — Why Is My Image So Big? — you already know:
+
+- `docker build -t fat:1.0 .`
+- `docker build -t fat:2.0 .`
+- `docker build -t fat:3.0 .`

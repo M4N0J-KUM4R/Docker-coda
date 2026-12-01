@@ -1,6 +1,6 @@
 {
   "title": "S5.2.2 — Expose a /metrics Endpoint and Scrape It",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "Logs tell you stories. Numbers tell you trends.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

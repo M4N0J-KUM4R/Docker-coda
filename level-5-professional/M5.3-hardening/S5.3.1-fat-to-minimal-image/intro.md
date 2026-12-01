@@ -11,3 +11,10 @@ Today you shrink it. Same app, small image.
 1. Build the "fat" image the old way and measure it.
 2. Rewrite the Dockerfile with a slim base and no package junk.
 3. Prove the app still works and compare the sizes.
+
+## What You Already Know
+
+From S5.2.2 — Expose a /metrics Endpoint and Scrape It — you already know:
+
+- `docker run -d --name s522-app -p 8080:8080 \`
+- `docker exec s522-app wget -qO- http://localhost:8080/metrics`

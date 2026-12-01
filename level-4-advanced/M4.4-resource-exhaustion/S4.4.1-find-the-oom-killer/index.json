@@ -1,6 +1,6 @@
 {
   "title": "S4.4.1 \u2014 Find the OOM Killer's Victim",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "The server is gasping: memory at 99%, random containers dying.",
   "details": {
     "intro": {
       "text": "intro.md",

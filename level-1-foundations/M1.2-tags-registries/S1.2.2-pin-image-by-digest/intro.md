@@ -8,3 +8,12 @@ fingerprint of the exact files.
 
 Learn where images live (registries), then pin an image by its digest — the strongest pin Docker
 offers.
+
+## What You Already Know
+
+From S1.2.1 — Why Did `docker pull nginx` Pull a Different Image Than Last Month? — you already
+know:
+
+- `docker images`
+- `docker pull alpine`
+- `docker image inspect alpine:latest --format '{{.Id}}'`

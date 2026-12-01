@@ -8,17 +8,23 @@ sleep 1
 curl -s http://localhost:18083
 ```{{exec}}
 
+One click writes the file and prints it back, so you can check it. To change a line, open the
+**Editor** tab at the top of the page.
+
 `hello from a 10MB server` — from an image smaller than most node_modules folders.
 
 One more professional touch: the alpine stage runs as root by default (S3.4!). Polish the final
 stage:
 
-```
+```bash
+cat > /tmp/s371/Dockerfile <<'EOF'
 FROM alpine:3.19
 RUN adduser -D appuser
 USER appuser
 COPY --from=build /src/server /server
 CMD ["/server"]
+EOF
+cat /tmp/s371/Dockerfile
 ```{{exec}}
 
 Rebuild as `gotiny:1.1` and check with `docker top`. Small _and_ non-root — that is a shippable

@@ -1,6 +1,6 @@
 {
   "title": "S4.4.2 \u2014 CPU Starvation: Everything Is Slow",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "New ticket: \"the site is slow — like, all the time.\" Nothing is down, memory is fine, but every request crawls.",
   "details": {
     "intro": {
       "text": "intro.md",

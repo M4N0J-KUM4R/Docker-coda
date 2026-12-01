@@ -1,6 +1,6 @@
 {
   "title": "S3.1.1 \u2014 Running but Unresponsive",
-  "description": "Level 3 scenario. Read intro.md for the situation and your task.",
+  "description": "A customer calls: the shop is down. The container says \"running\", but the app inside answers nothing.",
   "details": {
     "intro": {
       "text": "intro.md",

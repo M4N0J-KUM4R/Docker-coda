@@ -1,6 +1,6 @@
 {
   "title": "S5.5.2 — Rolling Update with Health Gate",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "Learn what a health check is and run a container that has one.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

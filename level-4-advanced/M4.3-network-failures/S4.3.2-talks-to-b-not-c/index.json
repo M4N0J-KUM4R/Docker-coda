@@ -1,6 +1,6 @@
 {
   "title": "S4.3.2 \u2014 Container A Can Talk to B but Not to C \u2014 Why?",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "Strange ticket: \"Container A can reach container B, but not container C.",
   "details": {
     "intro": {
       "text": "intro.md",

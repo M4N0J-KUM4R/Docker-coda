@@ -1,6 +1,6 @@
 {
   "title": "S4.2.2 \u2014 Bind-Mount Permission Hell",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "The sequel to S4.2.1, one level deeper: a bind mount of a host folder.",
   "details": {
     "intro": {
       "text": "intro.md",

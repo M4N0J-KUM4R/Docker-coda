@@ -10,6 +10,15 @@ must say, with proof, who killed it.
 2. Find WHO killed it — there is a receipt in the container's state.
 3. Make it survive by giving it an honest memory limit.
 
+## What You Already Know
+
+From S6.1.1 — The Service Has Crashed Three Times in the Last Hour. Nobody Knows Why. — you already
+know:
+
+- `docker ps -a --filter name=s611`
+- `docker logs s611-payments`
+- `sed -i 's/PAYMENTS_RETYR=/PAYMENTS_RETRY=/' /tmp/s611-app/config.env`
+
 ## How Experts Think
 
 Exit code 137 = 128 + 9. Signal 9 is SIGKILL. Someone sent SIGKILL — and the kernel does that to

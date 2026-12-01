@@ -1,6 +1,6 @@
 {
   "title": "S6.5.1 — The Database Was Slow, Then Everything Died. Reconstruct the Cascade.",
-  "description": "Level 6 expert scenario. Read intro.md for the situation and your task.",
+  "description": "Timeline from the incident channel: 10:02 \"db feels slow\". 10:07 \"api throwing timeouts\".",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

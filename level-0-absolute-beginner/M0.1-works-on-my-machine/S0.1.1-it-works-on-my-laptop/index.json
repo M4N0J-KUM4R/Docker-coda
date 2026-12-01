@@ -1,6 +1,6 @@
 {
   "title": "S0.1.1 — It Works on My Laptop, Not on the Server",
-  "description": "You just joined a team. Your teammate swears the app works on their laptop. On the server, it crashes. You will feel the exact pain that Docker was invented to solve, and then see how Docker makes the pain go away.",
+  "description": "You just joined the platform team at a small company. Your teammate Ravi hands you a Python script and says, \"This works on my laptop, but it crashes on the server.",
   "details": {
     "intro": {
       "text": "intro.md",

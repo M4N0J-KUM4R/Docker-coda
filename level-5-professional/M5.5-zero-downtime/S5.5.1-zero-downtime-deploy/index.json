@@ -1,6 +1,6 @@
 {
   "title": "S5.5.1 — Deploy a New Version Without Dropping a Single Request",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "Your team runs a small web app in one container. Every deploy works like this: stop the old container, start the new one.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

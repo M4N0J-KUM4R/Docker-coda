@@ -13,6 +13,14 @@ not by a mutable name.
 2. Find the digest of the image you built.
 3. Write the digest into a deploy file and deploy exactly that digest.
 
+## What You Already Know
+
+From S5.7.1 — Build and Push on Every Commit to dev — you already know:
+
+- `docker run -d --name s571-registry -p 5000:5000 registry:2`
+- `docker tag s571-app localhost:5000/s571-app:v1`
+- `docker rm -f s571-pull 2>/dev/null`
+
 ## The Big Idea
 
 A tag can change; a digest cannot. `myapp:v1` is a promise, `myapp@sha256:abc123...` is a fact.

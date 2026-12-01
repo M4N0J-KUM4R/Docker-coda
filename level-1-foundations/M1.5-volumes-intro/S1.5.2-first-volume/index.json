@@ -1,6 +1,6 @@
 {
   "title": "S1.5.2 \u2014 Use a Volume So Data Survives",
-  "description": "Level 1 scenario. Read intro.md for the situation and your task.",
+  "description": "Same app, same restart — but this time the notes survive. The trick: a named volume, a folder Docker keeps on the machine itself, outside every container.",
   "details": {
     "intro": {
       "text": "intro.md",

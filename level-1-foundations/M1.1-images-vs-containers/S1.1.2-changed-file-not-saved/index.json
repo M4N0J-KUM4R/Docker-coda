@@ -1,6 +1,6 @@
 {
   "title": "S1.1.2 \u2014 I Changed a File in the Container \u2014 Is It Saved?",
-  "description": "Level 1 scenario. Read intro.md for the situation and your task.",
+  "description": "You start a container, write an important file inside it, the container stops — and the file is gone.",
   "details": {
     "intro": {
       "text": "intro.md",

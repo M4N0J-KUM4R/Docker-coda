@@ -1,6 +1,6 @@
 {
   "title": "S1.1.1 \u2014 Where Did That File Come From?",
-  "description": "Level 1 scenario. Read intro.md for the situation and your task.",
+  "description": "You just ran a container with docker run alpine ls /. A list of files appeared.",
   "details": {
     "intro": {
       "text": "intro.md",

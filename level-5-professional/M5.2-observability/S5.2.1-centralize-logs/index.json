@@ -1,6 +1,6 @@
 {
   "title": "S5.2.1 — Centralize Logs From All Containers in a Stack",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "Your small stack has two containers: one takes orders, one takes payments.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

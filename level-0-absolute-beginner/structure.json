@@ -1,6 +1,6 @@
 {
   "title": "Level 0 — Absolute Beginner",
-  "description": "First contact with Docker. Build a mental model of why Docker exists, run your first containers, observe what's running, read logs, and clean up a messy host. No prior knowledge assumed. 6 scenarios across 4 modules (M0.1 to M0.4).",
+  "description": "First contact with Docker: why it exists, your first containers, seeing what is running, reading logs, and cleaning up a messy host. No prior knowledge assumed. 6 scenarios across 4 modules.",
   "items": [
     {
       "path": "M0.1-works-on-my-machine/S0.1.1-it-works-on-my-laptop",

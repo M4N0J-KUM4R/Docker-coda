@@ -1,6 +1,6 @@
 {
   "title": "S5.3.2 — Run the Container Read-Only",
-  "description": "Level 5 professional scenario. Read intro.md for the situation and your task.",
+  "description": "A security auditor reads your setup and asks one question: \"If an attacker gets into this container, what can they change?\" The honest answer today: everything — the...",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [

@@ -1,6 +1,6 @@
 {
   "title": "S2.4.1 \u2014 Two Containers, One File",
-  "description": "Level 2 scenario. Read intro.md for the situation and your task.",
+  "description": "Your real app is not one container. It is a web app + a database + maybe a cache.",
   "details": {
     "intro": {
       "text": "intro.md",

@@ -1,6 +1,6 @@
 {
   "title": "S4.6.1 \u2014 The Stack Won't Come Up",
-  "description": "Level 4 incident scenario. Read intro.md for the situation and your task.",
+  "description": "A teammate's compose stack refuses to come up. The errors pile up: \"port already allocated\", \"service X is unhealthy\", \"no such image\".",
   "details": {
     "intro": {
       "text": "intro.md",

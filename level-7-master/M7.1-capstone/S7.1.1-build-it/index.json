@@ -1,6 +1,6 @@
 {
   "title": "S7.1.1 — Build It",
-  "description": "Level 7 master capstone. Read intro.md for the situation and your task.",
+  "description": "The product team walks over with a wish and no spec: \"We have a small web app.",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh" },
     "steps": [
