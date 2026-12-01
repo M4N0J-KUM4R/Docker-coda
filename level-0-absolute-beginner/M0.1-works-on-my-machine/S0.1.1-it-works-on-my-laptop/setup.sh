@@ -10,6 +10,41 @@
 
 set -e
 
+# Provision Ravi's app.py to /root/ — this is the script that will FAIL on
+# the host Python (too old to understand 'match' statement) but SUCCEED inside
+# the Docker image (which uses Python 3.11).
+cat > /root/app.py <<'PYEOF'
+def handle_request(route):
+    match route.split("/"):
+        case [""]:
+            return "Welcome to the home page."
+        case ["users"]:
+            return "Listing all users."
+        case ["users", user_id]:
+            return f"Showing user {user_id}."
+        case _:
+            return "404 Not Found."
+
+if __name__ == "__main__":
+    print("=== Ravi's App ===")
+    print(handle_request(""))
+    print(handle_request("users"))
+    print(handle_request("users/42"))
+    print(handle_request("unknown/path"))
+PYEOF
+
+# Provision the Dockerfile to /root/ — this is what the learner will build
+# into the ravis-app image in step 2.
+cat > /root/Dockerfile <<'DOCKEREOF'
+FROM python:3.11-slim
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]
+DOCKEREOF
+
+# Files are now at /root/app.py and /root/Dockerfile. Step text just tells
+# the learner what to run — no heredocs in markdown.
+
 # Check docker is available
 if ! command -v docker >/dev/null 2>&1; then
   echo "FAIL: docker is not installed or not on PATH. Install Docker first." >&2
@@ -119,39 +154,5 @@ else
   echo "setup: could not provide an old host Python; leaving the system one." >&2
 fi
 
-# Provision Ravi's app.py to /root/ — this is the script that will FAIL on
-# the host Python (too old to understand 'match' statement) but SUCCEED inside
-# the Docker image (which uses Python 3.11).
-cat > /root/app.py <<'PYEOF'
-def handle_request(route):
-    match route.split("/"):
-        case [""]:
-            return "Welcome to the home page."
-        case ["users"]:
-            return "Listing all users."
-        case ["users", user_id]:
-            return f"Showing user {user_id}."
-        case _:
-            return "404 Not Found."
-
-if __name__ == "__main__":
-    print("=== Ravi's App ===")
-    print(handle_request(""))
-    print(handle_request("users"))
-    print(handle_request("users/42"))
-    print(handle_request("unknown/path"))
-PYEOF
-
-# Provision the Dockerfile to /root/ — this is what the learner will build
-# into the ravis-app image in step 2.
-cat > /root/Dockerfile <<'DOCKEREOF'
-FROM python:3.11-slim
-WORKDIR /app
-COPY app.py .
-CMD ["python", "app.py"]
-DOCKEREOF
-
-# Files are now at /root/app.py and /root/Dockerfile. Step text just tells
-# the learner what to run — no heredocs in markdown.
 
 exit 0
